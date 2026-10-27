@@ -23,6 +23,7 @@ import {
 import { environment } from 'src/environments/environment';
 import { AuthService } from 'src/app/core/auth/auth.service';
 import { ReferencesService } from 'src/app/core/account/references.service';
+import { unitHasBookmark } from 'src/app/core/reading/reading-place.logic';
 import { AnotacionesService } from 'src/app/services/anotaciones.service';
 import {
   headingLevel,
@@ -42,6 +43,14 @@ export type ContentSegment =
       local?: { idDocumento: string; idPunto: string };
       url?: string;
     };
+
+export type RefSegment = Extract<ContentSegment, { type: 'ref' }>;
+
+/** Resolved citation click. The reader receives it; navigation stays in openRef. */
+export interface CitationPreview {
+  seg: RefSegment;
+  documentId?: string;
+}
 
 @Component({
   selector: 'app-punto',
@@ -63,7 +72,7 @@ export class PuntoComponent implements OnInit, OnDestroy {
    * Emitted when user clicks a citation.
    * Parent (Lector) can show a preview dv-sheet instead of direct navigation.
    */
-  @Output() citationPreview = new EventEmitter<{ seg: any; documentId?: string }>();
+  @Output() citationPreview = new EventEmitter<CitationPreview>();
 
   saveMsg: string | null = null;
   saveError: string | null = null;
@@ -441,10 +450,12 @@ export class PuntoComponent implements OnInit, OnDestroy {
         ? String(article.consecutivo)
         : undefined);
 
-    // Siempre en localStorage; se evita duplicar el marcador de una unidad.
-    const yaExiste = this.anotaciones
-      .forUnit(documentId, unitIndex)
-      .some((x) => x.kind === 'marcador');
+    // Misma cita (pack + unidad). Un subrayado o una nota no ocupan el marcador.
+    const yaExiste = unitHasBookmark(
+      this.anotaciones.snapshot,
+      documentId,
+      unitIndex,
+    );
     if (!yaExiste) {
       this.anotaciones.add({
         documentId,
