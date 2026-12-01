@@ -90,6 +90,7 @@
           *ngFor="let article of actual_articles; let i = index; trackBy: trackByArticle"
           [infoPunto]="article"
           [documentId]="document.id || undefined"
+          [documentKind]="meta?.kind"
           [attr.data-unit]="article.article.index_array"
           [attr.data-idx]="actual_inferior_limit + i"
           [class.narrando]="narrPlaying && actual_inferior_limit + i === narrIndex"

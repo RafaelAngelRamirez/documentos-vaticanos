@@ -76,6 +76,7 @@ import {
   type CitedContextVerse,
 } from 'src/app/core/reading/cited-passage-context.logic';
 import {
+  indexOfParagraphNumber,
   resolveCitedPassageFromCite,
   resolveCitedPassageFromLocalRef,
   type CitedPassage,
@@ -549,17 +550,21 @@ export class LectorComponent implements OnInit, OnDestroy {
     const patristic = event.seg.patristic
       ? parsePatristicCite(event.seg.label || '')
       : null;
-    const bible = event.seg.bible === true && !local && !patristic;
-    if (!local && !patristic && !bible) return;
+    const ecclesial = event.seg.ecclesial;
+    const bible =
+      event.seg.bible === true && !local && !patristic && !ecclesial;
+    if (!local && !patristic && !bible && !ecclesial) return;
     const docId = patristic
       ? parseDocumentId(patristic.documentId)
-      : bible
-        ? parseDocumentId(
-            biblePackIdForLocale(this.readerPrefs.resolveContentLocale()),
-          )
-        : parseDocumentId(local?.idDocumento);
+      : ecclesial
+        ? parseDocumentId(ecclesial.documentId)
+        : bible
+          ? parseDocumentId(
+              biblePackIdForLocale(this.readerPrefs.resolveContentLocale()),
+            )
+          : parseDocumentId(local?.idDocumento);
     const anchor = local ? parseUnitIndex(local.idPunto) : 0;
-    if (!docId || (!patristic && !bible && anchor == null)) return;
+    if (!docId || (!patristic && !bible && !ecclesial && anchor == null)) return;
     const documentId = documentIdKey(docId);
     const label = event.seg.label?.trim() || documentId;
     const note = patristic?.editionNote ?? null;
@@ -571,19 +576,32 @@ export class LectorComponent implements OnInit, OnDestroy {
       ? this.corpus.ensureLoaded(documentId)
       : this.corpus.ensureForCitedPassage(documentId, {
           citeLabel: label,
-          ...(bible ? {} : { anchorIndex: anchor ?? 0 }),
+          ...(bible ? {} : { anchorIndex: ecclesial ? 0 : anchor ?? 0 }),
         });
     this.citeLoadSub = load$.subscribe({
       next: (doc) => {
         if (!this.quickCite || this.quickCite.label !== label) return;
         const units = (doc.documento || []) as Article[];
+        const citedAnchor = ecclesial
+          ? indexOfParagraphNumber(units, ecclesial.paragraph)
+          : anchor ?? 0;
+        if (ecclesial && citedAnchor == null) {
+          this.quickCite = this.emptyQuickCite(
+            label,
+            'missing',
+            null,
+            note,
+            origin,
+          );
+          return;
+        }
         const passage = patristic
           ? citedPassageForPatristic(patristic, units)
           : bible
             ? resolveCitedPassageFromCite(documentId, label, units)
             : resolveCitedPassageFromLocalRef(
                 documentId,
-                anchor ?? 0,
+                citedAnchor ?? 0,
                 label,
                 units,
               );
