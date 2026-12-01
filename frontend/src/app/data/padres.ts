@@ -212,8 +212,34 @@ export const PADRES: Padre[] = [
         title: 'Cartas',
         documentId: 'cipriano-cartas-es',
       },
+      {
+        title: 'De dominica oratione',
+        documentId: 'cipriano-de-dominica-oratione-la',
+      },
     ],
     themes: ['Unidad de la Iglesia', 'Martirio', 'Bautismo', 'Obispo'],
+  },
+  {
+    id: 'ambrosio-milan',
+    name: 'Ambrosio de Milán',
+    initials: 'AM',
+    era: PADRES_ERAS[2],
+    eraLabel: 'Padre latino',
+    years: 'c. 339–397',
+    death: '† 397',
+    role: 'Obispo de Milán, doctor',
+    meta: '† 397 · Explanatio symboli',
+    quote:
+      'Es el símbolo que guarda la Iglesia romana, la que fue sede de Pedro, el primero de los apóstoles, y a la cual él llevó la doctrina común.',
+    quoteSource: 'San Ambrosio, Explanatio Symboli, 7: PL 17, 1158D',
+    works: [
+      {
+        title: 'Explanatio symboli',
+        documentId: 'ambrosio-explanatio-symboli-la',
+        citeLabel: 'San Ambrosio, Explanatio Symboli, 7: PL 17, 1158D',
+      },
+    ],
+    themes: ['Credo', 'Bautismo', 'Iglesia de Roma', 'Símbolo'],
   },
   {
     id: 'agustin-hipona',

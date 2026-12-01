@@ -16,6 +16,8 @@ export const ATHANASIUS_INCARNATION_ID = 'atanasio-de-incarnatione-en';
 export const DIOGNETUS_ID = 'carta-diogneto-es';
 export const AUGUSTINE_CONFESSIONS_ID = 'npnf-agustin-confesiones-en';
 export const AUGUSTINE_TRINITY_ID = 'npnf-agustin-de-trinitate-en';
+export const AMBROSE_EXPLANATIO_ID = 'ambrosio-explanatio-symboli-la';
+export const CYPRIAN_LORD_PRAYER_ID = 'cipriano-de-dominica-oratione-la';
 
 /** A passage longer than this is the book, not the cite. */
 const MAX_PASSAGE_UNITS = 8;
@@ -103,6 +105,8 @@ export function findPatristicSpans(text: string): PatristicSpan[] {
   collectIncarnation(raw, hits);
   collectDiognetus(raw, hits);
   collectAugustine(raw, hits);
+  collectExplanatio(raw, hits);
+  collectDominicaOratione(raw, hits);
   hits.sort((a, b) => a.start - b.start || b.end - a.end);
   const kept: RawHit[] = [];
   for (const hit of hits) {
@@ -110,17 +114,20 @@ export function findPatristicSpans(text: string): PatristicSpan[] {
     if (last && hit.start < last.end) continue;
     kept.push(hit);
   }
-  return kept.map((hit) => ({
-    start: hit.start,
-    end: hit.end,
-    label: hit.label,
-    cite: {
-      documentId: hit.documentId,
-      label: hit.label,
-      editionNote: hit.editionNote,
-      locate: hit.locate,
-    },
-  }));
+  return kept.map((hit) => {
+    const label = hit.label.replace(/\s+/g, ' ').trim();
+    return {
+      start: hit.start,
+      end: hit.end,
+      label,
+      cite: {
+        documentId: hit.documentId,
+        label,
+        editionNote: hit.editionNote,
+        locate: hit.locate,
+      },
+    };
+  });
 }
 
 /** The segment label is one cite. A paragraph with two cites is not one label. */
@@ -149,6 +156,46 @@ export function citedPassageForPatristic(
     units,
     indexes,
   );
+}
+
+function collectExplanatio(text: string, hits: RawHit[]): void {
+  const re =
+    /(?:San\s+)?Ambrosio(?:\s+de\s+Mil[aá]n)?\s*,\s*Explanatio\s+Symboli\s*,\s*(\d{1,2})(?:\s*:\s*((?:PL|PG|CSEL)\s+[^.);]+))?/gi;
+  for (const match of text.matchAll(re)) {
+    const section = Number(match[1]);
+    if (!Number.isInteger(section) || section < 1 || section > 9) continue;
+    const edition = match[2] ? match[2].replace(/\s+/g, ' ').trim() : '';
+    const where = `parágrafo ${section} de la Explanatio symboli (Migne, PL 17, 1845) que viaja en el corpus`;
+    const start = match.index ?? 0;
+    hits.push({
+      start,
+      end: start + match[0].length,
+      label: match[0].trim(),
+      documentId: AMBROSE_EXPLANATIO_ID,
+      editionNote: edition ? `${edition}. El texto es el ${where}.` : `El texto es el ${where}.`,
+      locate: { kind: 'section', section },
+    });
+  }
+}
+
+function collectDominicaOratione(text: string, hits: RawHit[]): void {
+  const re =
+    /(?:San\s+)?Cipriano(?:\s+de\s+Cartago)?\s*,\s*De\s+dominica\s+oratione\s*,\s*(\d{1,2})(?:\s*:\s*((?:PL|PG|CCL)\s+[^.);]+))?/gi;
+  for (const match of text.matchAll(re)) {
+    const section = Number(match[1]);
+    if (!Number.isInteger(section) || section < 1 || section > 36) continue;
+    const edition = match[2] ? match[2].replace(/\s+/g, ' ').trim() : '';
+    const where = `capítulo ${section} de De dominica oratione (Migne, PL 4, 1844) que viaja en el corpus`;
+    const start = match.index ?? 0;
+    hits.push({
+      start,
+      end: start + match[0].length,
+      label: match[0].trim(),
+      documentId: CYPRIAN_LORD_PRAYER_ID,
+      editionNote: edition ? `${edition}. El texto es el ${where}.` : `El texto es el ${where}.`,
+      locate: { kind: 'section', section },
+    });
+  }
 }
 
 function collectIncarnation(text: string, hits: RawHit[]): void {

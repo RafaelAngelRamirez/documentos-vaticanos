@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-22T20:03:07.153Z",
+  "updatedAt": "2026-12-01T04:41:05.858Z",
   "documents": [
     {
       "id": "a-concilio-constantinopolitano-i-en",
@@ -4691,6 +4691,26 @@
       "lastResolvedAt": "2026-09-12T01:14:09.273Z"
     },
     {
+      "id": "ambrosio-explanatio-symboli-la",
+      "sourceId": "ambrosio-explanatio-symboli-la",
+      "title": "Explanatio symboli ad initiandos",
+      "kind": "patristic",
+      "locale": "la",
+      "sourceUrls": [
+        "https://la.wikisource.org/wiki/Explanatio_symboli_ad_initiandos"
+      ],
+      "firstDownloadedAt": "2026-12-01T04:41:05.858Z",
+      "lastDownloadedAt": "2026-12-01T04:41:05.858Z",
+      "unitCount": 9,
+      "status": "active",
+      "corpusPaths": {
+        "content": "documents/ambrosio-explanatio-symboli-la/content.json",
+        "index": "documents/ambrosio-explanatio-symboli-la/index.json",
+        "meta": "documents/ambrosio-explanatio-symboli-la/meta.json"
+      },
+      "notes": "Texto latino de la Patrologia Latina, t. 17 (J.-P. Migne, París, 1845), dominio público. Transcripción: Latin Wikisource, tomada de Corpus Corporum (Universidad de Zúrich), que reproduce esa edición. No hay traducción española de dominio público verificada. No es el texto de CSEL 73 (Viena, 1955). Los parágrafos 1 a 9 son los que numera el Catecismo, marcados sobre este texto de Migne. https://la.wikisource.org/wiki/Explanatio_symboli_ad_initiandos"
+    },
+    {
       "id": "amoris-laetitia-es",
       "sourceId": "al",
       "title": "Amoris laetitia",
@@ -6667,6 +6687,26 @@
         "meta": "documents/cipriano-cartas-zh/meta.json"
       },
       "notes": "由人工智能根据 pack「Cartas」(cipriano-cartas-es) 的Español文本生成的中文翻译。并非罗马教廷的官方译本，亦非校勘本。仅供研读与参考；如有疑义，以源文本为准。"
+    },
+    {
+      "id": "cipriano-de-dominica-oratione-la",
+      "sourceId": "cipriano-de-dominica-oratione-la",
+      "title": "De dominica oratione",
+      "kind": "patristic",
+      "locale": "la",
+      "sourceUrls": [
+        "https://la.wikisource.org/wiki/De_oratione_dominica"
+      ],
+      "firstDownloadedAt": "2026-12-01T04:41:05.858Z",
+      "lastDownloadedAt": "2026-12-01T04:41:05.858Z",
+      "unitCount": 36,
+      "status": "active",
+      "corpusPaths": {
+        "content": "documents/cipriano-de-dominica-oratione-la/content.json",
+        "index": "documents/cipriano-de-dominica-oratione-la/index.json",
+        "meta": "documents/cipriano-de-dominica-oratione-la/meta.json"
+      },
+      "notes": "Texto latino de la Patrologia Latina, t. 4 (J.-P. Migne, París, 1844), dominio público. Transcripción: Latin Wikisource, tomada de Corpus Corporum (Universidad de Zúrich), que reproduce esa edición. No hay traducción española de dominio público verificada. Se omitió el Argumentum de los editores de Migne, que es un resumen y no el tratado. Los capítulos I–XXXVI siguen la numeración de esa edición. https://la.wikisource.org/wiki/De_oratione_dominica"
     },
     {
       "id": "cirilo-jerusalen-catequesis-ar",
