@@ -20,7 +20,12 @@ import {
   parseDocumentId,
   parseUnitIndex,
 } from 'src/app/core/reading/cite';
-import { parseBibleCites } from 'src/app/core/liturgia/bible-cite.logic';
+import {
+  bibleFootnoteRepeatsInline,
+  findBibleCiteSpans,
+  foldCiteLabel,
+  parseBibleCites,
+} from 'src/app/core/liturgia/bible-cite.logic';
 import { findPatristicSpans } from 'src/app/core/reading/patristic-cite.logic';
 import { environment } from 'src/environments/environment';
 import { AuthService } from 'src/app/core/auth/auth.service';
@@ -76,6 +81,15 @@ export class PuntoComponent implements OnInit, OnDestroy {
 
   /** Rendered content pieces (escaped text + ref links). */
   segments: ContentSegment[] = [];
+
+  /**
+   * Bible labels already painted inside the paragraph. The footnote list
+   * does not repeat them.
+   */
+  private inlineBibleLabels: string[] = [];
+
+  /** Placeholder indexes already painted as an in-text link. */
+  private linkedRefIndexes = new Set<number>();
 
   /** Optional corpus document id for ★ save (set by lector). */
   @Input() documentId: string | undefined;
@@ -194,6 +208,8 @@ export class PuntoComponent implements OnInit, OnDestroy {
     const refs = article.referencias ?? [];
     const userHl = this.userHighlightsFor(article);
     const segments: ContentSegment[] = [];
+    this.inlineBibleLabels = [];
+    this.linkedRefIndexes = new Set();
 
     let lastIndex = 0;
     REF_PLACEHOLDER.lastIndex = 0;
@@ -201,18 +217,21 @@ export class PuntoComponent implements OnInit, OnDestroy {
 
     while ((match = REF_PLACEHOLDER.exec(raw)) !== null) {
       const textBefore = raw.slice(lastIndex, match.index);
-      this.appendPlain(segments, textBefore, terms, userHl);
+      this.appendPlain(segments, textBefore, terms, userHl, refs);
 
       const refIndex = Number(match[1]);
       const ref: Referencia | undefined = refs[refIndex];
       segments.push(this.refSegmentFrom(ref, refIndex));
+      if (ref?.local?.idDocumento && ref?.local?.idPunto) {
+        this.linkedRefIndexes.add(refIndex);
+      }
 
       lastIndex = match.index + match[0].length;
     }
 
     const tail = raw.slice(lastIndex);
     if (tail) {
-      this.appendPlain(segments, tail, terms, userHl);
+      this.appendPlain(segments, tail, terms, userHl, refs);
     } else if (segments.length === 0) {
       segments.push({
         type: 'text',
@@ -231,11 +250,12 @@ export class PuntoComponent implements OnInit, OnDestroy {
     segments: ContentSegment[],
     text: string,
     terms: string[] | undefined,
-    userHl: string[]
+    userHl: string[],
+    refs: Referencia[]
   ): void {
     if (!text) return;
-    const spans = findPatristicSpans(text);
-    if (!spans.length) {
+    const marks = this.inlineMarks(text);
+    if (!marks.length) {
       segments.push({
         type: 'text',
         html: this.formatTextSegment(text, terms, userHl),
@@ -243,7 +263,7 @@ export class PuntoComponent implements OnInit, OnDestroy {
       return;
     }
     let cursor = 0;
-    for (const span of spans) {
+    for (const span of marks) {
       if (span.start > cursor) {
         segments.push({
           type: 'text',
@@ -254,12 +274,24 @@ export class PuntoComponent implements OnInit, OnDestroy {
           ),
         });
       }
-      segments.push({
-        type: 'ref',
-        label: span.label,
-        index: -1,
-        patristic: true,
-      });
+      if (span.kind === 'bible') {
+        this.inlineBibleLabels.push(span.label);
+        const local = this.bibleLocalFor(span.label, refs);
+        segments.push({
+          type: 'ref',
+          label: span.label,
+          index: -1,
+          bible: true,
+          local,
+        });
+      } else {
+        segments.push({
+          type: 'ref',
+          label: span.label,
+          index: -1,
+          patristic: true,
+        });
+      }
       cursor = span.end;
     }
     if (cursor < text.length) {
@@ -268,6 +300,66 @@ export class PuntoComponent implements OnInit, OnDestroy {
         html: this.formatTextSegment(text.slice(cursor), terms, userHl),
       });
     }
+  }
+
+  /**
+   * Patristic and bible cites in one pass. An overlap keeps the earlier
+   * span so the same characters are not two links.
+   */
+  private inlineMarks(text: string): {
+    start: number;
+    end: number;
+    label: string;
+    kind: 'patristic' | 'bible';
+  }[] {
+    const marks: {
+      start: number;
+      end: number;
+      label: string;
+      kind: 'patristic' | 'bible';
+    }[] = [];
+    for (const span of findPatristicSpans(text)) {
+      marks.push({
+        start: span.start,
+        end: span.end,
+        label: span.label,
+        kind: 'patristic',
+      });
+    }
+    for (const span of findBibleCiteSpans(text)) {
+      marks.push({
+        start: span.start,
+        end: span.end,
+        label: span.label,
+        kind: 'bible',
+      });
+    }
+    marks.sort((a, b) => a.start - b.start || b.end - a.end);
+    const kept: typeof marks = [];
+    for (const mark of marks) {
+      const last = kept[kept.length - 1];
+      if (last && mark.start < last.end) continue;
+      kept.push(mark);
+    }
+    return kept;
+  }
+
+  /** Stored bible destination for a label that matches the footnote text. */
+  private bibleLocalFor(
+    label: string,
+    refs: Referencia[]
+  ): { idDocumento: string; idPunto: string } | undefined {
+    const folded = foldCiteLabel(label);
+    if (!folded) return undefined;
+    for (const ref of refs) {
+      const idDocumento = ref?.local?.idDocumento;
+      const idPunto = ref?.local?.idPunto;
+      if (!idDocumento || idPunto == null) continue;
+      if (!idDocumento.startsWith('bible-')) continue;
+      if (foldCiteLabel(ref.descripcion) !== folded) continue;
+      return { idDocumento, idPunto: String(idPunto) };
+    }
+    return undefined;
   }
 
   /** Subrayados del usuario para esta unidad (diseño 4A). */
@@ -412,12 +504,21 @@ export class PuntoComponent implements OnInit, OnDestroy {
     return valor;
   }
 
-  /** Resolved local refs for the unit footnote list. */
+  /**
+   * Footnote chips for destinations that are not already a link in the
+   * paragraph. A bible cite in the text is the link; the chip would
+   * repeat it.
+   */
   get localRefs(): Referencia[] {
     const refs = this._infoPunto?.article?.referencias ?? [];
-    return refs.filter(
-      (r) => r?.local?.idDocumento && r?.local?.idPunto,
-    );
+    return refs.filter((r, index) => {
+      if (!r?.local?.idDocumento || !r?.local?.idPunto) return false;
+      if (this.linkedRefIndexes.has(index)) return false;
+      if (bibleFootnoteRepeatsInline(r.descripcion, this.inlineBibleLabels)) {
+        return false;
+      }
+      return true;
+    });
   }
 
   openLocalRef(ref: Referencia, event?: Event): void {

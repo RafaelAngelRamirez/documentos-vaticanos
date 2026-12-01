@@ -6,3 +6,9 @@ app-punto visible
 bnav 0
 result_url http://127.0.0.1:4219/leyendo/cic-es/u/2
 excerpt DV Catecismo · Nº 1–17 Índice Marcadores Aa ▸ Vocabulario parecido Nº 1–17 Inicio del documento ★ CARTA APOSTÓLICA « LAETAMUR MAGNOPERE »★ por la que se aprueba la edición típica latina del Catecismo de la Iglesia Católica ★ A los Venerables Hermanos Cardenales, Patriarcas, Arzob
+cite56 links 1
+cite56 copies 1
+cite56 label cf. Lc 22, 32
+cite583 links 1
+cite583 copies 1
+cite583 label Lc. 2, 22-39

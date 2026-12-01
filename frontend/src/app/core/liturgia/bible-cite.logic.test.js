@@ -301,6 +301,124 @@ async function main() {
   assert.strictEqual(cite.parseBibleCites('S.Th. 1, q. 2 a. 3'), null);
   assert.strictEqual(cite.parseBibleCites('12:1'), null);
 
+  // The paragraph keeps the citation once. The source slice is the link
+  // label; the spans are the normalized address.
+  const n56 =
+    'sostener y confirmar la fe de todos los discípulos del Señor Jesús (cf. Lc 22, 32), así como fortalecer los lazos de unidad en la misma fe apostólica.';
+  const span56 = cite.findBibleCiteSpans(n56);
+  assert.deepStrictEqual(
+    span56.map((s) => s.label),
+    ['cf. Lc 22, 32'],
+  );
+  assert.strictEqual(span56[0].label, 'cf. Lc 22, 32');
+  assert.strictEqual(cite.parseBibleCites(span56[0].label)[0].spans[0].chapter, 22);
+  assert.strictEqual(cite.parseBibleCites(span56[0].label)[0].spans[0].start, 32);
+
+  const n57 =
+    'las riquezas inagotables de la salvación (cf. Jn 8, 32). Quiere proporcionar un punto de apoyo (cf. 1 P 3, 15) y que quiera conocer lo que cree la Iglesia católica.';
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans(n57).map((s) => s.label),
+    ['cf. Jn 8, 32', 'cf. 1 P 3, 15'],
+  );
+
+  const irregular = cite.findBibleCiteSpans(
+    'Fue presentado en él por José y María cuarenta días después de su nacimiento (Lc. 2, 22-39).',
+  );
+  assert.strictEqual(irregular[0].label, 'Lc. 2, 22-39');
+  assert.strictEqual(cite.parseBibleCites(irregular[0].label)[0].display, 'Lc. 2, 22-39');
+  const lcSpan = cite.collectCitedVerses(
+    units,
+    cite.parseBibleCites(irregular[0].label)[0],
+  );
+  assert.strictEqual(lcSpan.length, 18);
+  assert.strictEqual(lcSpan[0].verse, 22);
+  assert.strictEqual(lcSpan[17].verse, 39);
+
+  const loose = cite.findBibleCiteSpans('una nota (Jn , 22) y otra (Jn. 22).');
+  assert.deepStrictEqual(
+    loose.map((s) => s.label),
+    ['Jn , 22', 'Jn. 22'],
+  );
+  assert.strictEqual(cite.parseBibleCites(loose[0].label)[0].display, 'Jn , 22');
+  assert.strictEqual(cite.parseBibleCites(loose[1].label)[0].display, 'Jn. 22');
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans('(cf. 1 Tm 6,20; 2 Tm 1,14) y (cf. 2 Co 5,1-2; 2 P 3,13).').map((s) => s.label),
+    ['cf. 1 Tm 6,20; 2 Tm 1,14', 'cf. 2 Co 5,1-2; 2 P 3,13'],
+  );
+  assert.strictEqual(
+    cite.bibleFootnoteRepeatsInline('cf. Lc 4,16-21', [
+      'cf. Lc 4,16-21; 24,27.44-47',
+    ]),
+    true,
+  );
+
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans('cf Os 1-3; Is 54.62; Jr 2-3. 31; Ez 16,62;23').map((s) => s.label),
+    [],
+  );
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans('(cf Os 1-3; Is 54.62; Jr 2-3. 31; Ez 16,62;23), los profetas').map((s) => s.label),
+    [],
+  );
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans('la lectura (Ap 3,1-6.14-22) sigue').map((s) => s.label),
+    ['Ap 3,1-6.14-22'],
+  );
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans('abierto desde su Pascua (cf. Lc 24,25-27. 44-46).').map((s) => s.label),
+    ['cf. Lc 24,25-27. 44-46'],
+  );
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans('(1 Thess 4,9; 1 Petr 1,22).').map((s) => s.label),
+    ['1 Thess 4,9'],
+  );
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans('S. Agustín, De Trinitate, 15,26,47'),
+    [],
+  );
+  assert.deepStrictEqual(cite.findBibleCiteSpans('S.Th. 1, q. 2 a. 3'), []);
+
+  const mixed = cite.findBibleCiteSpans(
+    'El que a vosotros escucha a mí me escucha (Lc 10,16; cf. LG 20), reciben',
+  );
+  assert.deepStrictEqual(
+    mixed.map((s) => s.label),
+    ['Lc 10,16'],
+  );
+
+  assert.strictEqual(
+    cite.bibleFootnoteRepeatsInline('cf.  Lc 22, 32', ['cf. Lc 22, 32']),
+    true,
+  );
+  assert.strictEqual(
+    cite.bibleFootnoteRepeatsInline('cf. LG 20', ['cf. Lc 22, 32']),
+    false,
+  );
+  assert.strictEqual(
+    cite.bibleFootnoteRepeatsInline('cf. Lc 22, 32', []),
+    false,
+  );
+
+  const unit56 = JSON.parse(cic)[55];
+  const unit583 = JSON.parse(cic).find((unit) =>
+    String(unit.contenido || '').includes('Lc. 2, 22-39'),
+  );
+  assert.ok(unit583);
+  assert.deepStrictEqual(
+    cite.findBibleCiteSpans(unit56.contenido).map((s) => s.label),
+    ['cf. Lc 22, 32'],
+  );
+  assert.ok(
+    cite.findBibleCiteSpans(unit583.contenido).some((s) => s.label === 'Lc. 2, 22-39'),
+  );
+  assert.strictEqual(
+    cite.bibleFootnoteRepeatsInline(
+      unit56.referencias[0].descripcion,
+      cite.findBibleCiteSpans(unit56.contenido).map((s) => s.label),
+    ),
+    true,
+  );
+
   console.log('ok bible-cite passage');
 }
 
