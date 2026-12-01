@@ -504,6 +504,38 @@ function cleanup() {
   console.log(`cleanup evidence kept ${evidenceOk} ${evidenceDir}`);
 }
 
+/**
+ * Nº 56 and the irregular separator in Nº 583. Each cite is one link
+ * inside the paragraph. The footnote chip does not repeat it.
+ */
+async function proveInlineCites(page, base) {
+  const checks = [
+    { path: '/leyendo/cic-es/u/55', label: 'cf. Lc 22, 32', key: 'cite56' },
+    { path: '/leyendo/cic-es/u/1088', label: 'Lc. 2, 22-39', key: 'cite583' },
+  ];
+  const lines = [];
+  let ok = true;
+  for (const check of checks) {
+    await page.goto(`${base}${check.path}`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000,
+    });
+    const punto = page.locator('app-punto', { hasText: check.label }).first();
+    await punto.waitFor({ state: 'visible', timeout: 60000 });
+    const linkCount = await punto
+      .getByRole('link', { name: check.label, exact: true })
+      .count();
+    const copies = await punto.evaluate((el, label) => {
+      return (el.innerText || '').split(label).length - 1;
+    }, check.label);
+    lines.push(`${check.key} links ${linkCount}`);
+    lines.push(`${check.key} copies ${copies}`);
+    lines.push(`${check.key} label ${check.label}`);
+    if (linkCount !== 1 || copies !== 1) ok = false;
+  }
+  return { lines, ok };
+}
+
 async function drive(name) {
   const feature = FEATURES[name];
   if (!feature) {
@@ -587,6 +619,11 @@ async function drive(name) {
     }
     const excerpt = (await page.locator('body').innerText()).replace(/\s+/g, ' ').trim().slice(0, 280);
     lines.push(`excerpt ${excerpt}`);
+    if (name === 'lector') {
+      const citeProof = await proveInlineCites(page, base);
+      lines.push(...citeProof.lines);
+      if (!citeProof.ok) failed = true;
+    }
     // The 280-character excerpt stops at the language row. The Narrador
     // section is further down, so a drive of Ajustes records it on its own line.
     if (name === 'ajustes') {

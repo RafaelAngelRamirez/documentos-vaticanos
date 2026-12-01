@@ -1096,6 +1096,54 @@ test.describe('viewport móvil 390×844', () => {
   test.describe('cita compartida', () => {
     test.use({ serviceWorkers: 'block' });
 
+    test('Nº 56 muestra la cita una vez y abre Lectura rápida', async ({ page }) => {
+      test.setTimeout(120_000);
+      expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+      await stubOfflineBible(page);
+
+      await page.goto('/leyendo/cic-es/u/55');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/55/, { timeout: 60_000 });
+      const punto = page.locator('app-punto', { hasText: 'cf. Lc 22, 32' });
+      await expect(punto).toBeVisible({ timeout: 60_000 });
+      const links = punto.getByRole('link', { name: 'cf. Lc 22, 32', exact: true });
+      await expect(links).toHaveCount(1);
+      const copies = await punto.evaluate((el) => {
+        return (el.innerText || '').split('cf. Lc 22, 32').length - 1;
+      });
+      expect(copies).toBe(1);
+      await expect(punto.locator('.punto-local-refs')).toHaveCount(0);
+
+      await links.click();
+      const sheet = page.getByRole('dialog', { name: 'Lectura rápida' });
+      await expect(sheet).toBeVisible();
+      await expectCitedText(sheet, 'no te falte la fe');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/55/);
+
+      await page.goto('/leyendo/cic-es/u/56');
+      const next = page.locator('app-punto[data-idx="56"]');
+      await expect(next).toBeVisible({ timeout: 60_000 });
+      await expect(next.getByRole('link', { name: 'cf. Jn 8, 32', exact: true })).toHaveCount(1);
+      const nextCopies = await next.evaluate((el) => {
+        return (el.innerText || '').split('cf. Jn 8, 32').length - 1;
+      });
+      expect(nextCopies).toBe(1);
+
+      await page.goto('/leyendo/cic-es/u/1088');
+      const irregular = page.locator('app-punto[data-idx="1088"]');
+      await expect(irregular).toBeVisible({ timeout: 60_000 });
+      const irregularLink = irregular.getByRole('link', {
+        name: 'Lc. 2, 22-39',
+        exact: true,
+      });
+      await expect(irregularLink).toHaveCount(1);
+      await irregularLink.click();
+      const presentation = page.getByRole('dialog', { name: 'Lectura rápida' });
+      await expect(presentation).toBeVisible();
+      await expectCitedText(presentation, 'Cuando llegó el día fijado');
+      await expect(presentation.getByTestId('cite-quick-body')).toContainText('verso 39');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/1088/);
+    });
+
     test('cita bíblica desde doc abre la hoja citada', async ({ page }) => {
       test.setTimeout(120_000);
       expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
@@ -1677,6 +1725,31 @@ async function stubOfflineBible(page: Page): Promise<void> {
     );
   }
   put(34841 + 27, 'carta de santiago', 2, 27, 'santiago verso 27');
+  put(
+    30440,
+    'evangelio segun san lucas',
+    22,
+    32,
+    'pero yo he rogado por ti, para que no te falte la fe. Y tú, después que hayas vuelto, confirma a tus hermanos',
+  );
+  put(
+    30957,
+    'evangelio segun san juan',
+    8,
+    32,
+    'conocerán la verdad y la verdad los hará libres',
+  );
+  for (let verse = 22; verse <= 39; verse++) {
+    put(
+      29517 + verse,
+      'evangelio segun san lucas',
+      2,
+      verse,
+      verse === 22
+        ? 'Cuando llegó el día fijado por la Ley de Moisés para la purificación'
+        : `lucas 2 verso ${verse}`,
+    );
+  }
   const body = JSON.stringify(units);
   const index = JSON.stringify({ indice: { a: [33833] }, indice_por_punto: {} });
   const chunks = JSON.stringify({ unitCount: 0, chunkSize: 0 });

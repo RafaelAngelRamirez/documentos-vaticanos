@@ -731,6 +731,261 @@ export function parseBibleCites(
   return passages.length ? passages : null;
 }
 
+/** A bible citation found inside a paragraph. `label` is the source slice. */
+export interface BibleCiteSpan {
+  start: number;
+  end: number;
+  label: string;
+}
+
+const CITE_SEPARATOR = /[,.;:+\u2012\u2013\u2014\u2212-]/;
+
+/**
+ * `Jr 2-3. 31` lists chapters. A verse jump stays glued (`1-6.14-22`).
+ * The space after the dot is what separates the two.
+ */
+const CHAPTER_LIST = /\d+\s*[\u2012\u2013\u2014\u2212-]\s*\d+\s*\.\s+\d/;
+
+let bookScan: RegExp | null = null;
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Book tokens the lectionary parser already accepts, longest first.
+ * A numbered book keeps the space the corpus uses (`1 P`, `1 Cor`).
+ */
+function bookScanPattern(): RegExp {
+  if (bookScan) return bookScan;
+  const forms = new Set<string>();
+  for (const code of Object.keys(LECT_BOOK_SLUG)) forms.add(code);
+  for (const key of Object.keys(ENGLISH_BOOK_ALIAS)) {
+    const titled = key.replace(/[a-z]+/gi, (word) => {
+      const lower = word.toLowerCase();
+      return lower[0].toUpperCase() + lower.slice(1);
+    });
+    forms.add(titled);
+  }
+  const alts = [
+    ...new Set(
+      [...forms].map((form) => {
+        const numbered = form.match(/^([1-3])\s*(.+)$/);
+        if (numbered) {
+          return `${numbered[1]}\\s*${escapeRegExp(numbered[2])}`;
+        }
+        return escapeRegExp(form);
+      }),
+    ),
+  ].sort((a, b) => b.length - a.length);
+  bookScan = new RegExp(
+    `(?<![\\p{L}\\p{N}])(?:${alts.join('|')})(?![\\p{L}])`,
+    'gu',
+  );
+  return bookScan;
+}
+
+function isChapterListPiece(piece: string): boolean {
+  if (piece.includes(',')) return false;
+  return CHAPTER_LIST.test(piece);
+}
+
+/** `Jr 2-3. 31` is a chapter list. A verse jump keeps its comma (`25-27. 44`). */
+function chapterListAt(text: string, bookEnd: number): boolean {
+  return isChapterListPiece(text.slice(bookEnd, bookEnd + 40).split(';')[0]);
+}
+
+/** A later chapter list in the same note. Linking a prefix would mis-cite it. */
+function chapterListAhead(text: string, bookEnd: number): boolean {
+  return text
+    .slice(bookEnd, bookEnd + 280)
+    .split(';')
+    .some((piece) => isChapterListPiece(piece));
+}
+
+/**
+ * A lone `1`/`2`/`3` before another word is the number of the next book
+ * (`1 Petr`), not a chapter of the previous one.
+ */
+function cutsNumberedBook(text: string, end: number): boolean {
+  if (!/(?:^|[\s;,])[1-3]$/.test(text.slice(0, end))) return false;
+  return /^\s+[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(text.slice(end));
+}
+
+/** End of a note the verse parser rejects, so a prefix is not linked either. */
+function endOfUnresolvedRun(text: string, from: number): number {
+  const re = bookScanPattern();
+  const saved = re.lastIndex;
+  let i = from;
+  while (i < text.length) {
+    const ch = text[i];
+    if (
+      /[\s\d,.;:+\u2012\u2013\u2014\u2212-]/.test(ch) ||
+      /[a-dA-D]/.test(ch)
+    ) {
+      i += 1;
+      continue;
+    }
+    re.lastIndex = i;
+    const book = re.exec(text);
+    if (book && book.index === i) {
+      i = book.index + book[0].length;
+      continue;
+    }
+    const lead = text.slice(i).match(/^(?:cf|cfr|ver)\.?\s+/iu);
+    if (lead) {
+      i += lead[0].length;
+      continue;
+    }
+    break;
+  }
+  re.lastIndex = saved;
+  return Math.max(i, from + 1);
+}
+
+function withCiteLead(text: string, bookAt: number): number {
+  const from = Math.max(0, bookAt - 20);
+  const window = text.slice(from, bookAt);
+  const lead = window.match(/(?:cf|cfr|ver)\.?\s*$/iu);
+  if (!lead || lead.index == null) return bookAt;
+  const abs = from + lead.index;
+  const prev = abs > 0 ? text[abs - 1] : '';
+  if (prev && /[\p{L}\p{N}]/u.test(prev)) return bookAt;
+  return abs;
+}
+
+/** `2 Tm` was split: the `2` is a book number, not a chapter. */
+function bookNumberSuffix(between: string): boolean {
+  const word = between.trim().match(/^([A-Za-zÁÉÍÓÚáéíóúÑñ]{1,16})$/);
+  if (!word) return false;
+  const re = bookScanPattern();
+  const saved = re.lastIndex;
+  for (const n of ['1', '2', '3']) {
+    const probe = `${n} ${word[1]}`;
+    re.lastIndex = 0;
+    const hit = re.exec(probe);
+    if (hit && hit.index === 0 && hit[0] === probe) {
+      re.lastIndex = saved;
+      return true;
+    }
+  }
+  re.lastIndex = saved;
+  return false;
+}
+
+/**
+ * Longest slice from `start` that `parseBibleCites` accepts.
+ * A later number joins only through a cite separator, so `Mt 5, 1 2`
+ * stays verse 1 and does not become verse 12.
+ */
+function longestBibleLabel(
+  text: string,
+  start: number,
+  bookEnd: number,
+): { end: number; label: string } | null {
+  const tail = text.slice(bookEnd, Math.min(text.length, bookEnd + 280));
+  if (!/^[\s.,]*\d/.test(tail)) return null;
+  const ends: number[] = [];
+  const re = /\d+[a-dA-D]*/g;
+  let prev = 0;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(tail))) {
+    if (ends.length) {
+      const between = tail.slice(prev, match.index);
+      if (!CITE_SEPARATOR.test(between) && !bookNumberSuffix(between)) break;
+    }
+    ends.push(bookEnd + match.index + match[0].length);
+    prev = match.index + match[0].length;
+  }
+  for (let i = ends.length - 1; i >= 0; i--) {
+    const end = ends[i];
+    if (cutsNumberedBook(text, end)) continue;
+    const label = text.slice(start, end);
+    if (parseBibleCites(label)) return { end, label };
+  }
+  return null;
+}
+
+/**
+ * Bible citations inside a paragraph, in order, without overlap.
+ * The corpus string is not rewritten. `label` is the slice the reader
+ * sees; `parseBibleCites(label)` is the normalized address.
+ * A chapter list (`Jr 2-3. 31`) is not a span.
+ */
+export function findBibleCiteSpans(
+  text: string | null | undefined,
+): BibleCiteSpan[] {
+  const raw = text || '';
+  if (!raw) return [];
+  const re = bookScanPattern();
+  re.lastIndex = 0;
+  const spans: BibleCiteSpan[] = [];
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(raw))) {
+    const bookAt = match.index;
+    const bookEnd = bookAt + match[0].length;
+    const previous = spans[spans.length - 1];
+    if (previous && bookAt < previous.end) {
+      re.lastIndex = previous.end;
+      continue;
+    }
+    if (chapterListAt(raw, bookEnd) || chapterListAhead(raw, bookEnd)) {
+      re.lastIndex = endOfUnresolvedRun(raw, bookAt);
+      continue;
+    }
+    const start = withCiteLead(raw, bookAt);
+    const found = longestBibleLabel(raw, start, bookEnd);
+    if (!found) {
+      re.lastIndex = bookAt + 1;
+      continue;
+    }
+    spans.push({ start, end: found.end, label: found.label });
+    re.lastIndex = found.end;
+  }
+  return spans;
+}
+
+/** Collapse spaces so a footnote and the paragraph slice compare equal. */
+export function foldCiteLabel(value: string | null | undefined): string {
+  return String(value ?? '')
+    .replace(/[\u00A0\u2000-\u200B\u202F\u205F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/**
+ * The footnote chip repeats a bible cite that the paragraph already
+ * shows as a link. A note that is not a bible cite stays a chip.
+ */
+function citeKey(value: string): string {
+  return foldCiteLabel(value)
+    .replace(/[;]+$/g, '')
+    .replace(/^(?:cf|cfr|ver)\.?\s+/, '')
+    .trim();
+}
+
+/** `Hb 3` is the same note as `Hb 3-4`, and not the same as `Hb 31`. */
+function citeKeyCovers(labelKey: string, descKey: string): boolean {
+  if (labelKey === descKey) return true;
+  if (!descKey || !labelKey.startsWith(descKey)) return false;
+  const next = labelKey[descKey.length];
+  return next === ',' || next === '.' || next === '-' || next === ' ';
+}
+
+export function bibleFootnoteRepeatsInline(
+  descripcion: string | null | undefined,
+  inlineLabels: readonly string[],
+): boolean {
+  const folded = citeKey(descripcion || '');
+  if (!folded || !inlineLabels.length) return false;
+  if (!parseBibleCites(descripcion)) return false;
+  return inlineLabels.some((label) => {
+    if (citeKeyCovers(citeKey(label), folded)) return true;
+    return label.split(';').some((part) => citeKeyCovers(citeKey(part), folded));
+  });
+}
+
 export function findBibleUnitIndex(
   units: BibleUnitLike[] | null | undefined,
   cite: ParsedCite,
