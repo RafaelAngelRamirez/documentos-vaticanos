@@ -8,6 +8,7 @@ import {
   localePrefsFromStorage,
 } from '../core/i18n/ui-i18n.logic';
 import {
+  appTextScale,
   clampReaderPreferences,
   clampUiLocale,
   DEFAULT_READER_PREFERENCES,
@@ -127,6 +128,10 @@ export class ReaderPreferencesService {
     const resolved = this.resolveTheme(prefs);
 
     root.style.setProperty('--reader-font-size', `${prefs.fontSizePx}px`);
+    root.style.setProperty(
+      '--app-text-scale',
+      String(appTextScale(prefs.fontSizePx)),
+    );
     root.style.setProperty('--reader-line-height', String(prefs.lineHeight));
     root.style.setProperty('--reader-max-width', `${prefs.maxWidthCh}ch`);
     root.style.setProperty(

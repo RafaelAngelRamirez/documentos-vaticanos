@@ -20,7 +20,7 @@
 .pasaje-verse {
   margin: 0;
   font-family: var(--app-font-serif, 'EB Garamond', Georgia, serif);
-  font-size: 18px;
+  font-size: var(--reader-font-size);
   line-height: 1.45;
   color: var(--app-ink, var(--ink));
   overflow-wrap: break-word;
@@ -29,7 +29,7 @@
 .pasaje-num {
   margin-right: 6px;
   font-family: var(--app-font-sans, 'IBM Plex Sans', sans-serif);
-  font-size: 11px;
+  font-size: calc(11px * var(--app-text-scale, 1));
   font-weight: 600;
   line-height: 1;
   color: var(--app-muted, var(--muted));

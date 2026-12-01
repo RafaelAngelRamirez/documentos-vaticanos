@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 /**
  * Phone layout smoke at 390×844 (project mobile-390).
@@ -1720,7 +1720,143 @@ test.describe('viewport móvil 390×844', () => {
     expect(afterVoice[1].lang).toBe('es-MX');
     expect(afterVoice[0].lang).not.toBe(afterVoice[1].lang);
   });
+
+  test.describe('tamaño de texto global', () => {
+    test.use({ serviceWorkers: 'block' });
+
+    test('26px del lector sigue en listas, índice, búsqueda, cita y ajustes', async ({
+      page,
+    }) => {
+      test.setTimeout(180_000);
+      expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+      await page.addInitScript(() => {
+        const raw = localStorage.getItem('reader.prefs.v1');
+        const prefs = raw ? JSON.parse(raw) : {};
+        prefs.fontSizePx = 26;
+        prefs.uiLocale = 'es';
+        prefs.contentLocale = 'es';
+        localStorage.setItem('reader.prefs.v1', JSON.stringify(prefs));
+      });
+      await stubOfflineBible(page);
+
+      const near = (reading: UsedFont, expected: number) => {
+        expect(
+          Math.abs(reading.px - expected),
+          `${reading.px} vs ${expected} (cssom ${JSON.stringify(reading.raw)})`,
+        ).toBeLessThan(0.6);
+      };
+      const fontPx = (selector: string) =>
+        usedFontPx(page.locator(selector).filter({ visible: true }).first());
+      const scale = 26 / 18;
+
+      await page.goto('/biblioteca');
+      await expect(page.locator('.only-mobile .st').first()).toBeVisible({ timeout: 60_000 });
+      near(await fontPx('.only-mobile .st'), 26);
+      near(await fontPx('.only-mobile .sx'), 13 * scale);
+      near(await fontPx('.only-mobile .tab'), 14 * scale);
+
+      await page.goto('/documento/cic-es');
+      await expect(page.locator('.rc-toc-mobile .toc').first()).toBeVisible({
+        timeout: 60_000,
+      });
+      near(await fontPx('.rc-toc-mobile .toc'), 14 * scale);
+
+      await page.goto('/buscar');
+      const box = page.getByRole('searchbox', {
+        name: 'Búsqueda en el texto: palabra, frase o intención',
+      });
+      await expect(box).toBeVisible({ timeout: 30_000 });
+      near(await fontPx('.search-page .field'), 15 * scale);
+      await box.fill('gracia');
+      await expect(page.locator('.srow .st').first()).toBeVisible({ timeout: 20_000 });
+      near(await fontPx('.srow .st'), 26);
+      near(await fontPx('.srow .sx'), 13 * scale);
+
+      await page.goto('/leyendo/cic-es/punto/14');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/14/, { timeout: 60_000 });
+      await expect(page.locator('.rtxt').first()).toBeVisible({ timeout: 60_000 });
+      near(await fontPx('.rtxt'), 26);
+      const cite = page.getByRole('link', { name: 'Ef 4, 13' }).first();
+      await expect(cite).toBeVisible({ timeout: 30_000 });
+      await cite.click();
+      const sheet = page.getByRole('dialog', { name: 'Lectura rápida' });
+      await expect(sheet).toBeVisible();
+      await expectCitedText(sheet, 'hasta que todos lleguemos a la unidad de la fe');
+      near(await usedFontPx(sheet.locator('.pasaje-verse').filter({ visible: true }).first()), 26);
+      near(await usedFontPx(sheet.getByTestId('cite-quick-origin')), 13 * scale);
+
+      await page.goto('/ajustes');
+      await expect(page.locator('.setrow').first()).toBeVisible({ timeout: 30_000 });
+      near(await fontPx('.setrow'), 14 * scale);
+      near(await fontPx('.rtxt.preview'), 26);
+      const storedBefore = await page.evaluate(() => localStorage.getItem('reader.prefs.v1'));
+      expect(JSON.parse(storedBefore || '{}').fontSizePx).toBe(26);
+      const fontRow = page.locator('.setrow', {
+        has: page.getByRole('button', { name: 'Aumentar tamaño del texto' }),
+      });
+      await fontRow.getByRole('button', { name: 'Aumentar tamaño del texto' }).click();
+      await expect(fontRow.locator('.szbtn.on')).toHaveText('27');
+      near(await fontPx('.rtxt.preview'), 27);
+      near(await fontPx('.setrow'), (14 * 27) / 18);
+      const storedAfter = await page.evaluate(() => localStorage.getItem('reader.prefs.v1'));
+      expect(JSON.parse(storedAfter || '{}').fontSizePx).toBe(27);
+    });
+  });
 });
+
+type UsedFont = { px: number; raw: string };
+
+/**
+ * Tamaño usado que pinta el navegador, en px CSS.
+ * getComputedStyle().fontSize a veces serializa `var()` o `calc()`; parseFloat
+ * de esa cadena es NaN aunque el usuario vea el px del lector. Un input no
+ * pinta hijos, así que la sonda va al padre con el valor especificado.
+ */
+async function usedFontPx(locator: Locator): Promise<UsedFont> {
+  const reading = await locator.evaluate((el) => {
+    const view = el.ownerDocument.defaultView;
+    const raw = view ? view.getComputedStyle(el).fontSize : '';
+    const parsed = Number.parseFloat(raw);
+    if (raw.trim().endsWith('px') && Number.isFinite(parsed)) {
+      return { px: parsed, raw };
+    }
+    const doc = el.ownerDocument;
+    const probe = doc.createElement('span');
+    probe.setAttribute('data-dv-font-probe', '');
+    const replaced = /^(INPUT|TEXTAREA|IMG|SELECT|CANVAS|VIDEO|BR|HR)$/.test(el.tagName);
+    const host = replaced ? el.parentElement || doc.body : el;
+    probe.style.cssText = [
+      'display:block',
+      'position:absolute',
+      'margin:0',
+      'padding:0',
+      'border:0',
+      'visibility:hidden',
+      'pointer-events:none',
+      'box-sizing:content-box',
+      'line-height:1',
+      replaced ? `font-size:${raw || 'inherit'}` : 'font-size:1em',
+      'height:1em',
+      'width:1em',
+      'min-height:0',
+      'max-height:none',
+      'transform:none',
+      'flex:none',
+      'float:none',
+      'writing-mode:horizontal-tb',
+    ].join(';');
+    host.appendChild(probe);
+    const px = probe.getBoundingClientRect().height;
+    probe.remove();
+    return { px, raw };
+  });
+  if (!Number.isFinite(reading.px) || reading.px <= 0) {
+    throw new Error(
+      `font-size usado inválido: cssom ${JSON.stringify(reading.raw)} layout ${reading.px}`,
+    );
+  }
+  return reading;
+}
 
 /**
  * Cuerpo mínimo de la Biblia offline para la hoja de lectura rápida.
