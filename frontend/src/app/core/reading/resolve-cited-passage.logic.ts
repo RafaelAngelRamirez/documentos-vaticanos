@@ -248,7 +248,7 @@ function matchDocumentCode(
   body: string,
 ): { code: string; locator: string } | null {
   const re =
-    /(?:^|[\s:(])([A-ZÁÉÍÓÚÑ]{1,8})\s+((?:cans?\.?\s+|canon(?:es)?\.?\s+|cán(?:ones)?\.?\s+)?\d{1,5}\b[\s\S]*)$/g;
+    /(?:^|[\s:(])([A-ZÁÉÍÓÚÑ]{1,8})\s*[,:.]?\s+((?:cans?\.?\s+|canon(?:es)?\.?\s+|cán(?:ones)?\.?\s+)?\d{1,5}\b[\s\S]*)$/g;
   let found: { code: string; locator: string } | null = null;
   let match: RegExpExecArray | null;
   while ((match = re.exec(body))) {

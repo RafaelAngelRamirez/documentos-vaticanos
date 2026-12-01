@@ -1483,6 +1483,66 @@ test.describe('viewport móvil 390×844', () => {
         { timeout: 60_000 },
       );
     });
+
+    test('Nº 120 enlaza la sigla y el ibíd. sin repetir el chip', async ({ page }) => {
+      test.setTimeout(120_000);
+      expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+
+      await page.goto('/leyendo/cic-es/u/297');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/297/, { timeout: 60_000 });
+      const punto = page.locator('app-punto', { hasText: 'DS 179' });
+      await expect(punto).toBeVisible({ timeout: 60_000 });
+      const dv = punto.getByRole('link', { name: 'cf. DV 8,3', exact: true });
+      await expect(dv).toHaveCount(1);
+      await expect(dv).toHaveAttribute('data-testid', 'doc-cite');
+      const copies = await punto.evaluate((el) => {
+        return (el.innerText || '').split('cf. DV 8,3').length - 1;
+      });
+      expect(copies).toBe(1);
+      await expect(punto.locator('.punto-local-refs')).toHaveCount(0);
+      await expect(punto.getByRole('link', { name: 'DS 179' })).toHaveCount(0);
+      await expect(punto).toContainText('DS 179');
+
+      await dv.click();
+      const dei = page.getByRole('dialog', { name: 'Lectura rápida' });
+      await expect(dei).toBeVisible();
+      await expectCitedText(dei, 'predicación apostólica');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/297/);
+      await page.keyboard.press('Escape');
+      await expect(dei).toHaveCount(0);
+
+      const trent = punto.getByRole('link', { name: 'ibíd., 1501-1504', exact: true });
+      await expect(trent).toHaveCount(1);
+      await trent.click();
+      const ds = page.getByRole('dialog', { name: 'Lectura rápida' });
+      await expect(ds).toBeVisible();
+      await expectCitedText(ds, 'Concilio de Trento');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/297/);
+    });
+
+    test('el Directorio enlaza LG en el párrafo', async ({ page }) => {
+      test.setTimeout(120_000);
+      expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+
+      await page.goto('/leyendo/dcg-es/u/125');
+      await expect(page).toHaveURL(/\/leyendo\/dcg-es\/u\/125/, { timeout: 60_000 });
+      const punto = page.locator('app-punto[data-unit="125"]');
+      await expect(punto).toBeVisible({ timeout: 60_000 });
+      const lg = punto.getByRole('link', { name: 'Cfr. LG. 22-23', exact: true });
+      await expect(lg).toHaveCount(1);
+      await expect(lg).toHaveAttribute('data-testid', 'doc-cite');
+      await expect(punto.locator('.punto-local-refs')).toHaveCount(0);
+      const copies = await punto.evaluate((el) => {
+        return (el.innerText || '').split('Cfr. LG. 22-23').length - 1;
+      });
+      expect(copies).toBe(1);
+
+      await lg.click();
+      const sheet = page.getByRole('dialog', { name: 'Lectura rápida' });
+      await expect(sheet).toBeVisible();
+      await expectCitedText(sheet, 'San Pedro');
+      await expect(page).toHaveURL(/\/leyendo\/dcg-es\/u\/125/);
+    });
   });
   test('voz y velocidad siguen en la palabra', async ({ page }) => {
     expect(page.viewportSize()).toEqual({ width: 390, height: 844 });

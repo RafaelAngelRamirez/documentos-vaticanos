@@ -181,6 +181,9 @@ run_mobile() {
   seed_cic
   seed_bible
   seed_doc lg-es
+  seed_doc dv-es
+  seed_doc ds-es
+  seed_doc dcg-es
   seed_doc esortazione-ap-20160319-amoris-laetitia-en
   # EN cold search («mercy») opens the densest EN hits first; without these
   # bodies the SPA falls back to index.html and no .srow paints in time.

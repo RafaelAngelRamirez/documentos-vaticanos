@@ -27,6 +27,10 @@ import {
   parseBibleCites,
 } from 'src/app/core/liturgia/bible-cite.logic';
 import { findPatristicSpans } from 'src/app/core/reading/patristic-cite.logic';
+import {
+  documentFootnoteRepeatsInline,
+  findDocumentCiteSpans,
+} from 'src/app/core/reading/document-cite.logic';
 import { environment } from 'src/environments/environment';
 import { AuthService } from 'src/app/core/auth/auth.service';
 import { ReferencesService } from 'src/app/core/account/references.service';
@@ -56,6 +60,11 @@ export type ContentSegment =
        * The sheet uses the Spanish cite-map and the reader's bible pack.
        */
       bible?: boolean;
+      /**
+       * Magisterial confrontation whose paragraph exists offline
+       * (`DV 8`, `ibíd., 1501`). The number is the paragraph, not a route.
+       */
+      ecclesial?: { documentId: string; paragraph: number };
     };
 
 export type RefSegment = Extract<ContentSegment, { type: 'ref' }>;
@@ -88,8 +97,26 @@ export class PuntoComponent implements OnInit, OnDestroy {
    */
   private inlineBibleLabels: string[] = [];
 
+  /** Document confrontations already painted inside the paragraph. */
+  private inlineDocumentLabels: string[] = [];
+
   /** Placeholder indexes already painted as an in-text link. */
   private linkedRefIndexes = new Set<number>();
+
+  /**
+   * Catechism, magisterium, councils and canon law. Patristic apparatus
+   * reuses the same letters for other shelves, so it stays plain text.
+   */
+  private _documentKind: string | undefined;
+
+  @Input()
+  set documentKind(value: string | undefined) {
+    if (value === this._documentKind) return;
+    this._documentKind = value;
+    if (this._infoPunto?.article) {
+      this.segments = this.buildSegments(this._infoPunto.article, this.lastTerms);
+    }
+  }
 
   /** Optional corpus document id for ★ save (set by lector). */
   @Input() documentId: string | undefined;
@@ -209,6 +236,7 @@ export class PuntoComponent implements OnInit, OnDestroy {
     const userHl = this.userHighlightsFor(article);
     const segments: ContentSegment[] = [];
     this.inlineBibleLabels = [];
+    this.inlineDocumentLabels = [];
     this.linkedRefIndexes = new Set();
 
     let lastIndex = 0;
@@ -284,7 +312,22 @@ export class PuntoComponent implements OnInit, OnDestroy {
           bible: true,
           local,
         });
-      } else {
+      } else if (
+        span.kind === 'document' &&
+        span.documentId &&
+        span.paragraph != null
+      ) {
+        this.inlineDocumentLabels.push(span.label);
+        segments.push({
+          type: 'ref',
+          label: span.label,
+          index: -1,
+          ecclesial: {
+            documentId: span.documentId,
+            paragraph: span.paragraph,
+          },
+        });
+      } else if (span.kind === 'patristic') {
         segments.push({
           type: 'ref',
           label: span.label,
@@ -306,17 +349,31 @@ export class PuntoComponent implements OnInit, OnDestroy {
    * Patristic and bible cites in one pass. An overlap keeps the earlier
    * span so the same characters are not two links.
    */
+  private linksDocumentCites(): boolean {
+    const kind = (this._documentKind || '').toLowerCase();
+    return (
+      kind === 'catechism' ||
+      kind === 'magisterium' ||
+      kind === 'council' ||
+      kind === 'canon-law'
+    );
+  }
+
   private inlineMarks(text: string): {
     start: number;
     end: number;
     label: string;
-    kind: 'patristic' | 'bible';
+    kind: 'patristic' | 'bible' | 'document';
+    documentId?: string;
+    paragraph?: number;
   }[] {
     const marks: {
       start: number;
       end: number;
       label: string;
-      kind: 'patristic' | 'bible';
+      kind: 'patristic' | 'bible' | 'document';
+      documentId?: string;
+      paragraph?: number;
     }[] = [];
     for (const span of findPatristicSpans(text)) {
       marks.push({
@@ -334,11 +391,32 @@ export class PuntoComponent implements OnInit, OnDestroy {
         kind: 'bible',
       });
     }
+    if (this.linksDocumentCites()) {
+      const blockers = marks.map((mark) => ({
+        start: mark.start,
+        end: mark.end,
+      }));
+      for (const span of findDocumentCiteSpans(text, blockers)) {
+        marks.push({
+          start: span.start,
+          end: span.end,
+          label: span.label,
+          kind: 'document',
+          documentId: span.documentId,
+          paragraph: span.paragraph,
+        });
+      }
+    }
     marks.sort((a, b) => a.start - b.start || b.end - a.end);
     const kept: typeof marks = [];
     for (const mark of marks) {
       const last = kept[kept.length - 1];
-      if (last && mark.start < last.end) continue;
+      if (last && mark.start < last.end) {
+        if (last.kind === 'document' && mark.kind !== 'document') {
+          kept[kept.length - 1] = mark;
+        }
+        continue;
+      }
       kept.push(mark);
     }
     return kept;
@@ -517,6 +595,11 @@ export class PuntoComponent implements OnInit, OnDestroy {
       if (bibleFootnoteRepeatsInline(r.descripcion, this.inlineBibleLabels)) {
         return false;
       }
+      if (
+        documentFootnoteRepeatsInline(r.descripcion, this.inlineDocumentLabels)
+      ) {
+        return false;
+      }
       return true;
     });
   }
@@ -580,7 +663,10 @@ export class PuntoComponent implements OnInit, OnDestroy {
     event?.preventDefault();
     event?.stopPropagation();
 
-    if (seg.type !== 'ref' || (!seg.local && !seg.patristic && !seg.bible)) {
+    if (
+      seg.type !== 'ref' ||
+      (!seg.local && !seg.patristic && !seg.bible && !seg.ecclesial)
+    ) {
       return;
     }
 

@@ -139,6 +139,12 @@ async function main() {
   assert.deepStrictEqual(mod.parseDocumentUnitSpans('cf. GS 19-21', 19), [
     { start: 19, end: 21 },
   ]);
+  assert.deepStrictEqual(mod.parseDocumentUnitSpans('Cfr. LG. 22-23', 22), [
+    { start: 22, end: 23 },
+  ]);
+  assert.deepStrictEqual(mod.parseDocumentUnitSpans('DS, 1568', 1568), [
+    { start: 1568, end: 1568 },
+  ]);
   assert.deepStrictEqual(mod.parseDocumentUnitSpans('GS 19,1', 19), [
     { start: 19, end: 19 },
   ]);
