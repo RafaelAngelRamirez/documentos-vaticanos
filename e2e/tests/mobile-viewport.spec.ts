@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 /**
  * Phone layout smoke at 390×844 (project mobile-390).
@@ -1631,11 +1631,14 @@ test.describe('viewport móvil 390×844', () => {
       });
       await stubOfflineBible(page);
 
-      const near = (actual: number, expected: number) => {
-        expect(Math.abs(actual - expected), `${actual} vs ${expected}`).toBeLessThan(0.6);
+      const near = (reading: UsedFont, expected: number) => {
+        expect(
+          Math.abs(reading.px - expected),
+          `${reading.px} vs ${expected} (cssom ${JSON.stringify(reading.raw)})`,
+        ).toBeLessThan(0.6);
       };
-      const fontPx = async (selector: string) =>
-        page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      const fontPx = (selector: string) =>
+        usedFontPx(page.locator(selector).filter({ visible: true }).first());
       const scale = 26 / 18;
 
       await page.goto('/biblioteca');
@@ -1671,16 +1674,8 @@ test.describe('viewport móvil 390×844', () => {
       const sheet = page.getByRole('dialog', { name: 'Lectura rápida' });
       await expect(sheet).toBeVisible();
       await expectCitedText(sheet, 'hasta que todos lleguemos a la unidad de la fe');
-      near(
-        await sheet.locator('.pasaje-verse').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
-        26,
-      );
-      near(
-        await sheet
-          .getByTestId('cite-quick-origin')
-          .evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
-        13 * scale,
-      );
+      near(await usedFontPx(sheet.locator('.pasaje-verse').filter({ visible: true }).first()), 26);
+      near(await usedFontPx(sheet.getByTestId('cite-quick-origin')), 13 * scale);
 
       await page.goto('/ajustes');
       await expect(page.locator('.setrow').first()).toBeVisible({ timeout: 30_000 });
@@ -1700,6 +1695,60 @@ test.describe('viewport móvil 390×844', () => {
     });
   });
 });
+
+type UsedFont = { px: number; raw: string };
+
+/**
+ * Tamaño usado que pinta el navegador, en px CSS.
+ * getComputedStyle().fontSize a veces serializa `var()` o `calc()`; parseFloat
+ * de esa cadena es NaN aunque el usuario vea el px del lector. Un input no
+ * pinta hijos, así que la sonda va al padre con el valor especificado.
+ */
+async function usedFontPx(locator: Locator): Promise<UsedFont> {
+  const reading = await locator.evaluate((el) => {
+    const view = el.ownerDocument.defaultView;
+    const raw = view ? view.getComputedStyle(el).fontSize : '';
+    const parsed = Number.parseFloat(raw);
+    if (raw.trim().endsWith('px') && Number.isFinite(parsed)) {
+      return { px: parsed, raw };
+    }
+    const doc = el.ownerDocument;
+    const probe = doc.createElement('span');
+    probe.setAttribute('data-dv-font-probe', '');
+    const replaced = /^(INPUT|TEXTAREA|IMG|SELECT|CANVAS|VIDEO|BR|HR)$/.test(el.tagName);
+    const host = replaced ? el.parentElement || doc.body : el;
+    probe.style.cssText = [
+      'display:block',
+      'position:absolute',
+      'margin:0',
+      'padding:0',
+      'border:0',
+      'visibility:hidden',
+      'pointer-events:none',
+      'box-sizing:content-box',
+      'line-height:1',
+      replaced ? `font-size:${raw || 'inherit'}` : 'font-size:1em',
+      'height:1em',
+      'width:1em',
+      'min-height:0',
+      'max-height:none',
+      'transform:none',
+      'flex:none',
+      'float:none',
+      'writing-mode:horizontal-tb',
+    ].join(';');
+    host.appendChild(probe);
+    const px = probe.getBoundingClientRect().height;
+    probe.remove();
+    return { px, raw };
+  });
+  if (!Number.isFinite(reading.px) || reading.px <= 0) {
+    throw new Error(
+      `font-size usado inválido: cssom ${JSON.stringify(reading.raw)} layout ${reading.px}`,
+    );
+  }
+  return reading;
+}
 
 /**
  * Cuerpo mínimo de la Biblia offline para la hoja de lectura rápida.
