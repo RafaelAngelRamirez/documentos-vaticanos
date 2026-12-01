@@ -118,6 +118,86 @@ async function main() {
   assert.ok(!chapters.verses.some((verse) => verse.text.startsWith('I. ')));
   assert.ok(!chapters.verses.some((verse) => verse.text.startsWith('XI. ')));
 
+  section('CIC 194 opens Explanatio Symboli 7');
+  const ambroseLabel =
+    'San Ambrosio, Explanatio Symboli, 7: PL 17, 1158D';
+  const ambrose = cite.parsePatristicCite(ambroseLabel);
+  assert.ok(ambrose);
+  assert.strictEqual(ambrose.documentId, cite.AMBROSE_EXPLANATIO_ID);
+  assert.deepStrictEqual(ambrose.locate, { kind: 'section', section: 7 });
+  assert.ok(ambrose.editionNote.startsWith('PL 17, 1158D. '));
+  const cic194 = cic[430].contenido;
+  assert.ok(cic194.includes(ambroseLabel));
+  assert.strictEqual(cic[430].consecutivo, '194');
+  const ambroseSpans = cite.findPatristicSpans(cic194);
+  assert.strictEqual(ambroseSpans.length, 1);
+  assert.strictEqual(ambroseSpans[0].label, ambroseLabel);
+  const explanatio = loadUnits(cite.AMBROSE_EXPLANATIO_ID);
+  const symbol = cite.citedPassageForPatristic(ambrose, explanatio);
+  assert.ok(symbol);
+  assert.strictEqual(symbol.verses.length, 1);
+  assert.ok(symbol.verses[0].text.includes('Romana Ecclesia'));
+  assert.ok(symbol.verses[0].text.includes('Petrus sedit'));
+  assert.ok(!symbol.verses[0].text.includes('duodecim apostoli'));
+  assert.ok(!symbol.verses[0].text.startsWith('7.'));
+
+  const twelve = cite.parsePatristicCite(
+    'cf. San Ambrosio, Explanatio Symboli, 8: PL 17, 1158D',
+  );
+  assert.ok(twelve);
+  assert.deepStrictEqual(twelve.locate, { kind: 'section', section: 8 });
+  const articles = cite.citedPassageForPatristic(twelve, explanatio);
+  assert.ok(articles);
+  assert.ok(articles.verses[0].text.includes('duodecim apostoli'));
+  assert.ok(!articles.verses[0].text.includes('Romana Ecclesia'));
+
+  const seal = cite.citedPassageForPatristic(
+    cite.parsePatristicCite(
+      'San Ambrosio, Explanatio Symboli, 1: PL 17, 1155C',
+    ),
+    explanatio,
+  );
+  assert.ok(seal);
+  assert.ok(seal.verses[0].text.includes('spiritale signaculum'));
+
+  const spaced = cite.findPatristicSpans(
+    'cf. San Ambrosio, Explanatio Symboli,  8: PL 17, 1158D',
+  );
+  assert.strictEqual(spaced.length, 1);
+  assert.strictEqual(
+    spaced[0].label,
+    'San Ambrosio, Explanatio Symboli, 8: PL 17, 1158D',
+  );
+  assert.strictEqual(
+    cite.parsePatristicCite(
+      'San Nicetas de Remesiana, Instructio ad competentes 5, 3, 23 [Explanatio Symboli, 10]: PL 52, 871',
+    ),
+    null,
+  );
+  assert.strictEqual(
+    cite.parsePatristicCite('San Ambrosio, Explanatio Symboli'),
+    null,
+  );
+
+  section('De dominica oratione 23 is that chapter');
+  const prayer = cite.parsePatristicCite(
+    'San Cipriano de Cartago, De dominica Oratione, 23',
+  );
+  assert.ok(prayer);
+  assert.strictEqual(prayer.documentId, cite.CYPRIAN_LORD_PRAYER_ID);
+  assert.deepStrictEqual(prayer.locate, { kind: 'section', section: 23 });
+  const cyprian = loadUnits(cite.CYPRIAN_LORD_PRAYER_ID);
+  const chapter = cite.citedPassageForPatristic(prayer, cyprian);
+  assert.ok(chapter);
+  assert.strictEqual(chapter.verses.length, 1);
+  assert.ok(chapter.verses[0].text.includes('Adjunxit plane'));
+  assert.ok(chapter.verses[0].text.includes('debitoribus'));
+  assert.ok(!chapter.verses[0].text.includes('Neque enim in sacrificiis'));
+  assert.strictEqual(
+    cite.parsePatristicCite('San Cipriano de Cartago, De dominica Oratione'),
+    null,
+  );
+
   section('the title alone does not open the letter');
   assert.strictEqual(cite.parsePatristicCite('Carta a Diogneto'), null);
   assert.strictEqual(

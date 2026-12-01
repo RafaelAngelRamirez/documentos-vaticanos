@@ -631,7 +631,10 @@ export class PuntoComponent implements OnInit, OnDestroy {
   get patristicFootnotes(): string[] {
     const inline = new Set<string>();
     for (const seg of this.segments) {
-      if (seg.type === 'ref' && seg.patristic) inline.add(seg.label);
+      if (seg.type === 'ref' && seg.patristic) {
+        const key = foldCiteLabel(seg.label);
+        if (key) inline.add(key);
+      }
     }
     const out: string[] = [];
     const seen = new Set<string>();
@@ -641,8 +644,9 @@ export class PuntoComponent implements OnInit, OnDestroy {
       const spans = findPatristicSpans(raw);
       if (spans.length !== 1) continue;
       const label = spans[0].label;
-      if (inline.has(label) || seen.has(label)) continue;
-      seen.add(label);
+      const key = foldCiteLabel(label);
+      if (!key || inline.has(key) || seen.has(key)) continue;
+      seen.add(key);
       out.push(label);
     }
     return out;
