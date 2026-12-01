@@ -94,6 +94,25 @@ function clampLineHeight(value: number): number {
   return Math.min(2.0, Math.max(1.4, rounded));
 }
 
+/**
+ * Escala del texto de la app. 18px (el cuerpo del lector) es 1.
+ * Listas, índices, búsqueda, lectura rápida y ajustes usan el mismo factor.
+ */
+export function appTextScale(fontSizePx: number): number {
+  const px = clampInt(
+    fontSizePx,
+    14,
+    28,
+    DEFAULT_READER_PREFERENCES.fontSizePx,
+  );
+  return px / DEFAULT_READER_PREFERENCES.fontSizePx;
+}
+
+/** Tamaño de un texto de diseño (px) al aplicar la preferencia guardada. */
+export function scaledDesignPx(designPx: number, fontSizePx: number): number {
+  return designPx * appTextScale(fontSizePx);
+}
+
 /** Tamaño, interlineado, ancho, tema y fuente dentro de los topes del lector. */
 export function clampReaderPreferences(
   prefs: ReaderPreferences,

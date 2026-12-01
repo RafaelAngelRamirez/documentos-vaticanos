@@ -1612,6 +1612,93 @@ test.describe('viewport móvil 390×844', () => {
     expect(afterVoice[1].lang).toBe('es-MX');
     expect(afterVoice[0].lang).not.toBe(afterVoice[1].lang);
   });
+
+  test.describe('tamaño de texto global', () => {
+    test.use({ serviceWorkers: 'block' });
+
+    test('26px del lector sigue en listas, índice, búsqueda, cita y ajustes', async ({
+      page,
+    }) => {
+      test.setTimeout(180_000);
+      expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+      await page.addInitScript(() => {
+        const raw = localStorage.getItem('reader.prefs.v1');
+        const prefs = raw ? JSON.parse(raw) : {};
+        prefs.fontSizePx = 26;
+        prefs.uiLocale = 'es';
+        prefs.contentLocale = 'es';
+        localStorage.setItem('reader.prefs.v1', JSON.stringify(prefs));
+      });
+      await stubOfflineBible(page);
+
+      const near = (actual: number, expected: number) => {
+        expect(Math.abs(actual - expected), `${actual} vs ${expected}`).toBeLessThan(0.6);
+      };
+      const fontPx = async (selector: string) =>
+        page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      const scale = 26 / 18;
+
+      await page.goto('/biblioteca');
+      await expect(page.locator('.only-mobile .st').first()).toBeVisible({ timeout: 60_000 });
+      near(await fontPx('.only-mobile .st'), 26);
+      near(await fontPx('.only-mobile .sx'), 13 * scale);
+      near(await fontPx('.only-mobile .tab'), 14 * scale);
+
+      await page.goto('/documento/cic-es');
+      await expect(page.locator('.rc-toc-mobile .toc').first()).toBeVisible({
+        timeout: 60_000,
+      });
+      near(await fontPx('.rc-toc-mobile .toc'), 14 * scale);
+
+      await page.goto('/buscar');
+      const box = page.getByRole('searchbox', {
+        name: 'Búsqueda en el texto: palabra, frase o intención',
+      });
+      await expect(box).toBeVisible({ timeout: 30_000 });
+      near(await fontPx('.search-page .field'), 15 * scale);
+      await box.fill('gracia');
+      await expect(page.locator('.srow .st').first()).toBeVisible({ timeout: 20_000 });
+      near(await fontPx('.srow .st'), 26);
+      near(await fontPx('.srow .sx'), 13 * scale);
+
+      await page.goto('/leyendo/cic-es/punto/14');
+      await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/14/, { timeout: 60_000 });
+      await expect(page.locator('.rtxt').first()).toBeVisible({ timeout: 60_000 });
+      near(await fontPx('.rtxt'), 26);
+      const cite = page.getByRole('link', { name: 'Ef 4, 13' }).first();
+      await expect(cite).toBeVisible({ timeout: 30_000 });
+      await cite.click();
+      const sheet = page.getByRole('dialog', { name: 'Lectura rápida' });
+      await expect(sheet).toBeVisible();
+      await expectCitedText(sheet, 'hasta que todos lleguemos a la unidad de la fe');
+      near(
+        await sheet.locator('.pasaje-verse').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+        26,
+      );
+      near(
+        await sheet
+          .getByTestId('cite-quick-origin')
+          .evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+        13 * scale,
+      );
+
+      await page.goto('/ajustes');
+      await expect(page.locator('.setrow').first()).toBeVisible({ timeout: 30_000 });
+      near(await fontPx('.setrow'), 14 * scale);
+      near(await fontPx('.rtxt.preview'), 26);
+      const storedBefore = await page.evaluate(() => localStorage.getItem('reader.prefs.v1'));
+      expect(JSON.parse(storedBefore || '{}').fontSizePx).toBe(26);
+      const fontRow = page.locator('.setrow', {
+        has: page.getByRole('button', { name: 'Aumentar tamaño del texto' }),
+      });
+      await fontRow.getByRole('button', { name: 'Aumentar tamaño del texto' }).click();
+      await expect(fontRow.locator('.szbtn.on')).toHaveText('27');
+      near(await fontPx('.rtxt.preview'), 27);
+      near(await fontPx('.setrow'), (14 * 27) / 18);
+      const storedAfter = await page.evaluate(() => localStorage.getItem('reader.prefs.v1'));
+      expect(JSON.parse(storedAfter || '{}').fontSizePx).toBe(27);
+    });
+  });
 });
 
 /**
