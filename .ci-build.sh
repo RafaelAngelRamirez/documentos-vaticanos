@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # CI entrypoint for n8n sidecar (imperium-build-runner).
-# Critical path is web + Docker deploy. The installable APK is OFF unless
-# DV_BUILD_APK=1 (then the path matches the previous web+APK deploy).
+# Critical path is web + APK + Docker deploy. The installable APK is ON
+# unless DV_BUILD_APK=0. n8n does not set DV_BUILD_APK; this default is the
+# switch the existing build already runs.
 # Electron (esp. Windows/Wine) is OFF by default — opt in with DV_BUILD_ELECTRON=1.
 # AAB and Play stay OFF unless DV_BUILD_AAB=1 or DV_PLAY_UPLOAD=1.
 #
@@ -189,11 +190,13 @@ if [[ "${DV_AGENT_GATE:-0}" == "1" ]]; then
   bash scripts/ci-agent-gate.sh
 fi
 
-# APK is off by default (web still publishes). Opt in: DV_BUILD_APK=1.
-# DV_BUILD_APK is authoritative: n8n still exports DV_REQUIRE_APK=1 and does
-# not set DV_BUILD_APK. That inherited 1 must not demand an APK this run skips.
+# APK is on by default (web still publishes with it). Opt out: DV_BUILD_APK=0.
+# DV_BUILD_APK is authoritative. n8n exports DV_REQUIRE_APK=1 and does not set
+# DV_BUILD_APK, so the default builds the APK and requires it on deploy.
+# An explicit 0 still clears that inherited 1, so a skipped build does not
+# fail collect with "DV_REQUIRE_APK=1 but APK missing".
 apk_require_from_build() {
-  if [[ "${DV_BUILD_APK:-0}" == "1" ]]; then
+  if [[ "${DV_BUILD_APK:-1}" == "1" ]]; then
     DV_BUILD_APK=1
     DV_REQUIRE_APK=1
   else

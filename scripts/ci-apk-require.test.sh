@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # The n8n runner exports DV_REQUIRE_APK=1 and does not set DV_BUILD_APK.
-# ${DV_REQUIRE_APK:-$DV_BUILD_APK} kept that 1 and collect failed with
-# "DV_REQUIRE_APK=1 but APK missing". DV_BUILD_APK=0 is authoritative.
+# The default is 1, so that case builds the APK and requires it.
+# An explicit DV_BUILD_APK=0 is still authoritative: the old
+# ${DV_REQUIRE_APK:-$DV_BUILD_APK} kept an inherited 1 and collect failed
+# with "DV_REQUIRE_APK=1 but APK missing".
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,13 +28,13 @@ resolve() {
 }
 
 inherited="$(resolve -u DV_BUILD_APK DV_REQUIRE_APK=1)"
-[[ "$inherited" == "0 0" ]] || fail "inherited DV_REQUIRE_APK=1 with unset DV_BUILD_APK resolved to '$inherited'"
+[[ "$inherited" == "1 1" ]] || fail "unset DV_BUILD_APK with inherited DV_REQUIRE_APK=1 resolved to '$inherited'"
 
 explicit_off="$(resolve DV_BUILD_APK=0 DV_REQUIRE_APK=1)"
 [[ "$explicit_off" == "0 0" ]] || fail "DV_BUILD_APK=0 with inherited require resolved to '$explicit_off'"
 
 unset_both="$(resolve -u DV_BUILD_APK -u DV_REQUIRE_APK)"
-[[ "$unset_both" == "0 0" ]] || fail "unset flags resolved to '$unset_both'"
+[[ "$unset_both" == "1 1" ]] || fail "unset flags resolved to '$unset_both'"
 
 on="$(resolve -u DV_REQUIRE_APK DV_BUILD_APK=1)"
 [[ "$on" == "1 1" ]] || fail "DV_BUILD_APK=1 resolved to '$on'"
