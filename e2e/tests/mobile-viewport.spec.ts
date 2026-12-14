@@ -1813,44 +1813,59 @@ type UsedFont = { px: number; raw: string };
  * pinta hijos, así que la sonda va al padre con el valor especificado.
  */
 async function usedFontPx(locator: Locator): Promise<UsedFont> {
-  const reading = await locator.evaluate((el) => {
-    const view = el.ownerDocument.defaultView;
-    const raw = view ? view.getComputedStyle(el).fontSize : '';
-    const parsed = Number.parseFloat(raw);
-    if (raw.trim().endsWith('px') && Number.isFinite(parsed)) {
-      return { px: parsed, raw };
-    }
-    const doc = el.ownerDocument;
-    const probe = doc.createElement('span');
-    probe.setAttribute('data-dv-font-probe', '');
-    const replaced = /^(INPUT|TEXTAREA|IMG|SELECT|CANVAS|VIDEO|BR|HR)$/.test(el.tagName);
-    const host = replaced ? el.parentElement || doc.body : el;
-    probe.style.cssText = [
-      'display:block',
-      'position:absolute',
-      'margin:0',
-      'padding:0',
-      'border:0',
-      'visibility:hidden',
-      'pointer-events:none',
-      'box-sizing:content-box',
-      'line-height:1',
-      replaced ? `font-size:${raw || 'inherit'}` : 'font-size:1em',
-      'height:1em',
-      'width:1em',
-      'min-height:0',
-      'max-height:none',
-      'transform:none',
-      'flex:none',
-      'float:none',
-      'writing-mode:horizontal-tb',
-    ].join(';');
-    host.appendChild(probe);
-    const px = probe.getBoundingClientRect().height;
-    probe.remove();
-    return { px, raw };
-  });
-  if (!Number.isFinite(reading.px) || reading.px <= 0) {
+  let reading: UsedFont = { px: 0, raw: '' };
+  // El estante vuelve a pintar mientras llegan textos. Un nodo ya desconectado
+  // no tiene defaultView: getComputedStyle da "" y la sonda mide 0. Se vuelve
+  // a tomar el nodo visible, que es el que el usuario está leyendo.
+  try {
+    await expect
+      .poll(async () => {
+        reading = await locator.evaluate((el) => {
+          const view = el.isConnected ? el.ownerDocument.defaultView : null;
+          if (!view) {
+            return { px: 0, raw: '' };
+          }
+          const raw = view.getComputedStyle(el).fontSize || '';
+          const parsed = Number.parseFloat(raw);
+          if (raw.trim().endsWith('px') && Number.isFinite(parsed) && parsed > 0) {
+            return { px: parsed, raw };
+          }
+          const doc = el.ownerDocument;
+          const probe = doc.createElement('span');
+          probe.setAttribute('data-dv-font-probe', '');
+          const replaced = /^(INPUT|TEXTAREA|IMG|SELECT|CANVAS|VIDEO|BR|HR)$/.test(
+            el.tagName,
+          );
+          const host = replaced ? el.parentElement || doc.body : el;
+          probe.style.cssText = [
+            'display:block',
+            'position:absolute',
+            'margin:0',
+            'padding:0',
+            'border:0',
+            'visibility:hidden',
+            'pointer-events:none',
+            'box-sizing:content-box',
+            'line-height:1',
+            replaced ? `font-size:${raw || 'inherit'}` : 'font-size:1em',
+            'height:1em',
+            'width:1em',
+            'min-height:0',
+            'max-height:none',
+            'transform:none',
+            'flex:none',
+            'float:none',
+            'writing-mode:horizontal-tb',
+          ].join(';');
+          host.appendChild(probe);
+          const px = probe.getBoundingClientRect().height;
+          probe.remove();
+          return { px, raw };
+        });
+        return reading.px;
+      }, { timeout: 5_000 })
+      .toBeGreaterThan(0);
+  } catch {
     throw new Error(
       `font-size usado inválido: cssom ${JSON.stringify(reading.raw)} layout ${reading.px}`,
     );
