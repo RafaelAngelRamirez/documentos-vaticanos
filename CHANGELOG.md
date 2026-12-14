@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.80](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.79...v0.0.80) (2026-12-14)
+
 ### [0.0.79](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.78...v0.0.79) (2026-12-14)
 
 ### [0.0.78](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.77...v0.0.78) (2026-12-01)
