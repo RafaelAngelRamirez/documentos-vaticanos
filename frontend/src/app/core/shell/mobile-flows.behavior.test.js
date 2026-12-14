@@ -249,6 +249,64 @@ async function main() {
     'apk',
     origin,
   );
+
+  section('Play no ofrece el APK; el sideload sí');
+  const remoteApk = {
+    version: '0.0.79',
+    downloads: { apk: STABLE.apk },
+  };
+  const play = update.resolveUpdate('0.0.44', remoteApk, 'apk', origin, {
+    installerPackageName: update.PLAY_STORE_INSTALLER,
+  });
+  assert.strictEqual(play.available, false);
+  assert.strictEqual(play.reason, 'play_store');
+  assert.ok(!play.downloadUrl, 'Play no trae URL de APK');
+  const playId = update.resolveUpdate('0.0.44', remoteApk, 'apk', origin, {
+    applicationId: update.PLAY_APPLICATION_ID,
+  });
+  assert.strictEqual(playId.available, false);
+  assert.strictEqual(playId.reason, 'play_store');
+  const sideload = update.resolveUpdate('0.0.44', remoteApk, 'apk', origin, {
+    installerPackageName: 'com.google.android.packageinstaller',
+    applicationId: 'digital.documentosvaticanos.app',
+  });
+  assert.strictEqual(sideload.available, true);
+  assert.strictEqual(sideload.platform, 'apk');
+  assert.strictEqual(sideload.version, '0.0.79');
+  assert.strictEqual(
+    sideload.downloadUrl,
+    update.absolutizeDownloadUrl(STABLE.apk, origin),
+  );
+  const inicioHtml = fs.readFileSync(
+    path.join(
+      REPO,
+      'frontend/src/app/pages/inicio/inicio.component.html',
+    ),
+    'utf8',
+  );
+  assert.ok(
+    inicioHtml.includes('Descarga el instalador e instálalo'),
+    'el texto del aviso APK sigue',
+  );
+  assert.ok(inicioHtml.includes('manualmente'));
+  assert.ok(inicioHtml.includes('*ngIf="appUpdate as u"'));
+  const mainJava = fs.readFileSync(
+    path.join(
+      REPO,
+      'frontend/android/app/src/main/java/digital/documentosvaticanos/app/MainActivity.java',
+    ),
+    'utf8',
+  );
+  assert.ok(mainJava.includes('getInstallSourceInfo'));
+  assert.ok(mainJava.includes('getInstallerPackageName'));
+  const serviceSrc = fs.readFileSync(
+    path.join(REPO, 'frontend/src/app/core/downloads/app-update.service.ts'),
+    'utf8',
+  );
+  assert.ok(serviceSrc.includes('readInstallerPackageName'));
+  assert.ok(serviceSrc.includes('getInfo'));
+  console.log('play · sin aviso de APK');
+  console.log(`apk · ${sideload.downloadUrl}`);
   assert.strictEqual(newer.available, true);
   assert.strictEqual(newer.platform, 'apk');
   assert.strictEqual(

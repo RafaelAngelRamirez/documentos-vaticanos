@@ -1,7 +1,11 @@
 package digital.documentosvaticanos.app;
 
+import android.content.pm.InstallSourceInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -30,12 +34,14 @@ public class MainActivity extends BridgeActivity {
         // Full-bleed viewport; chrome clearance comes from injected CSS insets.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         installSafeAreaInsetBridge();
+        publishInstallSource();
     }
 
     @Override
     public void onStart() {
         super.onStart();
         // Re-publish after bridge/WebView is fully up (SPA first paint race).
+        publishInstallSource();
         publishSafeArea(lastTopDp, lastRightDp, lastBottomDp, lastLeftDp);
         View content = findViewById(android.R.id.content);
         if (content != null) {
@@ -80,6 +86,64 @@ public class MainActivity extends BridgeActivity {
             }
         );
         ViewCompat.requestApplyInsets(content);
+    }
+
+    /**
+     * Installing package for this app. API 30+ uses
+     * {@code getInstallSourceInfo().getInstallingPackageName()}; older
+     * platforms use {@code getInstallerPackageName}. Play is
+     * {@code com.android.vending}. The WebView reads it as
+     * {@code DvInstallSource.getInstallerPackageName()}.
+     */
+    private String readInstallerPackageName() {
+        final String pkg = getPackageName();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                InstallSourceInfo info = getPackageManager().getInstallSourceInfo(pkg);
+                if (info != null) {
+                    String installing = info.getInstallingPackageName();
+                    if (installing != null && !installing.isEmpty()) {
+                        return installing;
+                    }
+                }
+            } catch (PackageManager.NameNotFoundException ignored) {
+                // Fall through to the legacy installer name.
+            } catch (RuntimeException ignored) {
+                // Fall through to the legacy installer name.
+            }
+        }
+        try {
+            String legacy = getPackageManager().getInstallerPackageName(pkg);
+            return legacy == null ? "" : legacy;
+        } catch (RuntimeException ignored) {
+            return "";
+        }
+    }
+
+    private void publishInstallSource() {
+        if (getBridge() == null || getBridge().getWebView() == null) {
+            return;
+        }
+        getBridge()
+            .getWebView()
+            .addJavascriptInterface(
+                new InstallSourceJs(readInstallerPackageName()),
+                "DvInstallSource"
+            );
+    }
+
+    /** Public so the WebView JavascriptInterface lookup can see the method. */
+    public static final class InstallSourceJs {
+        private final String installerPackageName;
+
+        InstallSourceJs(String name) {
+            this.installerPackageName = name == null ? "" : name;
+        }
+
+        @JavascriptInterface
+        public String getInstallerPackageName() {
+            return installerPackageName;
+        }
     }
 
     private void publishSafeArea(int top, int right, int bottom, int left) {

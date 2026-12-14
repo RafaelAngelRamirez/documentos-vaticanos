@@ -25,7 +25,7 @@
   <ng-container *ngIf="!loading_docs && !load_error && hasQuery && shelfMode">
     <div class="fs12 muted count">{{ countLabel }}</div>
     <div class="shelf-columns">
-      <section class="shelf-col" *ngFor="let col of shelfColumns">
+      <section class="shelf-col" *ngFor="let col of shelfColumns; trackBy: trackColumn">
         <h2 class="shelf-h">{{ col.label }}</h2>
         <p *ngIf="!col.rows.length" class="fs13 muted empty">{{ col.empty }}</p>
         <div class="shelf-alts" *ngIf="col.alternatives.length">
@@ -40,7 +40,7 @@
         </div>
         <div
           class="srow"
-          *ngFor="let row of col.rows"
+          *ngFor="let row of col.rows; trackBy: trackRow"
           role="link"
           tabindex="0"
           (click)="openRow(row)"
@@ -67,7 +67,7 @@
 
     <div
       class="srow"
-      *ngFor="let row of visibleRows"
+      *ngFor="let row of visibleRows; trackBy: trackRow"
       role="link"
       tabindex="0"
       (click)="openRow(row)"

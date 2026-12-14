@@ -180,6 +180,24 @@ export class BuscadorComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * La columna se vuelve a armar en cada paquete que llega. La misma id
+   * conserva el nodo: si no, la fila visible se desconecta a media medición.
+   */
+  trackColumn(_index: number, column: ShelfColumnView): string {
+    return column.id;
+  }
+
+  /** Obra + unidad. El objeto de la fila es nuevo; el nodo que se lee, no. */
+  trackRow(_index: number, row: SearchRow): string {
+    const doc = row.resultado?.doc;
+    const docId = (doc?.id || doc?.nombre || row.title || '').trim();
+    const unit = row.punto?.article?.index_array;
+    const mark = row.mark || '';
+    const study = row.study ? '1' : '0';
+    return `${docId}:${unit ?? ''}:${mark}:${study}`;
+  }
+
   /** True when the service already holds a query the child must paint. */
   private queryPending(terminos: TermsProcessed | null | undefined): boolean {
     if (!terminos) return false;

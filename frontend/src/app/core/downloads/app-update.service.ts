@@ -1,14 +1,18 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { catchError, map, take } from 'rxjs/operators';
+import { BehaviorSubject, Observable, from, of } from 'rxjs';
+import { catchError, map, switchMap, take } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { DownloadsManifest } from './downloads.models';
 import {
+  InstallSourceBridge,
   UpdateAvailable,
+  UpdateInstallContext,
   UpdateResolution,
   detectUpdatePlatform,
+  readInstallerPackageName,
   remoteManifestUrl,
   resolveUpdate,
   shouldAutoCheckAppUpdate,
@@ -25,7 +29,9 @@ type ShellBridge = {
 
 /**
  * Checks the public production downloads manifest for a newer installer.
- * Active on Capacitor (APK) and Electron only; silent no-op on web browser.
+ * Active on Capacitor and Electron; silent no-op on the web browser.
+ * A Play install (installer com.android.vending, or application id com.docvat)
+ * does not get the manual APK notice. Sideload APK still does.
  * Network / JSON / CORS failures never throw and never block the offline reader.
  */
 @Injectable({ providedIn: 'root' })
@@ -97,25 +103,77 @@ export class AppUpdateService {
       processPlatform: this.electronProcessPlatform(),
     });
 
-    this.http
-      .get<DownloadsManifest>(url, {
-        // Avoid interceptor attaching JWT to a public CDN/static host
-        headers: { Accept: 'application/json' },
-      })
+    const context$ = isNative
+      ? from(this.readNativeInstall())
+      : of<UpdateInstallContext | null>(null);
+
+    context$
       .pipe(
         take(1),
-        map((manifest) =>
-          resolveUpdate(environment.version, manifest, platform, origin)
+        switchMap((install) =>
+          this.http
+            .get<DownloadsManifest>(url, {
+              // Avoid interceptor attaching JWT to a public CDN/static host
+              headers: { Accept: 'application/json' },
+            })
+            .pipe(
+              take(1),
+              map((manifest) =>
+                resolveUpdate(
+                  environment.version,
+                  manifest,
+                  platform,
+                  origin,
+                  install
+                )
+              ),
+              catchError(
+                () =>
+                  of(
+                    resolveUpdate(
+                      environment.version,
+                      null,
+                      platform,
+                      origin,
+                      install
+                    )
+                  ) as Observable<UpdateResolution>
+              )
+            )
         ),
         catchError(() =>
           of(
-            resolveUpdate(environment.version, null, platform, origin)
-          ) as Observable<UpdateResolution>
+            resolveUpdate(environment.version, null, platform, origin, null)
+          )
         )
       )
       .subscribe((resolution) => {
         this.state$.next(resolution);
       });
+  }
+
+  /**
+   * Installer package from MainActivity, plus the runtime application id
+   * (`com.docvat` on the Play AAB, sideload id on the APK).
+   */
+  private readNativeInstall(): Promise<UpdateInstallContext> {
+    const installerPackageName = readInstallerPackageName(
+      this.installSourceBridge()
+    );
+    return this.nativeApplicationId().then((applicationId) => ({
+      installerPackageName,
+      applicationId,
+    }));
+  }
+
+  private async nativeApplicationId(): Promise<string | null> {
+    try {
+      const info = await App.getInfo();
+      const id = info && info.id ? String(info.id).trim() : '';
+      return id || null;
+    } catch {
+      return null;
+    }
   }
 
   /** Remember that the user dismissed this remote version (local only). */
@@ -171,6 +229,14 @@ export class AppUpdateService {
         // ignore
       }
     }
+  }
+
+  private installSourceBridge(): InstallSourceBridge | undefined {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+    return (window as Window & { DvInstallSource?: InstallSourceBridge })
+      .DvInstallSource;
   }
 
   private shellBridge(): ShellBridge | undefined {
