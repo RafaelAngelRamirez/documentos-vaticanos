@@ -48,7 +48,32 @@ export interface UpdateNotAvailable {
     | 'invalid_remote'
     | 'missing_path'
     | 'no_platform'
-    | 'no_manifest';
+    | 'no_manifest'
+    | 'play_store';
+}
+
+/**
+ * Google Play's installer package (`PackageManager.getInstallSourceInfo` /
+ * `getInstallerPackageName`).
+ */
+export const PLAY_STORE_INSTALLER = 'com.android.vending';
+
+/**
+ * Play application id already used by the signed AAB
+ * (`DV_PACKAGE_NAME`, default in `.ci-build.sh` / `package-aab.sh`).
+ * The sideload APK keeps `digital.documentosvaticanos.app`.
+ */
+export const PLAY_APPLICATION_ID = 'com.docvat';
+
+/** What the native shell knows about who installed this build. */
+export interface UpdateInstallContext {
+  installerPackageName?: string | null;
+  applicationId?: string | null;
+}
+
+/** Bridge MainActivity adds on the WebView (`DvInstallSource`). */
+export interface InstallSourceBridge {
+  getInstallerPackageName?: () => string | null | undefined;
 }
 
 export type UpdateResolution = UpdateAvailable | UpdateNotAvailable;
@@ -176,15 +201,57 @@ export function absolutizeDownloadUrl(
   return `${origin}${path}`;
 }
 
+/** Read the installer package the Android shell published. Empty → null. */
+export function readInstallerPackageName(
+  bridge: InstallSourceBridge | null | undefined
+): string | null {
+  if (!bridge || typeof bridge.getInstallerPackageName !== 'function') {
+    return null;
+  }
+  try {
+    const name = bridge.getInstallerPackageName();
+    if (typeof name !== 'string') {
+      return null;
+    }
+    const trimmed = name.trim();
+    return trimmed || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Play distribution: installed by `com.android.vending`, or this binary is
+ * the Play application id (`com.docvat`). Either one is enough. Sideload
+ * APK is neither, and keeps the manual installer notice.
+ */
+export function isPlayDistribution(
+  install: UpdateInstallContext | null | undefined
+): boolean {
+  if (!install) {
+    return false;
+  }
+  const installer = (install.installerPackageName || '').trim();
+  const applicationId = (install.applicationId || '').trim();
+  return (
+    installer === PLAY_STORE_INSTALLER || applicationId === PLAY_APPLICATION_ID
+  );
+}
+
 /**
  * Resolve whether a remote downloads manifest offers a newer installer for
  * the given platform. Pure: no I/O; failures → available:false (never throws).
+ *
+ * On Android, pass the install context. A Play install never gets the APK
+ * download notice (`play_store`). Omit it for Electron and for the sideload
+ * default used by older callers.
  */
 export function resolveUpdate(
   localVersion: string | null | undefined,
   manifest: UpdateManifestInput | null | undefined,
   platform: UpdatePlatform | null,
-  downloadsOrigin: string
+  downloadsOrigin: string,
+  install?: UpdateInstallContext | null
 ): UpdateResolution {
   if (!platform) {
     return { available: false, reason: 'no_platform' };
@@ -220,6 +287,9 @@ export function resolveUpdate(
   const downloadUrl = absolutizeDownloadUrl(rel, downloadsOrigin);
   if (!downloadUrl) {
     return { available: false, reason: 'missing_path' };
+  }
+  if (platform === 'apk' && isPlayDistribution(install)) {
+    return { available: false, reason: 'play_store' };
   }
   return {
     available: true,

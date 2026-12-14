@@ -56,6 +56,10 @@ async function main() {
     absolutizeDownloadUrl,
     remoteManifestUrl,
     shouldAutoCheckAppUpdate,
+    isPlayDistribution,
+    readInstallerPackageName,
+    PLAY_STORE_INSTALLER,
+    PLAY_APPLICATION_ID,
   } = await loadLogic();
 
   section('parseSemver / compareSemver');
@@ -194,6 +198,91 @@ async function main() {
     assert.strictEqual(r.available, true);
   }
 
+  section('Play install: no manual APK notice');
+  const newerApk = fixtureManifest('0.0.79');
+  {
+    const play = resolveUpdate('0.0.44', newerApk, 'apk', ORIGIN, {
+      installerPackageName: PLAY_STORE_INSTALLER,
+      applicationId: 'digital.documentosvaticanos.app',
+    });
+    assert.strictEqual(play.available, false);
+    assert.strictEqual(play.reason, 'play_store');
+    assert.strictEqual(play.downloadUrl, undefined);
+  }
+  {
+    const playPkg = resolveUpdate('0.0.44', newerApk, 'apk', ORIGIN, {
+      installerPackageName: null,
+      applicationId: PLAY_APPLICATION_ID,
+    });
+    assert.strictEqual(playPkg.available, false);
+    assert.strictEqual(playPkg.reason, 'play_store');
+  }
+  {
+    const same = resolveUpdate('0.0.79', newerApk, 'apk', ORIGIN, {
+      installerPackageName: PLAY_STORE_INSTALLER,
+    });
+    assert.strictEqual(same.available, false);
+    assert.strictEqual(same.reason, 'same_or_older');
+  }
+
+  section('APK sideload: manual installer notice unchanged');
+  {
+    const apk = resolveUpdate('0.0.44', newerApk, 'apk', ORIGIN, {
+      installerPackageName: 'com.google.android.packageinstaller',
+      applicationId: 'digital.documentosvaticanos.app',
+    });
+    assert.strictEqual(apk.available, true);
+    assert.strictEqual(apk.version, '0.0.79');
+    assert.strictEqual(apk.platform, 'apk');
+    assert.strictEqual(
+      apk.downloadUrl,
+      ORIGIN + '/downloads/documentos-vaticanos.apk'
+    );
+    assert.strictEqual(apk.localVersion, '0.0.44');
+  }
+  {
+    const unknown = resolveUpdate('0.0.44', newerApk, 'apk', ORIGIN, null);
+    assert.strictEqual(unknown.available, true);
+    assert.strictEqual(
+      unknown.downloadUrl,
+      ORIGIN + '/downloads/documentos-vaticanos.apk'
+    );
+  }
+  {
+    const desktop = resolveUpdate('0.0.44', newerApk, 'linux', ORIGIN, {
+      installerPackageName: PLAY_STORE_INSTALLER,
+      applicationId: PLAY_APPLICATION_ID,
+    });
+    assert.strictEqual(desktop.available, true);
+    assert.strictEqual(desktop.platform, 'linux');
+  }
+  assert.strictEqual(
+    isPlayDistribution({ installerPackageName: 'com.android.vending' }),
+    true
+  );
+  assert.strictEqual(
+    isPlayDistribution({ applicationId: 'com.docvat' }),
+    true
+  );
+  assert.strictEqual(
+    isPlayDistribution({
+      installerPackageName: 'com.android.shell',
+      applicationId: 'digital.documentosvaticanos.app',
+    }),
+    false
+  );
+  assert.strictEqual(
+    readInstallerPackageName({
+      getInstallerPackageName: () => ' com.android.vending ',
+    }),
+    'com.android.vending'
+  );
+  assert.strictEqual(readInstallerPackageName(null), null);
+  assert.strictEqual(
+    readInstallerPackageName({ getInstallerPackageName: () => '' }),
+    null
+  );
+
   section('detectUpdatePlatform');
   assert.strictEqual(
     detectUpdatePlatform({ isNativePlatform: true, isElectron: false }),
@@ -267,6 +356,36 @@ async function main() {
   assert.ok(
     serviceSrc.includes('catchError') || serviceSrc.includes('catch'),
     'service swallows network errors'
+  );
+  assert.ok(
+    serviceSrc.includes('readInstallerPackageName') &&
+      serviceSrc.includes('DvInstallSource'),
+    'service reads the Android installer bridge'
+  );
+  assert.ok(
+    serviceSrc.includes('getInfo'),
+    'service reads the runtime application id'
+  );
+
+  section('MainActivity publishes the Play installer package');
+  const mainActivity = fs.readFileSync(
+    path.join(
+      FRONTEND,
+      'android/app/src/main/java/digital/documentosvaticanos/app/MainActivity.java'
+    ),
+    'utf8'
+  );
+  assert.ok(
+    mainActivity.includes('getInstallSourceInfo'),
+    'API 30 install source'
+  );
+  assert.ok(
+    mainActivity.includes('getInstallerPackageName'),
+    'legacy installer package'
+  );
+  assert.ok(
+    mainActivity.includes('DvInstallSource'),
+    'WebView bridge name'
   );
 
   section('environments pin public downloads origin');
