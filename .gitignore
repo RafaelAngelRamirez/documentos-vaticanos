@@ -88,6 +88,7 @@ __pycache__/
 
 # Voz Piper: el ONNX de la escucha no entra en git. Lo baja scripts/fetch-piper-daniela.sh
 frontend/android/.tts-cache/
+frontend/android/.android-sdk/
 frontend/android/app/src/main/assets/tts/*.onnx
 frontend/android/app/src/main/assets/tts/*.onnx.json
 frontend/android/app/src/main/assets/tts/espeak-ng-data/
