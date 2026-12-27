@@ -7,6 +7,23 @@
     {{ load_error }}
   </div>
 
+  <div *ngIf="hybridNotice" class="hybrid-notice fs13" role="status" data-testid="buscar-hybrid-notice">
+    {{ hybridNotice }}
+    <button
+      *ngIf="hybridNotice.indexOf('consulta original') >= 0"
+      type="button"
+      class="chip"
+      data-testid="buscar-revert-query"
+      (click)="revertHybridQuery()"
+    >
+      Volver a la consulta original
+    </button>
+  </div>
+  <section *ngIf="hybridStudyPrompt" class="hybrid-study" data-testid="buscar-study-pack">
+    <h2 class="shelf-h">{{ hybridStudyTitle }}</h2>
+    <pre class="fs12">{{ hybridStudyPrompt }}</pre>
+  </section>
+
   <ng-container *ngIf="!load_error && hasQuery && shelfMode">
     <div class="shelf-chips" role="group" aria-label="Estantes">
       <button
