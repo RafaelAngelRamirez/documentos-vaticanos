@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.82](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.81...v0.0.82) (2026-12-27)
+
+
+### Features
+
+* **android:** icono y splash DV de la identidad existente ([#123](https://github.com/RafaelAngelRamirez/documentos-vaticanos/issues/123)) ([8168729](https://github.com/RafaelAngelRamirez/documentos-vaticanos/commit/8168729371eda4290b533adc5b4d77718f3603a0)), closes [#121212](https://github.com/RafaelAngelRamirez/documentos-vaticanos/issues/121212) [#c4a064](https://github.com/RafaelAngelRamirez/documentos-vaticanos/issues/c4a064)
+
 ### [0.0.81](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.80...v0.0.81) (2026-12-27)
 
 ### [0.0.80](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.79...v0.0.80) (2026-12-14)
