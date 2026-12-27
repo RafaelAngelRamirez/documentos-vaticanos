@@ -45,9 +45,17 @@ import {
 import { AnotacionesService } from 'src/app/services/anotaciones.service';
 import { findUnitIndexForJump } from 'src/app/core/reading/reader-jump.logic';
 import {
-  downloadLocalText,
+  exportOutcomeKey,
   formatAnotacionesExport,
+  saveLocalText,
 } from 'src/app/core/reading/anotaciones-export.logic';
+import {
+  formatReaderPosition,
+  formatReaderRange,
+  readerPlaceLabel,
+  readingAnchorIndex,
+  unitHasReadableBody,
+} from 'src/app/core/reading/reader-position.logic';
 import {
   adoptSpiedUnit,
   cite,
@@ -924,7 +932,7 @@ export class LectorComponent implements OnInit, OnDestroy {
   get narrLabel(): string {
     const total = this.document?.documento.length ?? 0;
     if (!total) return 'Narrador';
-    return `Nº ${this.unidadLabelAt(this.narrIndex)} de ${total.toLocaleString('es')}`;
+    return formatReaderPosition(this.document?.documento, this.narrIndex, total);
   }
 
   get narrProgressPct(): number {
@@ -1645,13 +1653,20 @@ export class LectorComponent implements OnInit, OnDestroy {
     return this.actual_superior_limit < len;
   }
 
-  /** rhead: rango del tramo cargado, p. ej. «Nº 17–19». */
+  unitHasReadableBody = unitHasReadableBody;
+
+  /** rhead: rango del tramo cargado, p. ej. «Nº 17–19» o «Gn 1, 1–24». */
   get rangoLabel(): string {
-    const arts = this.actual_articles;
-    if (!arts.length) return '';
-    const first = this.unidadLabelDe(arts[0]);
-    const last = this.unidadLabelDe(arts[arts.length - 1]);
-    return first === last ? `Nº ${first}` : `Nº ${first}–${last}`;
+    return formatReaderRange(
+      this.document?.documento,
+      this.actual_inferior_limit,
+      this.actual_superior_limit,
+    );
+  }
+
+  get rangoIsCite(): boolean {
+    return /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/.test(this.rangoLabel) &&
+      !this.rangoLabel.startsWith('Nº');
   }
 
   /** Cuerpo del párrafo visible. Vacío si todavía no hay unidad. */
@@ -1662,13 +1677,14 @@ export class LectorComponent implements OnInit, OnDestroy {
       .trim();
   }
 
-  /** rfoot izquierda: «Nº 17 de 246». */
+  /** rfoot izquierda: «Nº 73 de 5.092» o «Gn 1, 1 de 35.645». */
   get posLabel(): string {
     const total = this.document?.documento.length ?? 0;
-    if (!total) return '';
-    return `Nº ${this.unidadLabelAt(this.visibleIndex)} de ${total.toLocaleString(
-      'es'
-    )}`;
+    return formatReaderPosition(
+      this.document?.documento,
+      this.visibleIndex,
+      total,
+    );
   }
 
   /** rfoot derecha: porcentaje estimado. */
@@ -1893,15 +1909,21 @@ export class LectorComponent implements OnInit, OnDestroy {
     this.navigationService.openReading(id, { unitIndex, stack: 'keep' });
   }
 
-  exportDocumentNotes(): void {
+  async exportDocumentNotes(): Promise<void> {
     const body = formatAnotacionesExport(this.documentNotes);
     if (!body) {
       this.exportMsg = this.t('reader.export_empty');
       return;
     }
     const id = this.document?.id || 'lectura';
-    downloadLocalText(`dv-notas-${id}.txt`, body);
-    this.exportMsg = this.t('reader.export_done');
+    let native = false;
+    try {
+      native = Capacitor.isNativePlatform();
+    } catch {
+      native = false;
+    }
+    const result = await saveLocalText(`dv-notas-${id}.txt`, body, { native });
+    this.exportMsg = this.t(exportOutcomeKey(result));
   }
 
   setTheme(theme: ReaderTheme): void {
@@ -2161,24 +2183,29 @@ export class LectorComponent implements OnInit, OnDestroy {
   /** Move the window to this unit. Does not subscribe when the book is loaded. */
   private focusUnit(place: Cite, generation: number): void {
     this.paintGeneration = generation;
-    this.focusIndex = place.unitIndex;
-    this.visibleIndex = place.unitIndex;
+    const units = this.document?.documento;
+    const unitIndex =
+      parseUnitIndex(
+        units ? readingAnchorIndex(units, place.unitIndex) : place.unitIndex,
+      ) ?? place.unitIndex;
+    this.focusIndex = unitIndex;
+    this.visibleIndex = unitIndex;
     const rendered = this.actual_articles.some(
-      (article) => article.article.index_array === place.unitIndex,
+      (article) => article.article.index_array === unitIndex,
     );
     if (!rendered) this.rebuildWindow();
     const terms = this.navigationService.highlightFor(place);
     const focus = this.actual_articles.find(
-      (article) => article.article.index_array === place.unitIndex,
+      (article) => article.article.index_array === unitIndex,
     );
     if (focus && terms?.length) {
       focus.terms_pure = [...terms];
     }
-    this.visibleIndex = place.unitIndex;
-    this.pinnedUnit = place.unitIndex;
+    this.visibleIndex = unitIndex;
+    this.pinnedUnit = unitIndex;
     this.pinScrolled = false;
     this.reportVisible(place);
-    this.scrollPinnedUnitIntoView(place.unitIndex);
+    this.scrollPinnedUnitIntoView(unitIndex);
     this.restoreReadAloudIfNeeded();
     this.maybeAutoNarr();
   }
@@ -2191,11 +2218,13 @@ export class LectorComponent implements OnInit, OnDestroy {
     const wait = attempt === 0 ? 0 : 50;
     setTimeout(() => {
       if (this.closing || this.pinnedUnit !== unit) return;
+      const units = this.document?.documento;
+      const target = units ? readingAnchorIndex(units, unit) : unit;
       const el = this.host.nativeElement.querySelector(
-        `app-punto[data-unit="${unit}"]`,
+        `app-punto[data-unit="${target}"]`,
       );
       if (!el) {
-        if (attempt < 5) this.scrollPinnedUnitIntoView(unit, attempt + 1);
+        if (attempt < 40) this.scrollPinnedUnitIntoView(unit, attempt + 1);
         return;
       }
       this.pinScrolled = true;
@@ -2212,8 +2241,10 @@ export class LectorComponent implements OnInit, OnDestroy {
   private pinView(): 'pending' | 'visible' | 'hidden' {
     const pinned = this.pinnedUnit;
     if (pinned == null || !this.pinScrolled) return 'pending';
+    const units = this.document?.documento;
+    const target = units ? readingAnchorIndex(units, pinned) : pinned;
     const el = this.host.nativeElement.querySelector(
-      `app-punto[data-unit="${pinned}"]`,
+      `app-punto[data-unit="${target}"]`,
     );
     if (!el || typeof window === 'undefined') return 'pending';
     const rect = el.getBoundingClientRect();
@@ -2282,13 +2313,15 @@ export class LectorComponent implements OnInit, OnDestroy {
    */
   private extendWindow(direction: 'down' | 'up'): void {
     const total = this.document?.documento.length ?? 0;
+    const holdUnit =
+      this.pinnedUnit != null ? this.pinnedUnit : this.firstVisibleUnit();
     const next = extendRenderedRange(
       { lo: this.actual_inferior_limit, hi: this.actual_superior_limit },
       total,
       this.quantity_to_load,
       direction,
       READER_MAX_RENDERED,
-      holdUnitForExtend(this.firstVisibleUnit()),
+      holdUnitForExtend(holdUnit),
     );
     if (
       next.lo === this.actual_inferior_limit &&
@@ -2417,8 +2450,7 @@ export class LectorComponent implements OnInit, OnDestroy {
 
   /** Etiqueta de unidad para un índice global del documento. */
   private unidadLabelAt(index: number): string {
-    const art = this.document?.documento[index];
-    return unitDisplayLabel(art, index);
+    return readerPlaceLabel(this.document?.documento, index);
   }
 
   private unidadLabelDe(info: ArticleInfo | undefined): string {
@@ -2433,6 +2465,13 @@ export class LectorComponent implements OnInit, OnDestroy {
   /** First unit that still intersects the viewport, or the spied index. */
   private firstVisibleUnit(): number {
     if (typeof window === 'undefined') return this.visibleIndex;
+    const pinned = this.pinnedUnit;
+    if (pinned != null) {
+      const pinnedEl = this.host.nativeElement.querySelector(
+        `app-punto[data-unit="${pinned}"]`,
+      );
+      if (pinnedEl) return pinned;
+    }
     const height = window.innerHeight || 0;
     const nodes =
       this.host.nativeElement.querySelectorAll<HTMLElement>('app-punto');
@@ -2440,8 +2479,11 @@ export class LectorComponent implements OnInit, OnDestroy {
       const node = nodes[i];
       const rect = node.getBoundingClientRect();
       if (rect.bottom <= 0 || rect.top >= height) continue;
+      if (rect.height < 1) continue;
       const unit = Number(node.getAttribute('data-unit'));
-      if (Number.isInteger(unit)) return unit;
+      if (!Number.isInteger(unit)) continue;
+      if (!unitHasReadableBody(this.document?.documento?.[unit])) continue;
+      return unit;
     }
     return this.visibleIndex;
   }
@@ -2452,6 +2494,19 @@ export class LectorComponent implements OnInit, OnDestroy {
     nextHi: number,
   ): { unit: number; top: number } | null {
     if (typeof window === 'undefined') return null;
+    const pinned = this.pinnedUnit;
+    if (
+      pinned != null &&
+      pinned >= nextLo &&
+      pinned < nextHi
+    ) {
+      const pinnedEl = this.host.nativeElement.querySelector<HTMLElement>(
+        `app-punto[data-unit="${pinned}"]`,
+      );
+      if (pinnedEl) {
+        return { unit: pinned, top: pinnedEl.getBoundingClientRect().top };
+      }
+    }
     const nodes =
       this.host.nativeElement.querySelectorAll<HTMLElement>('app-punto');
     const line = window.innerHeight * 0.35;
@@ -2497,7 +2552,7 @@ export class LectorComponent implements OnInit, OnDestroy {
     const run = (): void => {
       if (gen !== this.settleGen || this.closing) return;
       // Let the route jump scrollIntoView land before a grow adjusts scroll.
-      if (this.pinnedUnit != null && !this.pinScrolled && this.settleWaits < 8) {
+      if (this.pinnedUnit != null && !this.pinScrolled && this.settleWaits < 40) {
         this.settleWaits++;
         setTimeout(run, 20);
         return;
@@ -2508,6 +2563,16 @@ export class LectorComponent implements OnInit, OnDestroy {
       this.pendingAnchor = null;
       this.pendingGrow = false;
       this.restoreAnchor(hold);
+      if (this.pinnedUnit != null && this.pinScrolled) {
+        const pinnedEl = this.host.nativeElement.querySelector(
+          `app-punto[data-unit="${this.pinnedUnit}"]`,
+        );
+        pinnedEl?.scrollIntoView({
+          behavior: 'auto',
+          block: 'center',
+          inline: 'nearest',
+        });
+      }
       if (doGrow) this.growIfNeeded();
     };
     this.zone.run(() => {
@@ -2525,6 +2590,7 @@ export class LectorComponent implements OnInit, OnDestroy {
    */
   private growIfNeeded(): void {
     if (this.closing || this.loading || !this.canLoadNext) return;
+    if (this.pinnedUnit != null && !this.pinScrolled) return;
     if (this.growBurst >= READER_GROW_BURST) return;
     const el = this.sentinelEl;
     if (!el || typeof window === 'undefined') return;

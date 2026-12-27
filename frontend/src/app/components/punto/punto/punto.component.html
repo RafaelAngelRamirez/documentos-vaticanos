@@ -1,4 +1,4 @@
-<ng-container *ngIf="infoPunto?.article">
+<ng-container *ngIf="infoPunto?.article && hasReadableBody">
   <p
     class="punto-contenido"
     [class.punto-heading]="isHeading"

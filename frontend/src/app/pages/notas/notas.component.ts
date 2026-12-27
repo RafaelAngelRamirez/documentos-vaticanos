@@ -14,9 +14,11 @@ import {
 } from 'src/app/core/account/references.service';
 import { AuthService } from 'src/app/core/auth/auth.service';
 import { NavigationService } from 'src/app/services/navigation.service';
+import { Capacitor } from '@capacitor/core';
 import {
-  downloadLocalText,
+  exportOutcomeKey,
   formatAnotacionesExport,
+  saveLocalText,
 } from 'src/app/core/reading/anotaciones-export.logic';
 import { environment } from 'src/environments/environment';
 import { RouterModule } from '@angular/router';
@@ -38,6 +40,7 @@ export class NotasComponent implements OnInit, OnDestroy {
   refsError: string | null = null;
   apiEnabled = Boolean(environment.apiBaseUrl);
   localeTick = 0;
+  exportMsg = '';
   private sub = new Subscription();
 
   constructor(
@@ -149,7 +152,7 @@ export class NotasComponent implements OnInit, OnDestroy {
   }
 
   /** Exporta el contenido propio como texto plano (archivo local). */
-  exportAll(): void {
+  async exportAll(): Promise<void> {
     const local = formatAnotacionesExport(this.anotaciones.snapshot);
     const cloud = this.refs
       .map(
@@ -160,6 +163,17 @@ export class NotasComponent implements OnInit, OnDestroy {
       )
       .join('\n\n');
     const body = [local.trim(), cloud.trim()].filter(Boolean).join('\n\n');
-    downloadLocalText('mis-notas.txt', body ? `${body}\n` : '');
+    let native = false;
+    try {
+      native = Capacitor.isNativePlatform();
+    } catch {
+      native = false;
+    }
+    const result = await saveLocalText(
+      'mis-notas.txt',
+      body ? `${body}\n` : '',
+      { native },
+    );
+    this.exportMsg = this.t(exportOutcomeKey(result));
   }
 }

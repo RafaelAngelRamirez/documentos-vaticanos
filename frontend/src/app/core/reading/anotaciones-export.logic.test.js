@@ -10,7 +10,7 @@ async function main() {
   const mod = await import(
     pathToFileURL(path.join(__dirname, 'anotaciones-export.logic.ts')).href
   );
-  const { formatAnotacionesExport } = mod;
+  const { formatAnotacionesExport, exportOutcomeKey } = mod;
 
   const text = formatAnotacionesExport([
     {
@@ -33,6 +33,27 @@ async function main() {
   assert.ok(text.includes('Pedro'));
   assert.ok(!text.includes('content.json'));
   assert.strictEqual(formatAnotacionesExport([]), '');
+
+  assert.strictEqual(
+    exportOutcomeKey({ ok: true, method: 'download' }),
+    'reader.export_done',
+  );
+  assert.strictEqual(
+    exportOutcomeKey({ ok: true, method: 'share' }),
+    'reader.export_shared',
+  );
+  assert.strictEqual(
+    exportOutcomeKey({ ok: true, method: 'clipboard' }),
+    'reader.export_copied',
+  );
+  assert.strictEqual(
+    exportOutcomeKey({ ok: false, reason: 'cancelled' }),
+    'reader.export_cancelled',
+  );
+  assert.strictEqual(
+    exportOutcomeKey({ ok: false, reason: 'failed' }),
+    'reader.export_failed',
+  );
 
   console.log('anotaciones-export.logic: ok');
 }

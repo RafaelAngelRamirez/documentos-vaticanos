@@ -3,12 +3,19 @@
 app-punto,
 .punto-block {
   display: block;
+  overflow-anchor: none;
+}
+
+app-punto:not(:has(.punto-contenido)) {
+  display: none;
 }
 
 p.punto-contenido {
+  position: relative;
   text-align: justify;
   text-justify: inter-word;
   margin: 0 0 0.95em;
+  padding-right: 1.35em;
   font-size: inherit;
   line-height: inherit;
   font-family: inherit;
@@ -105,16 +112,29 @@ p.punto-contenido.punto-heading .punto-num {
   appearance: none;
   background: none;
   border: none;
-  padding: 0.35em 0.45em;
-  min-width: 44px;
-  min-height: 44px;
+  position: absolute;
+  right: 0;
+  bottom: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0;
+  padding: 0;
   font-size: 0.95em;
   line-height: 1;
   text-decoration: none;
   color: var(--reader-muted, var(--muted, #5c5c5c));
   opacity: 0.9;
   cursor: pointer;
-  vertical-align: middle;
+}
+
+/* El área táctil llega a 44 px sin abrir el renglón. */
+.punto-save-btn::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
 }
 
 .punto-save-btn:hover {

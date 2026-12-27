@@ -90,7 +90,13 @@
     </div>
 
     <ng-container *ngIf="!loading && document">
-      <div class="rhead" *ngIf="rangoLabel">{{ rangoLabel }}</div>
+      <div
+        class="rhead"
+        [class.rhead-cite]="rangoIsCite"
+        *ngIf="rangoLabel"
+      >
+        {{ rangoLabel }}
+      </div>
 
       <div class="rstart" *ngIf="canLoadBefore">
         <a href="javascript:void(0)" class="muted" (click)="load_before()"
@@ -106,16 +112,26 @@
         [style.line-height]="prefs.lineHeight"
         [style.max-width]="prefs.maxWidthCh + 'ch'"
       >
-        <app-punto
-          *ngFor="let article of actual_articles; let i = index; trackBy: trackByArticle"
-          [infoPunto]="article"
-          [documentId]="document.id || undefined"
-          [documentKind]="meta?.kind"
-          [attr.data-unit]="article.article.index_array"
-          [attr.data-idx]="actual_inferior_limit + i"
-          [class.narrando]="narrHighlightOn && actual_inferior_limit + i === narrIndex"
-          (citationPreview)="onCitationPreview($event, article)"
-        ></app-punto>
+        <ng-container
+          *ngFor="
+            let article of actual_articles;
+            let i = index;
+            trackBy: trackByArticle
+          "
+        >
+          <app-punto
+            *ngIf="unitHasReadableBody(article.article)"
+            [infoPunto]="article"
+            [documentId]="document.id || undefined"
+            [documentKind]="meta?.kind"
+            [attr.data-unit]="article.article.index_array"
+            [attr.data-idx]="actual_inferior_limit + i"
+            [class.narrando]="
+              narrHighlightOn && actual_inferior_limit + i === narrIndex
+            "
+            (citationPreview)="onCitationPreview($event, article)"
+          ></app-punto>
+        </ng-container>
       </div>
 
       <div #sentinel class="sentinel" aria-hidden="true"></div>
