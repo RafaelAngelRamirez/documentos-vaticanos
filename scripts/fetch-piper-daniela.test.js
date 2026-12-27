@@ -40,6 +40,9 @@ assert.ok(!/\bunzip\b/.test(extract), 'el extractor no llama al unzip del host')
 const apk = fs.readFileSync(path.join(__dirname, 'package-apk.sh'), 'utf8');
 assert.ok(apk.includes('ensure-android-native-sdk.sh'), 'package-apk aprovisiona NDK y CMake');
 assert.ok(apk.includes('.android-sdk'), 'package-apk usa el overlay local');
+assert.ok(apk.includes('find -L'), 'package-apk sigue el enlace de build-tools del overlay');
+const skip = fs.readFileSync(path.join(__dirname, 'ci-skip.js'), 'utf8');
+assert.ok(skip.includes("'-L'"), 'ci-skip sigue el enlace de build-tools del overlay');
 const aab = fs.readFileSync(path.join(__dirname, 'package-aab.sh'), 'utf8');
 assert.ok(aab.includes('ensure-android-native-sdk.sh'), 'package-aab aprovisiona NDK y CMake');
 assert.ok(aab.includes('.android-sdk'), 'package-aab usa el overlay local');
