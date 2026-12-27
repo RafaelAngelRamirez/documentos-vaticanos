@@ -1616,14 +1616,14 @@
       "locale": "es",
       "corpusDocId": "spiritus-paraclitus-es",
       "adapter": "generic_numbered",
-      "packaging": "on-demand",
+      "packaging": "ship",
       "seedUrls": [
         "https://www.vatican.va/content/benedict-xv/es/encyclicals/documents/hf_ben-xv_enc_15091920_spiritus-paraclitus.html"
       ],
       "expectedUnitCount": 66,
       "translationProvenance": "official",
       "sourceNote": "Encíclica oficial de vatican.va (es), 15 de septiembre de 1920.",
-      "notes": "On-demand. Do not copy into app assets or the APK."
+      "notes": "Ship. Official ES HTML from vatican.va."
     },
     {
       "id": "qui-pluribus",
@@ -1634,14 +1634,14 @@
       "locale": "it",
       "corpusDocId": "qui-pluribus-it",
       "adapter": "vatican_prose",
-      "packaging": "on-demand",
+      "packaging": "ship",
       "seedUrls": [
         "https://www.vatican.va/content/pius-ix/it/documents/enciclica-qui-pluribus-9-novembre-1846.html"
       ],
-      "expectedUnitCount": 30,
+      "expectedUnitCount": 38,
       "translationProvenance": "official",
       "sourceNote": "Encíclica oficial de vatican.va (it), 9 de noviembre de 1846.",
-      "notes": "On-demand. Do not copy into app assets or the APK."
+      "notes": "Ship. Official IT HTML from vatican.va. No Spanish body on the Holy See site."
     },
     {
       "id": "nostis-et-nobiscum",
@@ -1652,14 +1652,14 @@
       "locale": "it",
       "corpusDocId": "nostis-et-nobiscum-it",
       "adapter": "vatican_prose",
-      "packaging": "on-demand",
+      "packaging": "ship",
       "seedUrls": [
         "https://www.vatican.va/content/pius-ix/it/documents/enciclica-nostis-et-nobiscum-8-dicembre-1849.html"
       ],
-      "expectedUnitCount": 30,
+      "expectedUnitCount": 38,
       "translationProvenance": "official",
       "sourceNote": "Encíclica oficial de vatican.va (it), 8 de diciembre de 1849.",
-      "notes": "On-demand. Do not copy into app assets or the APK."
+      "notes": "Ship. Official IT HTML from vatican.va. No Spanish body on the Holy See site."
     }
   ]
 }
