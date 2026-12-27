@@ -83,6 +83,7 @@ function cheapTests() {
     ['frontend test:unpack-ship-index', 'npm', ['--prefix', 'frontend', 'run', 'test:unpack-ship-index']],
     ['frontend test:shelf-search', 'npm', ['--prefix', 'frontend', 'run', 'test:shelf-search']],
     ['frontend test:hybrid-search', 'npm', ['--prefix', 'frontend', 'run', 'test:hybrid-search']],
+    ['frontend test:byok-synthesis', 'npm', ['--prefix', 'frontend', 'run', 'test:byok-synthesis']],
     ['search eval', 'yarn', ['test:search-eval']],
     ['corpus structure contract', node, ['scripts-descarga/corpus_structure_contract.test.js']],
     ['corpus sync assets', node, ['scripts/corpus-sync-assets.test.js']],

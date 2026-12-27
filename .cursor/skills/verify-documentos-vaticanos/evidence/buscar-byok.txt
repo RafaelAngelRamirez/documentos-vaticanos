@@ -1,0 +1,8 @@
+feature buscar-byok
+viewport 390x844
+ajustes byok field visible
+masked Clave guardada: xai…ey
+localStorage sin clave
+copyright warning visible true
+biblia excluida por defecto
+byok result alerts=["El proveedor respondió 400."] abstain=0 claims=0

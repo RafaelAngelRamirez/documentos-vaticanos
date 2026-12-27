@@ -629,6 +629,9 @@ async function drive(name) {
     if (name === 'ajustes') {
       const narr = await page.getByText('Narrador', { exact: false }).count();
       lines.push(`narrador ${narr > 0 ? 'visible' : 'missing'}`);
+      const byok = await page.locator('[data-testid="ajustes-byok-key"]').count();
+      lines.push(`byok ${byok > 0 ? 'visible' : 'missing'}`);
+      if (byok === 0) failed = true;
     }
   } catch (err) {
     failed = true;

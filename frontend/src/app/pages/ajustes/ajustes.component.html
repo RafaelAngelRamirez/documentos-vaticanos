@@ -414,6 +414,62 @@
           {{ xaiKeyMsg }}
         </div>
       </div>
+      <div class="setrow nb">
+        <span class="setk"
+          >Clave BYOK de síntesis<span class="seth"
+            >Opcional. Solo para la síntesis de búsqueda. Se guarda en el
+            almacén seguro de este dispositivo; no entra en logs ni en la
+            copia de seguridad. La recuperación sigue offline.</span
+          ></span
+        >
+      </div>
+      <div class="narr-key-block">
+        <p class="fs13 muted" *ngIf="hasByokSearchKey" data-testid="ajustes-byok-masked">
+          Clave guardada: <code>{{ byokSearchMasked }}</code>
+        </p>
+        <p class="fs13 muted" *ngIf="!hasByokSearchKey">
+          Aún no hay clave de síntesis en este dispositivo.
+        </p>
+        <label class="flabel" for="byok-search-key">Nueva clave BYOK</label>
+        <input
+          id="byok-search-key"
+          class="field"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          data-testid="ajustes-byok-key"
+          [value]="byokSearchDraft"
+          (input)="onByokSearchKeyInput($event)"
+          placeholder="clave del proveedor"
+        />
+        <div class="stepbtn databtns" style="margin-top: 10px">
+          <button
+            type="button"
+            class="szbtn on"
+            data-testid="ajustes-byok-save"
+            (click)="saveByokSearchKey()"
+          >
+            Guardar en este dispositivo
+          </button>
+          <button
+            type="button"
+            class="szbtn"
+            data-testid="ajustes-byok-clear"
+            (click)="clearByokSearchKey()"
+            [disabled]="!hasByokSearchKey"
+          >
+            Borrar clave
+          </button>
+        </div>
+        <div
+          class="datamsg"
+          *ngIf="byokSearchMsg"
+          [class.err]="byokSearchMsgError"
+          role="status"
+        >
+          {{ byokSearchMsg }}
+        </div>
+      </div>
       <div class="setrow">
         <span class="setk"
           >Usar voces Grok<span class="seth"
