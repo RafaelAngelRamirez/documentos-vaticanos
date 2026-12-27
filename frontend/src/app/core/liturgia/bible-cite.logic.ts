@@ -249,6 +249,10 @@ function parseSegment(
   }
   if (/^\d+$/.test(text)) {
     const n = Number(text);
+    // `Flm 1` and `Ab 1` name the only chapter. A later bare number
+    // (`Judas 17` is not this form; the lectionary writes `17.20-25`)
+    // is one verse of that chapter.
+    if (single && n === 1) return { spans: [wholeChapter(1)], slug };
     if (single) return n >= 1 ? { spans: [verseSpan(1, n, n)], slug } : null;
     return n >= 1 ? { spans: [wholeChapter(n)], slug } : null;
   }
@@ -412,7 +416,10 @@ function plainVerseText(raw: string, verse: number): string {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/\s+/g, ' ')
     .trim();
-  const stripped = plain.replace(new RegExp(`^${verse}[.)]?\\s+`), '').trim();
+  // The pack often prefixes the stored number (`24 El rey…`). Greek
+  // 3,91-97 is that Hebrew text, so the prefix is not the cited number.
+  const cited = plain.replace(new RegExp(`^${verse}[.)]?\\s+`), '').trim();
+  const stripped = cited.replace(/^\d+[.)]?\s+/, '').trim();
   return stripped || plain;
 }
 
@@ -430,19 +437,37 @@ interface IndexedVerse {
  * Single-chapter books stored as chapter 0 (Filemón, Judas, 2 Jn) match a
  * citation that names chapter 1.
  */
+/** Books this citation can land in. Hebrew and its Greek supplement both count. */
+function slugsForPassage(passage: ParsedPassage): Set<string> {
+  const slugs = new Set<string>();
+  const primary = bookSlugForCode(passage.code);
+  if (primary) slugs.add(primary);
+  if (passage.slug) slugs.add(passage.slug);
+  if (passage.code === 'Dn') {
+    slugs.add('daniel');
+    slugs.add(DANIEL_GREEK_SLUG);
+  }
+  if (passage.code === 'Est') {
+    slugs.add('ester');
+    slugs.add(ESTHER_GREEK_SLUG);
+  }
+  return slugs;
+}
+
 export function collectCitedVerses(
   units: readonly BibleUnitLike[] | null | undefined,
   passage: ParsedPassage,
 ): CitedVerse[] {
+  const slugs = slugsForPassage(passage);
   const slug = passage.slug || bookSlugForCode(passage.code);
-  if (!slug || !units?.length) return [];
+  if (!slug || !units?.length || !slugs.size) return [];
   const byKey = new Map<string, IndexedVerse>();
   const byBookChapter = new Map<string, IndexedVerse[]>();
   for (let i = 0; i < units.length; i++) {
     const unit = units[i];
     const biblia = unit?.biblia;
     const libro = biblia?.libro || '';
-    if (!biblia || !libro) continue;
+    if (!biblia || !slugs.has(libro)) continue;
     const chapter = Number(biblia.capitulo);
     const verse = Number(biblia.versiculo);
     if (!Number.isInteger(chapter) || !Number.isInteger(verse)) continue;
@@ -488,11 +513,10 @@ export function collectCitedVerses(
     const verse = stored.verse ?? citedVerse;
     const hit = byKey.get(`${stored.slug}:${chapter}:${verse}`);
     if (hit) return hit;
-    // Cite-map stamp rewrites supplement units to the primary slug and the
-    // verse number the label named (`Dn 3,91` → daniel 3,91).
-    const primary = bookSlugForCode(passage.code) || slug;
-    const stampedChapter = storedChapterOf(primary, citedChapter);
-    return byKey.get(`${primary}:${stampedChapter}:${citedVerse}`);
+    // The stamp keeps the stored book and writes the cited number
+    // (`Dn 3,91` stays on `daniel` but the unit says verse 91).
+    const citedChapterKey = storedChapterOf(stored.slug, citedChapter);
+    return byKey.get(`${stored.slug}:${citedChapterKey}:${citedVerse}`);
   };
   const seen = new Set<string>();
   const out: CitedVerse[] = [];

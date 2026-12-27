@@ -43,12 +43,6 @@ async function main() {
       path.join(__dirname, '../reading/resolve-cited-passage.logic.ts'),
     ).href
   );
-  const { liturgicalDateOf } = await import(
-    pathToFileURL(path.join(__dirname, 'liturgical-date.logic.ts')).href
-  );
-  const { lecturasForLiturgicalDate } = await import(
-    pathToFileURL(path.join(__dirname, 'lecturas-del-dia.logic.ts')).href
-  );
   const mapMod = await import(
     pathToFileURL(path.join(__dirname, 'cite-map.logic.ts')).href
   );
@@ -61,44 +55,88 @@ async function main() {
   const map = mapMod.buildBibleCiteMap(units);
   assert.ok(map);
 
+  const { OLM_PACK } = await import(
+    pathToFileURL(path.join(__dirname, 'olm-pack.ts')).href
+  );
+  const { OT_WEEKDAY_GOSPEL, OT_WEEKDAY_YEAR } = await import(
+    pathToFileURL(path.join(__dirname, 'ot-weekday-lectionary.ts')).href
+  );
+
   const cites = new Set();
-  const cursor = new Date(2024, 0, 1);
-  const last = new Date(2028, 11, 31);
-  while (cursor <= last) {
-    const rows = lecturasForLiturgicalDate(liturgicalDateOf(cursor));
-    for (const row of rows) {
-      if (row?.cite) cites.add(row.cite);
+  function walk(node) {
+    if (!node) return;
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+      return;
     }
-    cursor.setDate(cursor.getDate() + 1);
+    if (typeof node === 'object') {
+      for (const [key, value] of Object.entries(node)) {
+        if (key === 'source' || key === 'harvestedAt') continue;
+        if (
+          typeof value === 'string' &&
+          (key === 'first' ||
+            key === 'psalm' ||
+            key === 'second' ||
+            key === 'gospel')
+        ) {
+          cites.add(value);
+        } else {
+          walk(value);
+        }
+      }
+    }
   }
-  assert.ok(cites.size > 1000, `lectionary cites ${cites.size}`);
+  walk(OLM_PACK);
+  for (const week of OT_WEEKDAY_GOSPEL) {
+    for (const gospel of week) cites.add(gospel);
+  }
+  for (const year of Object.values(OT_WEEKDAY_YEAR)) {
+    for (const week of year) {
+      for (const row of week) {
+        if (row?.first) cites.add(row.first);
+        if (row?.psalm) cites.add(row.psalm);
+      }
+    }
+  }
+  assert.strictEqual(cites.size, 1537, `packed cites ${cites.size}`);
 
   const failed = [];
   for (const raw of [...cites].sort()) {
     const label = stripOptionalMark(raw);
-    const opened = resolve.resolveCitedPassageFromCite(
-      'bible-pueblo-de-dios-es',
-      label,
-      units,
-    );
-    if (!opened?.verses.length) {
-      failed.push({ cite: raw, why: 'no abre' });
-      continue;
-    }
     const passages = cite.parseBibleCites(label);
     if (!passages?.length) {
       failed.push({ cite: raw, why: 'parse' });
       continue;
     }
     const indexes = [];
+    let stamped = units;
     for (const passage of passages) {
       indexes.push(...mapMod.unitIndexesForPassage(map, passage));
+      stamped = mapMod.addressUnitsFromCiteMap(stamped, map, passage);
     }
     if (!indexes.length) {
       failed.push({ cite: raw, why: 'cite-map vacío' });
+      continue;
+    }
+    const opened = resolve.resolveCitedPassageFromCite(
+      'bible-pueblo-de-dios-es',
+      label,
+      stamped,
+    );
+    if (!opened?.verses.length) {
+      failed.push({ cite: raw, why: 'no abre' });
+      continue;
+    }
+    const got = new Set(opened.verses.map((verse) => verse.index));
+    const missing = indexes.filter((index) => !got.has(index));
+    if (missing.length || got.size !== indexes.length) {
+      failed.push({
+        cite: raw,
+        why: `falta versículo (${missing.length || got.size - indexes.length})`,
+      });
     }
   }
-  assert.deepStrictEqual(failed, [], JSON.stringify(failed, null, 2));
+  assert.deepStrictEqual(failed, [], JSON.stringify(failed.slice(0, 12), null, 2));
 
   const seven = {
     'Est C:12.14-16.23-25': {
@@ -206,7 +244,41 @@ async function main() {
     [14, 15, 16, 17, 18, 19, 20, 91, 92, 95],
   );
   assert.ok(greekClose.verses.find((v) => v.verse === 91).text.includes('estupefacto'));
+  assert.ok(!/^\d/.test(greekClose.verses.find((v) => v.verse === 91).text));
+  assert.ok(!/^\d/.test(greekClose.verses.find((v) => v.verse === 92).text));
+  assert.ok(!/^\d/.test(greekClose.verses.find((v) => v.verse === 95).text));
   assert.ok(greekClose.verses.find((v) => v.verse === 95).text.includes('Bendito sea el Dios'));
+
+  const stampedPrayer = mapMod.addressUnitsFromCiteMap(
+    units,
+    map,
+    cite.parseBibleCites('Dn 3,25.34-43')[0],
+  );
+  const prayerAfter = resolve.resolveCitedPassageFromCite(
+    'bible-pueblo-de-dios-es',
+    'Dn 3,25.34-43',
+    stampedPrayer,
+  );
+  assert.ok(prayerAfter.verses[0].text.includes('Azarías'));
+  assert.ok(!prayerAfter.verses[0].text.includes('cuatro hombres'));
+  const stampedEsther = mapMod.addressUnitsFromCiteMap(
+    units,
+    map,
+    cite.parseBibleCites('Est C:12.14-16.23-25')[0],
+  );
+  const estherAfter = resolve.resolveCitedPassageFromCite(
+    'bible-pueblo-de-dios-es',
+    'Est C:12.14-16.23-25',
+    stampedEsther,
+  );
+  assert.ok(estherAfter.verses[0].text.includes('angustia mortal'));
+  assert.ok(!estherAfter.verses[0].text.includes('Mardoqueo'));
+
+  const started = performance.now();
+  const sample = cite.parseLectionaryPassage('Lc 2,22-40');
+  for (let i = 0; i < 20; i++) cite.collectCitedVerses(units, sample);
+  const average = (performance.now() - started) / 20;
+  assert.ok(average < 8, `collectCitedVerses ${average.toFixed(2)} ms`);
 
   const still = resolve.resolveCitedPassageFromCite(
     'bible-pueblo-de-dios-es',

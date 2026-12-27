@@ -174,6 +174,21 @@ async function main() {
     [57, 72, 76, 77, 127, 128, 129, 130],
   );
 
+  const flmWhole = cite.collectCitedVerses(
+    units,
+    cite.parseLectionaryPassage('Flm 1'),
+  );
+  assert.ok(flmWhole.length > 20, 'Flm 1 is the whole letter');
+  assert.strictEqual(flmWhole[0].verse, 1);
+  assert.strictEqual(flmWhole.at(-1).verse, 25);
+  const abWhole = cite.collectCitedVerses(
+    units,
+    cite.parseLectionaryPassage('Ab 1'),
+  );
+  assert.ok(abWhole.length > 1, 'Ab 1 is the whole book');
+  assert.strictEqual(abWhole[0].verse, 1);
+  assert.ok(abWhole[0].text.includes('Visión de Abdías'));
+
   const flm = cite.collectCitedVerses(
     units,
     cite.parseLectionaryPassage('Flm 7-20'),

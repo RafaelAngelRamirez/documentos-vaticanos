@@ -260,11 +260,14 @@ export function addressUnitsFromCiteMap<
     for (const ref of verseRefsForSpan(map, passage, span)) {
       const unit = list[ref.index];
       if (!unit) continue;
+      const stored = storedBibleAddress(passage, ref.chapter, ref.verse);
       list[ref.index] = {
         ...unit,
         biblia: {
           ...(unit.biblia || {}),
-          libro: bookSlugForCode(passage.code) || slug,
+          // Keep the stored book. Writing the primary slug made Est C:12
+          // and Greek Dn 3,25 read the Hebrew verse when both were loaded.
+          libro: stored.slug || bookSlugForCode(passage.code) || slug,
           capitulo: String(ref.chapter),
           versiculo: ref.verse,
           consecutivo_versiculo: `${code} ${ref.chapter}, ${ref.verse}`,
