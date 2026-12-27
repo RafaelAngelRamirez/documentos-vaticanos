@@ -9,6 +9,7 @@
 import type { LiturgicalDate, LiturgicalFeast } from './liturgical-date.logic';
 import { OT_WEEKDAY_GOSPEL, OT_WEEKDAY_YEAR } from './ot-weekday-lectionary';
 import { OLM_PACK as pack } from './olm-pack';
+import { stripLectionaryCiteLead } from './bible-cite.logic';
 
 export type LecturaRole = 'first' | 'psalm' | 'second' | 'gospel';
 
@@ -160,7 +161,7 @@ function item(role: LecturaRole, cite: string, i: number): LecturaItem {
     id: `${role}-${i}`,
     role,
     label: lecturaRoleLabel(role),
-    cite,
+    cite: stripLectionaryCiteLead(cite),
   };
 }
 

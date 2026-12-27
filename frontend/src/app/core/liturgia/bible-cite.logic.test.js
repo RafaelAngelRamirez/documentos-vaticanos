@@ -210,6 +210,29 @@ async function main() {
   assert.strictEqual(lc[17].verse, 39);
   assert.ok(lc[0].text.includes('purificación'));
 
+  const optGn = cite.parseBibleCites('opt: Gn 15,1-6; 21,1-3');
+  assert.ok(optGn && optGn.length === 1, 'opt: Gn 15,1-6; 21,1-3');
+  const optionalIs = cite.parseBibleCites('optional: Is 55,1-11');
+  assert.ok(optionalIs && optionalIs.length === 1, 'optional: Is 55,1-11');
+  const optDotPs = cite.parseBibleCites(
+    'opt.: Sal 104,1b-2.3-4.24-25.27-28.29b-30;',
+  );
+  assert.ok(
+    optDotPs && optDotPs.length === 1,
+    'opt.: Sal 104,1b-2.3-4.24-25.27-28.29b-30;',
+  );
+  assert.deepStrictEqual(
+    optGn[0].spans.map((s) => [s.chapter, s.start, s.end]),
+    [
+      [15, 1, 6],
+      [21, 1, 3],
+    ],
+  );
+  const optGnVerses = cite.collectCitedVerses(units, optGn[0]);
+  assert.strictEqual(optGnVerses[0].chapter, 15);
+  assert.strictEqual(optGnVerses[0].verse, 1);
+  assert.ok(optGnVerses.some((v) => v.chapter === 21 && v.verse === 1));
+
   const mc = cite.parseBibleCites('cf. Mc. 1,16-20; 3, 13-19');
   assert.strictEqual(mc.length, 1);
   assert.deepStrictEqual(

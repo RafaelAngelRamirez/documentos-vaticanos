@@ -927,15 +927,38 @@ export class CorpusLoadEngine {
       indice: {},
       indice_por_punto: {},
     };
+    // A later cite window (Gn 15 then Gn 21) must keep the units already
+    // hydrated. loadPackedBody returns a fresh sparse array for that window.
+    const documento = this.mergePackedWindow(
+      this.cache.get(meta.id),
+      packed.documento,
+    );
+    const filled = windowIsFilled(documento, 0, documento.length);
     const loaded: LoadedDocument = {
       meta,
-      documento: packed.documento,
+      documento,
       indice,
-      partial: packed.partial,
+      partial: packed.partial && !filled,
     };
     this.remember(loaded);
     void this.persistLoaded(loaded);
     return loaded;
+  }
+
+  /** Keep units already in the partial cache when a later window arrives. */
+  private mergePackedWindow(
+    existing: LoadedDocument | undefined,
+    incoming: Article[],
+  ): Article[] {
+    if (!existing?.documento?.length) return incoming;
+    const documento = existing.documento;
+    if (documento.length < incoming.length) {
+      documento.length = incoming.length;
+    }
+    for (let i = 0; i < incoming.length; i++) {
+      if (incoming[i]) documento[i] = incoming[i];
+    }
+    return documento;
   }
 
   private mergeUnits(
