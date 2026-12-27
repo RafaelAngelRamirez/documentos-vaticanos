@@ -663,6 +663,56 @@ async function main() {
     console.log('  ship-chunk window + full fill OK');
   }
 
+  section('(j) a later ship window keeps units already hydrated');
+  {
+    const storeJ = new MemoryCorpusStore();
+    const n = SHIP_BODY_CHUNK_SIZE + 30;
+    const units = [];
+    for (let i = 0; i < n; i++) {
+      units.push(article(String(i + 1), `body-${i}`));
+    }
+    const httpJ = createHttpLayer({
+      [MANIFEST_URL]: fixturePack(
+        [meta('big-b', { unitCount: n })],
+        'chunks',
+      ),
+      [`${CORPUS_ROOT}/documents/big-b/chunks.json`]: {
+        v: 1,
+        chunkSize: SHIP_BODY_CHUNK_SIZE,
+        unitCount: n,
+      },
+      [`${CORPUS_ROOT}/documents/big-b/c/0.json`]: units.slice(
+        0,
+        SHIP_BODY_CHUNK_SIZE,
+      ),
+      [`${CORPUS_ROOT}/documents/big-b/c/1.json`]: units.slice(
+        SHIP_BODY_CHUNK_SIZE,
+      ),
+    });
+    const engJ = new CorpusLoadEngine({
+      httpGet: httpJ.httpGet,
+      store: storeJ,
+    });
+    const first = await engJ.ensureUnits('big-b', 0, 10);
+    assert.strictEqual(first.documento[0].contenido, 'body-0');
+    assert.ok(!first.documento[SHIP_BODY_CHUNK_SIZE], 'chunk 1 not yet fetched');
+    const later = await engJ.ensureUnits(
+      'big-b',
+      SHIP_BODY_CHUNK_SIZE,
+      SHIP_BODY_CHUNK_SIZE + 5,
+    );
+    assert.strictEqual(
+      later.documento[0].contenido,
+      'body-0',
+      'a later ship window keeps the units already hydrated',
+    );
+    assert.strictEqual(
+      later.documento[SHIP_BODY_CHUNK_SIZE].contenido,
+      `body-${SHIP_BODY_CHUNK_SIZE}`,
+    );
+    console.log('  later ship window merge OK');
+  }
+
   section('summary');
   console.log('All corpus persistence scenarios passed.');
 }
