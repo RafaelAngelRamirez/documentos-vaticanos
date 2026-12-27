@@ -20,7 +20,7 @@ body {
 :root, html {
   --bg: #fdfdfb;
   --ink: #2c2a26;
-  --muted: #8b877e;
+  --muted: #5f5b54;
   --line: #e5e2da;
   --card: #ffffff;
   --btn: #f4f2ec;
@@ -69,6 +69,7 @@ body {
   --app-text-scale: 1;
   --reader-line-height: 1.65;
   --reader-max-width: 65ch;
+  --reader-margin: 22px;
   --reader-font-family: var(--app-font-serif);
   --reader-surface-pad: 1.25rem;
   color-scheme: light;
@@ -79,7 +80,7 @@ html[data-reader-resolved='claro'],
 html[data-reader-theme='claro'],
 html[data-reader-resolved='paper'],
 html[data-reader-theme='paper'] {
-  --bg: #fdfdfb; --ink: #2c2a26; --muted: #8b877e; --line: #e5e2da;
+  --bg: #fdfdfb; --ink: #2c2a26; --muted: #5f5b54; --line: #e5e2da;
   --card: #ffffff; --btn: #f4f2ec; --btnb: #d6d2c8; --acc: #8a5a2b;
   --accink: #fdfdfb; --desk: #f2f0ea; --paper: #f8f1de; --ok: #5a7a4a;
   --reader-highlight: #ffe566;
@@ -88,7 +89,7 @@ html[data-reader-theme='paper'] {
 /* Tema sepia (papel cálido, opción de Ajustes 4A) */
 html[data-reader-resolved='sepia'],
 html[data-reader-theme='sepia'] {
-  --bg: #f8f1de; --ink: #43382a; --muted: #8a7c66; --line: #e3d8bd;
+  --bg: #f8f1de; --ink: #43382a; --muted: #5e5344; --line: #e3d8bd;
   --card: #fdf8ea; --btn: #f3e9cf; --btnb: #cdbd9c; --acc: #8a5a2b;
   --accink: #fdf8ea; --desk: #efe7d2; --paper: #f8f1de; --ok: #5a7a4a;
   --reader-highlight: #e8c547;
@@ -112,6 +113,15 @@ html[data-reader-theme='mono'] {
   --card: #1e1e1e; --btn: #242424; --btnb: #3d3d3d; --acc: #dadada;
   --accink: #161616; --desk: #0f0f0f; --paper: #232323; --ok: #bdbdbd;
   --reader-highlight: #4a4a4a;
+  color-scheme: dark;
+}
+/* Tema AMOLED: negro real para paneles OLED. */
+html[data-reader-resolved='amoled'],
+html[data-reader-theme='amoled'] {
+  --bg: #000000; --ink: #f2f2f2; --muted: #b3b3b3; --line: #2a2a2a;
+  --card: #0a0a0a; --btn: #141414; --btnb: #333333; --acc: #e8e8e8;
+  --accink: #000000; --desk: #000000; --paper: #000000; --ok: #c8c8c8;
+  --reader-highlight: #5a4a12;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -171,7 +181,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .dm{font-size:calc(13px * var(--app-text-scale, 1));color:var(--muted);margin-top:5px}
 .chev{color:var(--muted);font-size:18px;flex-shrink:0}
 .empty{text-align:center;color:var(--muted);font-size:calc(14px * var(--app-text-scale, 1));padding:40px 0}
-.reader{padding:36px 24px 120px}
+.reader{padding:36px var(--reader-margin, 24px) 120px}
 .rdoc{margin:0 auto;line-height:1.65;text-align:justify;hyphens:auto}
 .rstart{text-align:center;font-size:13px;color:var(--muted);font-family:'IBM Plex Sans',sans-serif;margin-bottom:56px}
 .bh{font-weight:600;text-align:left;margin:2.2em 0 0}
@@ -324,10 +334,11 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .app-link:hover { text-decoration: underline; }
 
 /* === pantallas-diseno-src.html (handoff canonico, 34 pantallas) === */
-.rpaper{background:var(--paper)}
-.rtxt{font-family:'EB Garamond',serif;font-size:var(--reader-font-size);line-height:1.7;text-align:justify;hyphens:auto}
+.rpaper{background:var(--bg)}
+.rtxt{font-family:var(--reader-font-family, 'EB Garamond', serif);font-size:var(--reader-font-size);line-height:var(--reader-line-height, 1.7);text-align:justify;hyphens:auto}
 .rtxt p{margin:0 0 1.2em}
 .rhead{font-family:'IBM Plex Sans',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:22px}
+.rhead.rhead-cite{text-transform:none;letter-spacing:.04em}
 .rfoot{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);margin-top:auto}
 .iconb{width:38px;height:38px;border-radius:10px;background:var(--btn);border:1px solid var(--btnb);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
 .iconb:hover{border-color:var(--acc)}

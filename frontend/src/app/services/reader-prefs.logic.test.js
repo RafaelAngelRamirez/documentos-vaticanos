@@ -26,6 +26,7 @@ async function main() {
   assert.strictEqual(same.fontSizePx, 18);
   assert.strictEqual(same.lineHeight, 1.65);
   assert.strictEqual(same.maxWidthCh, 65);
+  assert.strictEqual(same.marginPx, 22);
   assert.strictEqual(same.theme, 'mono');
   assert.strictEqual(same.font, 'serif');
   assert.strictEqual(same.keepAwake, false);
@@ -39,6 +40,7 @@ async function main() {
     fontSizePx: 99,
     lineHeight: 0.5,
     maxWidthCh: 10,
+    marginPx: 4,
     keepAwake: 1,
     contentLocale: 'ES-MX',
     uiLocale: 'fr',
@@ -48,6 +50,7 @@ async function main() {
   assert.strictEqual(bounded.fontSizePx, 28);
   assert.strictEqual(bounded.lineHeight, 1.4);
   assert.strictEqual(bounded.maxWidthCh, 55);
+  assert.strictEqual(bounded.marginPx, 12);
   assert.strictEqual(bounded.keepAwake, false);
   assert.strictEqual(bounded.contentLocale, 'es');
   assert.strictEqual(bounded.uiLocale, 'es');
@@ -59,6 +62,7 @@ async function main() {
     fontSizePx: 13.6,
     lineHeight: 2.4,
     maxWidthCh: 80.2,
+    marginPx: 99,
     keepAwake: true,
     contentLocale: 'la',
     uiLocale: 'zh-CN',
@@ -68,6 +72,7 @@ async function main() {
   assert.strictEqual(night.fontSizePx, 14);
   assert.strictEqual(night.lineHeight, 2);
   assert.strictEqual(night.maxWidthCh, 80);
+  assert.strictEqual(night.marginPx, 40);
   assert.strictEqual(night.keepAwake, true);
   assert.strictEqual(night.contentLocale, 'la');
   assert.strictEqual(night.uiLocale, 'zh');
@@ -78,6 +83,7 @@ async function main() {
     fontSizePx: Number.NaN,
     lineHeight: Number.POSITIVE_INFINITY,
     maxWidthCh: Number.NaN,
+    marginPx: Number.NaN,
     contentLocale: '',
     uiLocale: 'en-US',
   });
@@ -85,6 +91,7 @@ async function main() {
   assert.strictEqual(broken.fontSizePx, 18);
   assert.strictEqual(broken.lineHeight, 1.65);
   assert.strictEqual(broken.maxWidthCh, 65);
+  assert.strictEqual(broken.marginPx, 22);
   assert.strictEqual(broken.contentLocale, 'es');
   assert.strictEqual(broken.uiLocale, 'en');
   assert.strictEqual(clampUiLocale('HI'), 'hi');
@@ -94,12 +101,20 @@ async function main() {
   });
   assert.strictEqual(followDevice.contentLocale, 'system');
 
+  const amoled = clampReaderPreferences({
+    ...base,
+    theme: 'amoled',
+  });
+  assert.strictEqual(amoled.theme, 'amoled');
+
   const merged = mergeReaderPreferences(base, {
     fontSizePx: 22,
     theme: 'sepia',
+    marginPx: 28,
   });
   assert.strictEqual(merged.fontSizePx, 22);
   assert.strictEqual(merged.theme, 'sepia');
+  assert.strictEqual(merged.marginPx, 28);
   assert.strictEqual(merged.font, 'serif');
   assert.strictEqual(merged.lineHeight, base.lineHeight);
 

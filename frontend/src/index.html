@@ -18,7 +18,7 @@
           if (raw) {
             var t = (JSON.parse(raw) || {}).theme;
             t = { paper: 'mono', night: 'oscuro' }[t] || t;
-            if (['mono', 'claro', 'sepia', 'oscuro', 'system'].indexOf(t) >= 0) {
+            if (['mono', 'claro', 'sepia', 'oscuro', 'amoled', 'system'].indexOf(t) >= 0) {
               theme = t;
             }
           }
@@ -39,6 +39,7 @@
           claro: '#fdfdfb',
           sepia: '#f8f1de',
           oscuro: '#201c15',
+          amoled: '#000000',
         }[resolved];
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta && bg) meta.content = bg;

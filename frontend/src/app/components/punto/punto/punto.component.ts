@@ -167,6 +167,11 @@ export class PuntoComponent implements OnInit, OnDestroy {
     this.hlSub?.unsubscribe();
   }
 
+  get isBibleVerse(): boolean {
+    const bib = this._infoPunto?.article?.biblia?.consecutivo_versiculo;
+    return !!bib;
+  }
+
   /** Número inline al inicio del párrafo (diseño 2B: «17.»). */
   get numLabel(): string {
     const a = this._infoPunto?.article;
@@ -685,9 +690,22 @@ export class PuntoComponent implements OnInit, OnDestroy {
     this.citationPreview.emit({ seg, documentId: this.documentId });
   }
 
+  get hasReadableBody(): boolean {
+    const article = this._infoPunto?.article;
+    if (!article) return false;
+    return String(displayBody(article) ?? '')
+      .replace(/\s+/g, ' ')
+      .trim().length > 0;
+  }
+
   get canSave(): boolean {
     // Offline-first (F8a): guardar no requiere sesión ni API.
-    return Boolean(this.documentId) && this._infoPunto?.article != null;
+    // Una unidad vacía del pack no lleva estrella: no hay renglón que marcar.
+    return (
+      Boolean(this.documentId) &&
+      this._infoPunto?.article != null &&
+      this.hasReadableBody
+    );
   }
 
   saveReference(event: Event): void {

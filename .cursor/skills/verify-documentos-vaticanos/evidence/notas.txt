@@ -1,0 +1,6 @@
+feature notas
+action GET /notas
+action_url http://127.0.0.1:4219/notas
+chromium /usr/local/bin/google-chrome
+result_url http://127.0.0.1:4219/notas
+excerpt DV Documentos Vaticanos Hoy Biblioteca Buscar Estudio Padres Papas Doctores Santoral Temas D Continuar lectura Mis notas Marcadores Mis temas publicados Notas Exportar Publicar como tema Guardadas en este dispositivo · solo usted las ve hasta publicarlas Subrayados Marcadores Not

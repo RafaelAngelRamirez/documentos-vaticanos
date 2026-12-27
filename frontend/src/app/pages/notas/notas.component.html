@@ -34,6 +34,7 @@
       <ng-container *ngTemplateOutlet="listTpl"></ng-container>
       <div class="fs13 tcenter exp" *ngIf="hasAny">
         <a href="javascript:void(0)" (click)="exportAll()">Exportar todas las notas</a>
+        <p class="fs12 muted" *ngIf="exportMsg" role="status">{{ exportMsg }}</p>
       </div>
     </div>
   </div>
@@ -89,6 +90,7 @@
           >
         </div>
       </div>
+      <p class="fs12 muted" *ngIf="exportMsg" role="status">{{ exportMsg }}</p>
       <div class="fs12 muted" style="margin-bottom: 14px">
         Guardadas en este dispositivo · solo usted las ve hasta publicarlas
       </div>

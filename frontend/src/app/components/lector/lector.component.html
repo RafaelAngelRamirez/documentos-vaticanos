@@ -22,6 +22,26 @@
     </div>
     <button
       type="button"
+      class="iconb"
+      (click)="toggleIndex()"
+      [attr.aria-expanded]="indexOpen"
+      [attr.aria-label]="t('reader.index')"
+      data-testid="reader-index"
+    >
+      ☰
+    </button>
+    <button
+      type="button"
+      class="iconb"
+      (click)="openStudy()"
+      [attr.aria-expanded]="studyOpen"
+      [attr.aria-label]="t('reader.study_notes')"
+      data-testid="reader-study"
+    >
+      ✎
+    </button>
+    <button
+      type="button"
       class="iconb serif"
       (click)="togglePrefs()"
       [attr.aria-expanded]="prefsOpen"
@@ -70,7 +90,13 @@
     </div>
 
     <ng-container *ngIf="!loading && document">
-      <div class="rhead" *ngIf="rangoLabel">{{ rangoLabel }}</div>
+      <div
+        class="rhead"
+        [class.rhead-cite]="rangoIsCite"
+        *ngIf="rangoLabel"
+      >
+        {{ rangoLabel }}
+      </div>
 
       <div class="rstart" *ngIf="canLoadBefore">
         <a href="javascript:void(0)" class="muted" (click)="load_before()"
@@ -86,16 +112,26 @@
         [style.line-height]="prefs.lineHeight"
         [style.max-width]="prefs.maxWidthCh + 'ch'"
       >
-        <app-punto
-          *ngFor="let article of actual_articles; let i = index; trackBy: trackByArticle"
-          [infoPunto]="article"
-          [documentId]="document.id || undefined"
-          [documentKind]="meta?.kind"
-          [attr.data-unit]="article.article.index_array"
-          [attr.data-idx]="actual_inferior_limit + i"
-          [class.narrando]="narrHighlightOn && actual_inferior_limit + i === narrIndex"
-          (citationPreview)="onCitationPreview($event, article)"
-        ></app-punto>
+        <ng-container
+          *ngFor="
+            let article of actual_articles;
+            let i = index;
+            trackBy: trackByArticle
+          "
+        >
+          <app-punto
+            *ngIf="unitHasReadableBody(article.article)"
+            [infoPunto]="article"
+            [documentId]="document.id || undefined"
+            [documentKind]="meta?.kind"
+            [attr.data-unit]="article.article.index_array"
+            [attr.data-idx]="actual_inferior_limit + i"
+            [class.narrando]="
+              narrHighlightOn && actual_inferior_limit + i === narrIndex
+            "
+            (citationPreview)="onCitationPreview($event, article)"
+          ></app-punto>
+        </ng-container>
       </div>
 
       <div #sentinel class="sentinel" aria-hidden="true"></div>
@@ -115,7 +151,15 @@
   </div>
 
   <div class="rfoot only-mobile" *ngIf="!loading && document">
-    <span>{{ posLabel }}</span>
+    <button
+      type="button"
+      class="rfoot-jump"
+      (click)="openJump()"
+      [attr.aria-label]="t('reader.jump_aria')"
+      data-testid="reader-jump"
+    >
+      {{ posLabel }}
+    </button>
     <span>{{ percent }} %</span>
   </div>
 
@@ -383,6 +427,29 @@
       </button>
     </div>
 
+    <div class="flabel">{{ t('reader.margin') }}</div>
+    <div class="stepbtn">
+      <button
+        type="button"
+        class="szbtn"
+        (click)="bumpMargin(-1)"
+        [disabled]="prefs.marginPx <= 12"
+        [attr.aria-label]="t('reader.margin_down')"
+      >
+        −
+      </button>
+      <span class="szbtn on" aria-live="polite">{{ prefs.marginPx }}</span>
+      <button
+        type="button"
+        class="szbtn"
+        (click)="bumpMargin(1)"
+        [disabled]="prefs.marginPx >= 40"
+        [attr.aria-label]="t('reader.margin_up')"
+      >
+        +
+      </button>
+    </div>
+
     <div class="srowx">
       <button type="button" class="back fs13" (click)="resetPrefs()">
         Restablecer
@@ -394,6 +461,71 @@
         ← Cita anterior
       </button>
     </div>
+  </dv-sheet>
+
+  <dv-sheet
+    *ngIf="jumpOpen"
+    [label]="t('reader.jump')"
+    (closed)="closeJump()"
+  >
+    <div class="fs12 muted shead">{{ t('reader.jump') }}</div>
+    <p class="fs13 muted">{{ t('reader.jump_hint') }}</p>
+    <input
+      class="jump-field"
+      type="text"
+      [(ngModel)]="jumpQuery"
+      [attr.placeholder]="t('reader.jump_placeholder')"
+      [attr.aria-label]="t('reader.jump_aria')"
+      data-testid="reader-jump-field"
+      (keydown.enter)="submitJump()"
+    />
+    <p class="fs13 jump-error" *ngIf="jumpError" role="alert">{{ jumpError }}</p>
+    <button
+      type="button"
+      class="primary"
+      (click)="submitJump()"
+      data-testid="reader-jump-go"
+    >
+      {{ t('reader.jump_go') }}
+    </button>
+  </dv-sheet>
+
+  <dv-sheet
+    *ngIf="studyOpen"
+    [label]="t('reader.study_notes')"
+    (closed)="closeStudy()"
+  >
+    <div class="fs12 muted shead">{{ t('reader.study_notes') }}</div>
+    <p class="fs13 muted">{{ t('reader.study_hint') }}</p>
+    <div class="study-list" *ngIf="documentNotes.length; else emptyStudy">
+      <button
+        type="button"
+        class="study-row"
+        *ngFor="let a of documentNotes"
+        (click)="openDocumentNote(a.unitIndex)"
+      >
+        <span class="study-kind">{{
+          a.kind === 'marcador' ? '★' : a.kind === 'nota' ? '✎' : '▁'
+        }}</span>
+        <span class="study-body">
+          <span class="serif">{{ a.unitLabel || a.documentId }}</span>
+          <span class="fs13 muted" *ngIf="a.excerpt">«{{ a.excerpt }}»</span>
+          <span class="fs13" *ngIf="a.nota">{{ a.nota }}</span>
+        </span>
+      </button>
+    </div>
+    <ng-template #emptyStudy>
+      <p class="fs13 muted">{{ t('reader.study_empty') }}</p>
+    </ng-template>
+    <button
+      type="button"
+      class="gbtn"
+      (click)="exportDocumentNotes()"
+      data-testid="reader-export-notes"
+    >
+      {{ t('reader.export_notes') }}
+    </button>
+    <p class="fs12 muted tc" *ngIf="exportMsg" role="status">{{ exportMsg }}</p>
   </dv-sheet>
 
   <dv-sheet

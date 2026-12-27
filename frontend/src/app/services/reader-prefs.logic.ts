@@ -4,7 +4,13 @@
  * El servicio aplica el resultado al documento y a la barra de estado.
  */
 
-export type ReaderTheme = 'mono' | 'claro' | 'sepia' | 'oscuro' | 'system';
+export type ReaderTheme =
+  | 'mono'
+  | 'claro'
+  | 'sepia'
+  | 'oscuro'
+  | 'amoled'
+  | 'system';
 export type ReaderFont = 'serif' | 'sans';
 
 /**
@@ -23,6 +29,8 @@ export interface ReaderPreferences {
   fontSizePx: number; // 14-28
   lineHeight: number; // 1.4-2.0
   maxWidthCh: number; // 55-80
+  /** Margen horizontal del papel de lectura, en px. 12-40. */
+  marginPx: number;
   /** Ajustes 4A: "Mantener pantalla encendida" (Wake Lock). */
   keepAwake: boolean;
   /**
@@ -45,6 +53,7 @@ export const DEFAULT_READER_PREFERENCES: ReaderPreferences = {
   fontSizePx: 18,
   lineHeight: 1.65,
   maxWidthCh: 65,
+  marginPx: 22,
   keepAwake: false,
   /** Spanish corpus on cold visit; Ajustes can switch to `system` or another pack. */
   contentLocale: 'es',
@@ -57,6 +66,7 @@ export const THEME_CYCLE: ReaderTheme[] = [
   'claro',
   'sepia',
   'oscuro',
+  'amoled',
   'system',
 ];
 
@@ -141,6 +151,12 @@ export function clampReaderPreferences(
       55,
       80,
       DEFAULT_READER_PREFERENCES.maxWidthCh,
+    ),
+    marginPx: clampInt(
+      prefs.marginPx,
+      12,
+      40,
+      DEFAULT_READER_PREFERENCES.marginPx,
     ),
     keepAwake: prefs.keepAwake === true,
     contentLocale,

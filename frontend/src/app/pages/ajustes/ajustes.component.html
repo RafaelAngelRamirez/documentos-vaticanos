@@ -192,6 +192,30 @@
       </span>
     </div>
     <div class="setrow">
+      <span class="setk">{{ t('settings.margin') }}</span>
+      <span class="stepbtn mini">
+        <button
+          type="button"
+          class="szbtn"
+          (click)="bumpMargin(-1)"
+          [disabled]="prefs.marginPx <= 12"
+          [attr.aria-label]="t('reader.margin_down')"
+        >
+          −
+        </button>
+        <span class="szbtn on" aria-live="polite">{{ prefs.marginPx }}</span>
+        <button
+          type="button"
+          class="szbtn"
+          (click)="bumpMargin(1)"
+          [disabled]="prefs.marginPx >= 40"
+          [attr.aria-label]="t('reader.margin_up')"
+        >
+          +
+        </button>
+      </span>
+    </div>
+    <div class="setrow">
       <span class="setk">{{ t('settings.font') }}</span>
       <span class="stepbtn mini">
         <button

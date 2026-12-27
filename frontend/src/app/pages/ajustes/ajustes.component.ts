@@ -86,10 +86,11 @@ export class AjustesComponent implements OnInit, OnDestroy {
 
   /** Orden del diseño 3F + Mono (monocromo oscuro, default). Labels via i18n. */
   readonly themes: ThemeOption[] = [
-    { value: 'mono', labelKey: 'settings.theme_mono' },
-    { value: 'sepia', labelKey: 'settings.theme_sepia' },
     { value: 'claro', labelKey: 'settings.theme_claro' },
+    { value: 'sepia', labelKey: 'settings.theme_sepia' },
     { value: 'oscuro', labelKey: 'settings.theme_oscuro' },
+    { value: 'amoled', labelKey: 'settings.theme_amoled' },
+    { value: 'mono', labelKey: 'settings.theme_mono' },
     { value: 'system', labelKey: 'settings.theme_system' },
   ];
 
@@ -342,6 +343,11 @@ export class AjustesComponent implements OnInit, OnDestroy {
   bumpMeasure(direction: number): void {
     const step = direction < 0 ? -5 : 5;
     this.readerPrefs.update({ maxWidthCh: this.prefs.maxWidthCh + step });
+  }
+
+  bumpMargin(direction: number): void {
+    const step = direction < 0 ? -2 : 2;
+    this.readerPrefs.update({ marginPx: this.prefs.marginPx + step });
   }
 
   setTheme(theme: ReaderTheme): void {
