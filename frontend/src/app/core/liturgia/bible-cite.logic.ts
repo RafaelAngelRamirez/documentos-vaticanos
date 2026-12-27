@@ -612,16 +612,20 @@ function aliasBook(token: string): string | null {
 }
 
 /**
- * Drop a leading OLM optional mark (`opt:`) and cf./cfr./ver so the
- * lectionary parser sees the book code. The packed harvest may keep `opt:`;
- * the reading door does not.
+ * Drop a leading OLM optional mark (`opt:`, `opt.:`, `optional:`) and
+ * cf./cfr./ver so the lectionary parser sees the book code. The packed
+ * harvest may keep the mark; the reading door does not. A trailing
+ * semicolon on a marked cite is dropped with the mark.
  */
+const OPTIONAL_MARK = /^(?:optional:|opt\.?:)\s*/i;
+
 export function stripLectionaryCiteLead(raw: string): string {
-  return raw
-    .trim()
-    .replace(/^opt:\s*/i, '')
-    .replace(/^(?:cfr\.?|cf\.?|ver)\s+/i, '')
-    .trim();
+  let text = (raw || '').trim();
+  const marked = OPTIONAL_MARK.test(text);
+  text = text.replace(OPTIONAL_MARK, '');
+  text = text.replace(/^(?:cfr\.?|cf\.?|ver)\s+/i, '');
+  if (marked) text = text.replace(/;+\s*$/, '');
+  return text.trim();
 }
 
 function stripCiteLead(raw: string): string {

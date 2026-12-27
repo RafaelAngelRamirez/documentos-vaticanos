@@ -9,6 +9,7 @@ import {
   collectCitedVerses,
   parseBibleCites,
   passageSpeechText,
+  stripLectionaryCiteLead,
   type BibleUnitLike,
   type CitedVerse,
 } from '../liturgia/bible-cite.logic';
@@ -29,13 +30,9 @@ export function isOfflineBibleId(id: string | null | undefined): boolean {
   return typeof id === 'string' && id.startsWith('bible-');
 }
 
-/** Drop opt:/cf./cfr./ver so the lectionary parser sees the book code. */
+/** Same door as the lectionary: optional mark, then cf./cfr./ver. */
 export function stripCitePrefix(label: string): string {
-  return (label || '')
-    .trim()
-    .replace(/^opt:\s*/i, '')
-    .replace(/^(?:cf\.|cfr\.|ver)\s+/i, '')
-    .trim();
+  return stripLectionaryCiteLead(label || '');
 }
 
 /**
@@ -59,7 +56,7 @@ export function resolveCitedPassageFromCite(
 ): CitedPassage | null {
   const displayLabel = (cite || '').trim();
   if (!displayLabel || !documentId) return null;
-  const passages = parseBibleCites(normalizeCiteForParse(displayLabel));
+  const passages = parseBibleCites(displayLabel);
   if (!passages?.length) return null;
   const verses: CitedVerse[] = [];
   for (const passage of passages) {
