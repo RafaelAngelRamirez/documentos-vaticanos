@@ -215,6 +215,18 @@ if [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME" ]]; then
   echo "sdk.dir=$ANDROID_HOME" >"$ANDROID/local.properties"
 fi
 
+if [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME" ]]; then
+  echo "==> NDK 26.1.10909125 y CMake 3.22.1 (JNI de Piper)"
+  run bash "$ROOT/scripts/ensure-android-native-sdk.sh"
+  OVERLAY_HOME="$ROOT/frontend/android/.android-sdk"
+  if [[ -f "$OVERLAY_HOME/dv-android-home" ]]; then
+    export ANDROID_HOME="$OVERLAY_HOME"
+    export ANDROID_SDK_ROOT="$OVERLAY_HOME"
+    echo "sdk.dir=$ANDROID_HOME" >"$ANDROID/local.properties"
+    echo "==> ANDROID_HOME overlay $ANDROID_HOME"
+  fi
+fi
+
 # Optional package name override (Console draft uses com.docvat)
 if [[ -n "${DV_PACKAGE_NAME:-}" ]]; then
   echo "==> applicationId override DV_PACKAGE_NAME=$DV_PACKAGE_NAME"

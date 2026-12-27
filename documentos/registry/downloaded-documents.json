@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T04:41:05.858Z",
+  "updatedAt": "2026-12-27T16:05:12.311Z",
   "documents": [
     {
       "id": "a-concilio-constantinopolitano-i-en",
@@ -17033,6 +17033,26 @@
       "lastResolvedAt": "2026-09-12T01:14:09.273Z"
     },
     {
+      "id": "nostis-et-nobiscum-it",
+      "sourceId": "nostis-et-nobiscum",
+      "title": "Nostis et nobiscum",
+      "kind": "magisterium",
+      "locale": "it",
+      "sourceUrls": [
+        "https://www.vatican.va/content/pius-ix/it/documents/enciclica-nostis-et-nobiscum-8-dicembre-1849.html"
+      ],
+      "firstDownloadedAt": "2026-12-27T16:05:12.310Z",
+      "lastDownloadedAt": "2026-12-27T16:05:12.310Z",
+      "unitCount": 38,
+      "status": "active",
+      "corpusPaths": {
+        "content": "documents/nostis-et-nobiscum-it/content.json",
+        "index": "documents/nostis-et-nobiscum-it/index.json",
+        "meta": "documents/nostis-et-nobiscum-it/meta.json"
+      },
+      "notes": "Ship. Official IT HTML from vatican.va. No Spanish body on the Holy See site."
+    },
+    {
       "id": "novem-per-dies-es",
       "sourceId": "novem-per-dies",
       "title": "Novem per dies (20 de mayo de 1963)",
@@ -19235,6 +19255,26 @@
       "notes": "papacy-catalog encyclical pio-xii"
     },
     {
+      "id": "qui-pluribus-it",
+      "sourceId": "qui-pluribus",
+      "title": "Qui pluribus",
+      "kind": "magisterium",
+      "locale": "it",
+      "sourceUrls": [
+        "https://www.vatican.va/content/pius-ix/it/documents/enciclica-qui-pluribus-9-novembre-1846.html"
+      ],
+      "firstDownloadedAt": "2026-12-27T16:05:11.272Z",
+      "lastDownloadedAt": "2026-12-27T16:05:11.272Z",
+      "unitCount": 38,
+      "status": "active",
+      "corpusPaths": {
+        "content": "documents/qui-pluribus-it/content.json",
+        "index": "documents/qui-pluribus-it/index.json",
+        "meta": "documents/qui-pluribus-it/meta.json"
+      },
+      "notes": "Ship. Official IT HTML from vatican.va. No Spanish body on the Holy See site."
+    },
+    {
       "id": "quod-anniversarius-en",
       "sourceId": "quod-anniversarius",
       "title": "Quod Anniversarius (April 1, 1888)",
@@ -21102,6 +21142,26 @@
       },
       "notes": "papacy-catalog apostolic-letter pablo-vi",
       "lastResolvedAt": "2026-09-12T01:14:09.273Z"
+    },
+    {
+      "id": "spiritus-paraclitus-es",
+      "sourceId": "spiritus-paraclitus",
+      "title": "Spiritus Paraclitus",
+      "kind": "magisterium",
+      "locale": "es",
+      "sourceUrls": [
+        "https://www.vatican.va/content/benedict-xv/es/encyclicals/documents/hf_ben-xv_enc_15091920_spiritus-paraclitus.html"
+      ],
+      "firstDownloadedAt": "2026-12-27T16:05:10.288Z",
+      "lastDownloadedAt": "2026-12-27T16:05:10.288Z",
+      "unitCount": 66,
+      "status": "active",
+      "corpusPaths": {
+        "content": "documents/spiritus-paraclitus-es/content.json",
+        "index": "documents/spiritus-paraclitus-es/index.json",
+        "meta": "documents/spiritus-paraclitus-es/meta.json"
+      },
+      "notes": "Ship. Official ES HTML from vatican.va."
     },
     {
       "id": "sponsa-christi-es",

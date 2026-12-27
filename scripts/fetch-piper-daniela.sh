@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Descarga el ONNX de Hugging Face que se escuchó (Voz D) y prepara espeak-ng.
 # No versiona .onnx ni tar.bz2. El APK los toma de assets/tts en el build.
+# Los datos de fonemas se generan con el espeak-ng ya compilado del tar de
+# Piper. El runner de n8n no garantiza compilador ni make en el host.
 set -euo pipefail
+unset ESPEAK_DATA_PATH
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ANDROID="$ROOT/frontend/android"
@@ -16,6 +19,11 @@ JSON_SHA="aedbf69647e1d754c62ecf8e0366ca5f16af3e768e3c6b5329af6eb6bde3852b"
 ONNX_BYTES=114199011
 JSON_BYTES=7248
 ESPEAK_TAG="724808c5a83f9ef95fdd0db886ba7ba537ff224a"
+PIPER_TAG="2023.11.14-2"
+PIPER_TGZ="piper_linux_x86_64.tar.gz"
+PIPER_URL="https://github.com/rhasspy/piper/releases/download/${PIPER_TAG}/${PIPER_TGZ}"
+PIPER_SHA="a50cb45f355b7af1f6d758c1b360717877ba0a398cc8cbe6d2a7a3a26e225992"
+PIPER_BYTES=26460462
 
 mkdir -p "$CACHE" "$ASSETS"
 
@@ -35,7 +43,7 @@ fetch_checked() {
   got_bytes=$(stat -c%s "$dest.part")
   got_sha=$(sha256_of "$dest.part")
   if [[ "$got_bytes" != "$bytes" || "$got_sha" != "$sha" ]]; then
-    echo "ERROR: $(basename "$dest") no coincide con la escucha (bytes=$got_bytes sha=$got_sha)" >&2
+    echo "ERROR: $(basename "$dest") no coincide (bytes=$got_bytes sha=$got_sha)" >&2
     rm -f "$dest.part"
     exit 1
   fi
@@ -56,38 +64,90 @@ fi
 git -C "$ESPEAK_SRC" fetch --depth 1 origin "$ESPEAK_TAG"
 git -C "$ESPEAK_SRC" checkout --detach "$ESPEAK_TAG"
 
-HOST_BUILD="$CACHE/espeak-host"
-if [[ ! -f "$CACHE/espeak-ng-data/phontab" ]]; then
-  echo "==> build host espeak-ng (datos)"
-  cmake -S "$ESPEAK_SRC" -B "$HOST_BUILD" \
-    -DCMAKE_C_COMPILER="${CC:-gcc}" \
-    -DCMAKE_CXX_COMPILER="${CXX:-g++}" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DBUILD_SHARED_LIBS=OFF \
-    -DUSE_ASYNC=OFF \
-    -DUSE_MBROLA=OFF \
-    -DUSE_LIBSONIC=OFF \
-    -DUSE_LIBPCAUDIO=OFF \
-    -DUSE_KLATT=OFF \
-    -DUSE_SPEECHPLAYER=OFF \
-    -DENABLE_TESTS=OFF
-  cmake --build "$HOST_BUILD" --target data -j"$(nproc)"
-  DATA_SRC=""
-  for cand in \
-    "$HOST_BUILD/espeak-ng-data" \
-    "$HOST_BUILD/share/espeak-ng-data"; do
-    if [[ -f "$cand/phontab" ]]; then
-      DATA_SRC="$cand"
-      break
-    fi
+# Misma lista que cmake/data.cmake del commit fijado.
+DICT_LANGS=(
+  ab af am an ar as az
+  ba be bg bn bpy bs
+  ca chr cmn crh cs cv cy
+  da de
+  el en eo es et eu
+  fa fi fr
+  ga gd gn grc gu
+  hak haw he hi hr ht hu hy
+  ia id io is it
+  ja jbo
+  ka kk kl kn kok ko ku ky
+  la lb lfn lt lv
+  mi mk ml mn mr ms mto mt my
+  nci ne nl nog no
+  om or
+  pap pa piqd pl pt py
+  qdb quc qu qya
+  ro ru rup
+  sd shn si sjn sk sl smj sq sr sv sw
+  ta te ti th tk tn tr tt
+  ug uk ur uz
+  vi
+  yue
+)
+
+resolve_piper_espeak() {
+  local arch dest root
+  arch="$(uname -m)"
+  if [[ "$arch" != "x86_64" ]]; then
+    echo "ERROR: el espeak-ng portable fijado es linux-x86_64 (esta máquina: $arch)" >&2
+    return 1
+  fi
+  fetch_checked "$PIPER_URL" "$CACHE/$PIPER_TGZ" "$PIPER_SHA" "$PIPER_BYTES" >&2
+  root="$CACHE/piper-linux-x86_64"
+  dest="$root/piper/espeak-ng"
+  if [[ ! -x "$dest" || ! -e "$root/piper/libespeak-ng.so.1" ]]; then
+    rm -rf "$root"
+    mkdir -p "$root"
+    tar -xzf "$CACHE/$PIPER_TGZ" -C "$root"
+    chmod +x "$root/piper/espeak-ng" "$root/piper/piper" || true
+  fi
+  if [[ ! -x "$dest" ]]; then
+    echo "ERROR: el tar de Piper no dejó $dest" >&2
+    return 1
+  fi
+  echo "$dest"
+}
+
+compile_espeak_data() {
+  local bin="$1"
+  local work="$CACHE/espeak-data-build"
+  local lang
+  rm -rf "$work"
+  mkdir -p "$work/espeak-ng-data/voices" "$work/dictsource"
+  cp -a "$ESPEAK_SRC/espeak-ng-data/lang" "$work/espeak-ng-data/"
+  cp -a "$ESPEAK_SRC/espeak-ng-data/voices/!v" "$work/espeak-ng-data/voices/"
+  cp -a "$ESPEAK_SRC/phsource" "$work/phsource"
+  cp -a "$ESPEAK_SRC/dictsource/." "$work/dictsource/"
+  if [[ -d "$ESPEAK_SRC/dictsource/extra" ]]; then
+    cp -f "$ESPEAK_SRC/dictsource/extra/"*_listx "$work/dictsource/"
+  fi
+  export LD_LIBRARY_PATH="$(dirname "$bin")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+  export ESPEAK_DATA_PATH="$work"
+  ( cd "$work/phsource" && "$bin" --compile-intonations )
+  ( cd "$work/phsource" && "$bin" --compile-phonemes )
+  for lang in "${DICT_LANGS[@]}"; do
+    ( cd "$work/dictsource" && "$bin" --compile="$lang" )
   done
-  if [[ -z "$DATA_SRC" ]]; then
+  if [[ ! -f "$work/espeak-ng-data/phontab" || ! -f "$work/espeak-ng-data/es_dict" ]]; then
     echo "ERROR: espeak-ng-data no se generó" >&2
-    find "$HOST_BUILD" -name phontab | head >&2 || true
     exit 1
   fi
   rm -rf "$CACHE/espeak-ng-data"
-  cp -a "$DATA_SRC" "$CACHE/espeak-ng-data"
+  cp -a "$work/espeak-ng-data" "$CACHE/espeak-ng-data"
+}
+
+if [[ ! -f "$CACHE/espeak-ng-data/phontab" || ! -f "$CACHE/espeak-ng-data/es_dict" ]]; then
+  echo "==> generar espeak-ng-data con el binario portable de Piper"
+  ESPEAK_BIN="$(resolve_piper_espeak)"
+  export LD_LIBRARY_PATH="$(dirname "$ESPEAK_BIN")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+  echo "==> $ESPEAK_BIN ($("$ESPEAK_BIN" --version | awk 'NR==1'))"
+  compile_espeak_data "$ESPEAK_BIN"
 fi
 
 rm -rf "$ASSETS/espeak-ng-data"
@@ -106,3 +166,4 @@ EOF
 echo "==> TTS assets ready under $ASSETS"
 stat -c '%n %s' "$ASSETS/$ONNX_NAME" "$ASSETS/$JSON_NAME"
 test -f "$ASSETS/espeak-ng-data/phontab"
+test -f "$ASSETS/espeak-ng-data/es_dict"
