@@ -50,6 +50,35 @@ async function main() {
   assert.strictEqual(mod.isOfflineBibleId('bible-pueblo-de-dios-es'), true);
   assert.strictEqual(mod.isOfflineBibleId('cic-es'), false);
   assert.strictEqual(mod.stripCitePrefix('cf. St 2, 14-26'), 'St 2, 14-26');
+  assert.strictEqual(
+    mod.stripCitePrefix('opt: Gn 15,1-6; 21,1-3'),
+    'Gn 15,1-6; 21,1-3',
+  );
+  assert.strictEqual(
+    mod.stripCitePrefix('optional: Is 55,1-11'),
+    'Is 55,1-11',
+  );
+  assert.strictEqual(
+    mod.stripCitePrefix('opt.: Sal 104,1b-2.3-4.24-25.27-28.29b-30;'),
+    'Sal 104,1b-2.3-4.24-25.27-28.29b-30',
+  );
+  const optSal = mod.resolveCitedPassageFromCite(
+    'bible-pueblo-de-dios-es',
+    'opt.: Sal 104,1b-2.3-4.24-25.27-28.29b-30;',
+    bible,
+  );
+  assert.ok(optSal);
+  assert.strictEqual(optSal.verses[0].chapter, 104);
+  assert.strictEqual(optSal.verses[0].verse, 1);
+  const optDay = mod.resolveCitedPassageFromCite(
+    'bible-pueblo-de-dios-es',
+    'opt: Gn 15,1-6; 21,1-3',
+    bible,
+  );
+  assert.ok(optDay);
+  assert.strictEqual(optDay.verses[0].chapter, 15);
+  assert.strictEqual(optDay.verses[0].verse, 1);
+  assert.ok(optDay.verses.some((v) => v.chapter === 21 && v.verse === 3));
 
   // Day reading / lectionary discontinuous.
   const day = mod.resolveCitedPassageFromCite(

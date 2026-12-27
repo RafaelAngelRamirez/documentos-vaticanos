@@ -36,8 +36,15 @@ async function main() {
   const { lecturasForLiturgicalDate } = await import(
     pathToFileURL(path.join(__dirname, 'lecturas-del-dia.logic.ts')).href
   );
-  const { parseLectionaryPassage } = await import(
-    pathToFileURL(path.join(__dirname, 'bible-cite.logic.ts')).href
+  const { parseLectionaryPassage, parseBibleCites, stripLectionaryCiteLead } =
+    await import(
+      pathToFileURL(path.join(__dirname, 'bible-cite.logic.ts')).href
+    );
+  const { OLM_PACK } = await import(
+    pathToFileURL(path.join(__dirname, 'olm-pack.ts')).href
+  );
+  const { OT_WEEKDAY_GOSPEL, OT_WEEKDAY_YEAR } = await import(
+    pathToFileURL(path.join(__dirname, 'ot-weekday-lectionary.ts')).href
   );
 
   const g = (y, m, d) =>
@@ -110,6 +117,24 @@ async function main() {
   assert.match(g(2025, 12, 27), /Jn 20,2-8/, 'St John replaces the octave feria');
   assert.match(g(2026, 12, 27), /Lc 2,22-40/, 'Holy Family keeps the Sunday');
 
+  const holyFamily = lecturasForLiturgicalDate(
+    liturgicalDateOf(new Date(2026, 11, 27)),
+  );
+  assert.deepStrictEqual(
+    holyFamily.map((r) => r.cite),
+    [
+      'Gn 15,1-6; 21,1-3',
+      'Sal 105,1-2.3-4.5-6.8-9',
+      'Hb 11,8.11-12.17-19',
+      'Lc 2,22-40',
+    ],
+    'Holy Family B cites drop the OLM opt: mark',
+  );
+  for (const row of holyFamily) {
+    const passage = parseLectionaryPassage(row.cite);
+    assert.ok(passage && passage.spans.length, row.cite);
+  }
+
   const advI = g(2025, 12, 1);
   const advII = g(2026, 11, 30);
   assert.match(advI, /Mt 8,5-11/, 'Advent feria, weekday year I');
@@ -151,6 +176,96 @@ async function main() {
 
   const easter = liturgicalDateOf(new Date(2026, 3, 5));
   assert.strictEqual(easter.feast, 'easter');
+
+  const baptismB = lecturasForLiturgicalDate(
+    liturgicalDateOf(new Date(2027, 0, 10)),
+  );
+  assert.deepStrictEqual(
+    baptismB.map((r) => r.cite),
+    [
+      'Is 55,1-11',
+      'Is 12,2-3.4bcd.5-6',
+      '1Jn 5,1-9',
+      'Mc 1,7-11',
+    ],
+    'Baptism B 10 Jan 2027 drops optional: and opt.:',
+  );
+  const baptismC = lecturasForLiturgicalDate(
+    liturgicalDateOf(new Date(2028, 0, 9)),
+  );
+  assert.deepStrictEqual(
+    baptismC.map((r) => r.cite),
+    [
+      'Is 40,1-5.9-11',
+      'Sal 104,1b-2.3-4.24-25.27-28.29b-30',
+      'Tt 2,11-14; 3,4-7',
+      'Lc 3,15-16.21-22',
+    ],
+    'Baptism C drops optional:, opt.:, opt: and the trailing semicolon',
+  );
+  for (const row of [...baptismB, ...baptismC]) {
+    const parsed = parseBibleCites(row.cite);
+    assert.ok(parsed && parsed.length, row.cite);
+  }
+
+  const mark = /(?:optional:|opt\.?:)/i;
+  const packed = [];
+  function walk(node) {
+    if (!node) return;
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+      return;
+    }
+    if (typeof node === 'object') {
+      for (const [key, value] of Object.entries(node)) {
+        if (key === 'source' || key === 'harvestedAt') continue;
+        if (
+          typeof value === 'string' &&
+          (key === 'first' ||
+            key === 'psalm' ||
+            key === 'second' ||
+            key === 'gospel')
+        ) {
+          packed.push(value);
+        } else {
+          walk(value);
+        }
+      }
+    }
+  }
+  walk(OLM_PACK);
+  for (const week of OT_WEEKDAY_GOSPEL) {
+    for (const gospel of week) packed.push(gospel);
+  }
+  for (const year of Object.values(OT_WEEKDAY_YEAR)) {
+    for (const week of year) {
+      for (const row of week) {
+        if (row && row.first) packed.push(row.first);
+        if (row && row.psalm) packed.push(row.psalm);
+      }
+    }
+  }
+  assert.ok(packed.length > 1000, 'lectionary walk saw the packed cites');
+  for (const raw of packed) {
+    const cleaned = stripLectionaryCiteLead(raw);
+    assert.doesNotMatch(cleaned, mark, raw);
+    assert.ok(!cleaned.endsWith(';'), raw);
+  }
+
+  for (let y = 2024; y <= 2028; y++) {
+    for (let m = 0; m < 12; m++) {
+      const dim = new Date(y, m + 1, 0).getDate();
+      for (let d = 1; d <= dim; d++) {
+        const rows = lecturasForLiturgicalDate(
+          liturgicalDateOf(new Date(y, m, d)),
+        );
+        for (const row of rows) {
+          assert.doesNotMatch(row.cite, mark, `${y}-${m + 1}-${d} ${row.cite}`);
+          assert.ok(!row.cite.endsWith(';'), row.cite);
+        }
+      }
+    }
+  }
 
   console.log('ok lecturas-del-dia');
 }
