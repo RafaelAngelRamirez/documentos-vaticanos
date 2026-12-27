@@ -225,6 +225,44 @@ function main() {
     assert.ok(ok.patristicCompressed < ok.patristicRaw);
     assert.throws(() => assertArchive(fixtureCanon, stored), /method 0|deflate/);
 
+    section('sourcemaps, extra ABIs and temporaries are refused');
+    const mapFile = path.join(tmp, 'main.js.map');
+    const soArm = path.join(tmp, 'libfoo-arm.so');
+    const so64 = path.join(tmp, 'libfoo-arm64.so');
+    const tmpFile = path.join(tmp, 'scratch.tmp');
+    fs.writeFileSync(mapFile, '{"version":3}');
+    fs.writeFileSync(soArm, 'arm');
+    fs.writeFileSync(so64, 'arm64');
+    fs.writeFileSync(tmpFile, 'tmp');
+    const withMap = path.join(tmp, 'with-map.apk');
+    const withArm = path.join(tmp, 'with-arm.apk');
+    const withArm64 = path.join(tmp, 'with-arm64.apk');
+    const withTmp = path.join(tmp, 'with-tmp.apk');
+    zipWithPython(
+      withMap,
+      files.concat([{ name: 'assets/public/main.js.map', path: mapFile }]),
+      ZIP_DEFLATE,
+    );
+    zipWithPython(
+      withArm,
+      files.concat([{ name: 'lib/armeabi-v7a/libfoo.so', path: soArm }]),
+      ZIP_DEFLATE,
+    );
+    zipWithPython(
+      withArm64,
+      files.concat([{ name: 'lib/arm64-v8a/libfoo.so', path: so64 }]),
+      ZIP_DEFLATE,
+    );
+    zipWithPython(
+      withTmp,
+      files.concat([{ name: 'assets/public/scratch.tmp', path: tmpFile }]),
+      ZIP_DEFLATE,
+    );
+    assert.throws(() => assertArchive(fixtureCanon, withMap), /sourcemap/);
+    assert.throws(() => assertArchive(fixtureCanon, withArm), /non-arm64/);
+    assert.doesNotThrow(() => assertArchive(fixtureCanon, withArm64));
+    assert.throws(() => assertArchive(fixtureCanon, withTmp), /temporary/);
+
     section('AAB size warning does not fail the process');
     assert.strictEqual(PLAY_BASE_LIMIT_BYTES, 200000000);
     assert.ok(PLAY_BASE_WARN_BYTES < PLAY_BASE_LIMIT_BYTES);

@@ -116,6 +116,28 @@ function corpusPrefix(entryName) {
   return norm.slice(0, i + marker.length);
 }
 
+function nativeAbi(entryName) {
+  const norm = String(entryName || '').replace(/\\/g, '/');
+  const match = norm.match(/(?:^|\/)lib\/([^/]+)\//);
+  return match ? match[1] : null;
+}
+
+function isTempEntry(entryName) {
+  const base = String(entryName || '')
+    .replace(/\\/g, '/')
+    .split('/')
+    .pop();
+  if (!base) return false;
+  return (
+    base.endsWith('.tmp') ||
+    base.endsWith('.temp') ||
+    base.endsWith('.bak') ||
+    base.endsWith('~') ||
+    base === '.DS_Store' ||
+    base === 'Thumbs.db'
+  );
+}
+
 function assertShipTree(canonicalRoot, shipRoot) {
   const canonDocs = readManifest(canonicalRoot);
   const shipDocs = readManifest(shipRoot);
@@ -247,6 +269,19 @@ function assertArchive(canonicalRoot, archivePath) {
     throw new Error(`archive contains sourcemap ${maps[0].name}`);
   }
 
+  const extraAbi = entries.filter((e) => {
+    const abi = nativeAbi(e.name);
+    return abi !== null && abi !== 'arm64-v8a';
+  });
+  if (extraAbi.length) {
+    throw new Error(`archive contains non-arm64 native lib ${extraAbi[0].name}`);
+  }
+
+  const temps = entries.filter((e) => isTempEntry(e.name));
+  if (temps.length) {
+    throw new Error(`archive contains temporary ${temps[0].name}`);
+  }
+
   return {
     archive: archivePath,
     bytes: fs.statSync(archivePath).size,
@@ -335,6 +370,8 @@ module.exports = {
   assertArchive,
   reportAabSize,
   measureFiles,
+  nativeAbi,
+  isTempEntry,
 };
 
 if (require.main === module) {
