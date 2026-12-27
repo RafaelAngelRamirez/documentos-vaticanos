@@ -142,6 +142,53 @@ async function main() {
     [1, 2, 3, 4, 5, 6],
   );
 
+  const flmJump = cite.parseLectionaryPassage('Flm 9-10.12-17');
+  assert.ok(flmJump);
+  assert.deepStrictEqual(
+    cite.collectCitedVerses(units, flmJump).map((v) => v.verse),
+    [9, 10, 12, 13, 14, 15, 16, 17],
+  );
+  const jude = cite.parseLectionaryPassage('Judas 17.20-25');
+  assert.ok(jude);
+  assert.deepStrictEqual(
+    cite.collectCitedVerses(units, jude).map((v) => v.verse),
+    [17, 20, 21, 22, 23, 24, 25],
+  );
+  const estherC = cite.parseBibleCites('Est C:12.14-16.23-25');
+  assert.ok(estherC);
+  assert.strictEqual(estherC[0].slug, 'ester suplementos griegos');
+  assert.deepStrictEqual(
+    cite.collectCitedVerses(units, estherC[0]).map((v) => v.verse),
+    [12, 14, 15, 16, 23, 24, 25],
+  );
+  const ps138 = cite.parseLectionaryPassage('Sal 138,1-2ab.2cde-3.7c-8');
+  assert.ok(ps138);
+  assert.deepStrictEqual(
+    cite.collectCitedVerses(units, ps138).map((v) => v.verse),
+    [1, 2, 3, 7, 8],
+  );
+  const ps119 = cite.parseLectionaryPassage('Sal 119,57+72.76-77.127-28.129-30');
+  assert.ok(ps119);
+  assert.deepStrictEqual(
+    cite.collectCitedVerses(units, ps119).map((v) => v.verse),
+    [57, 72, 76, 77, 127, 128, 129, 130],
+  );
+
+  const flmWhole = cite.collectCitedVerses(
+    units,
+    cite.parseLectionaryPassage('Flm 1'),
+  );
+  assert.ok(flmWhole.length > 20, 'Flm 1 is the whole letter');
+  assert.strictEqual(flmWhole[0].verse, 1);
+  assert.strictEqual(flmWhole.at(-1).verse, 25);
+  const abWhole = cite.collectCitedVerses(
+    units,
+    cite.parseLectionaryPassage('Ab 1'),
+  );
+  assert.ok(abWhole.length > 1, 'Ab 1 is the whole book');
+  assert.strictEqual(abWhole[0].verse, 1);
+  assert.ok(abWhole[0].text.includes('Visión de Abdías'));
+
   const flm = cite.collectCitedVerses(
     units,
     cite.parseLectionaryPassage('Flm 7-20'),
