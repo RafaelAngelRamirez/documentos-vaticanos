@@ -10,6 +10,8 @@ Buscar is the corpus search screen. The pages path is `buscar`. The field's acce
 ## How to get to it (user POV)
 
 - Open `/buscar`.
+- On a phone, tap Buscar in the bottom nav.
+- On Hoy, submit the search field.
 - Use the desktop search entry that routes here, or type the URL.
 - Submit a word. Results list document titles the user can open.
 

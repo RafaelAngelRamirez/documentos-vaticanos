@@ -85,7 +85,7 @@ Every `path:` in `frontend/src/app/pages/pages-routing.module.ts` is named in on
 
 ## Features
 
-- [Inicio](./inicio.md) covers `inicio`, the welcome actions, and the `**` redirect.
+- [Inicio](./inicio.md) covers `inicio` (Hoy), search and continue on that screen, and the `**` redirect.
 - [Acerca de](./about.md) covers `about`.
 - [Biblioteca](./biblioteca.md) covers `biblioteca` and `documentos/listar`.
 - [Buscar](./buscar.md) covers `buscar`.

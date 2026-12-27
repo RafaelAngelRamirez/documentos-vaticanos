@@ -1,17 +1,68 @@
-<div class="app welcome" [attr.data-tick]="localeTick">
+<div class="app welcome has-bnav web-shell" [attr.data-tick]="localeTick">
+  <app-wbar active="inicio"></app-wbar>
+
   <div class="wbody">
-    <div class="mark">DV</div>
-    <div class="wtitle serif" [innerHTML]="t('inicio.title_html')"></div>
-    <p class="fs14 muted wlede">
-      {{ t('inicio.lede') }}
-    </p>
+    <header class="hoy-head">
+      <div class="mark">DV</div>
+      <h1 class="wtitle serif">{{ t('nav.home') }}</h1>
+      <p class="hoy-kicker muted" [innerHTML]="t('inicio.title_html')"></p>
+      <p class="fs14 muted wlede">
+        {{ t('inicio.lede') }}
+      </p>
+      <p class="wday muted" *ngIf="feastLabelEs" data-testid="inicio-date">
+        {{ feastLabelEs }}
+        <span *ngIf="liturgicalLabel"> · {{ liturgicalLabel }}</span>
+      </p>
+    </header>
+
+    <form
+      class="hoy-search"
+      data-testid="inicio-search"
+      (submit)="goSearch($event)"
+    >
+      <input
+        class="hoy-search-field"
+        type="search"
+        name="q"
+        [attr.placeholder]="t('nav.search_placeholder')"
+        [attr.aria-label]="t('inicio.search_aria')"
+        [value]="searchQuery"
+        (input)="onSearchInput($event)"
+        data-testid="inicio-search-field"
+      />
+      <button
+        type="submit"
+        class="hoy-search-btn"
+        data-testid="inicio-search-submit"
+      >
+        {{ t('nav.search') }}
+      </button>
+    </form>
+
+    <section
+      class="hoy-continue"
+      *ngIf="lastRead as resume"
+      data-testid="inicio-continue"
+      aria-labelledby="inicio-continue-heading"
+    >
+      <h2 id="inicio-continue-heading" class="wsaints-title">
+        {{ t('inicio.continue') }}
+      </h2>
+      <button
+        type="button"
+        class="hoy-continue-card"
+        data-testid="inicio-continue-open"
+        (click)="goContinue()"
+      >
+        <span class="wsaints-name">{{ resume.title || resume.documentId }}</span>
+        <span class="wsaints-intro muted" *ngIf="resume.label">{{ resume.label }}</span>
+        <span class="hoy-continue-cta">{{ t('common.continue') }} ›</span>
+      </button>
+    </section>
+
     <button type="button" class="primary wbtn" (click)="goDocuments()">
       {{ t('inicio.start') }}
     </button>
-
-    <p class="wday muted" *ngIf="feastLabelEs" data-testid="inicio-date">
-      {{ feastLabelEs }}
-    </p>
 
     <!-- Lecturas del día (misal ferial · biblia empaquetada) -->
     <section
@@ -157,6 +208,13 @@
       </div>
     </section>
 
+    <p class="hoy-history">
+      <a
+        routerLink="/historial"
+        data-testid="inicio-history"
+      >{{ t('inicio.history') }}</a>
+    </p>
+
     <p class="wver muted" *ngIf="versionLabel" data-testid="inicio-version">
       {{ versionLabel }}
     </p>
@@ -256,4 +314,6 @@
       </a>
     </div>
   </div>
+
+  <app-bnav current="inicio"></app-bnav>
 </div>

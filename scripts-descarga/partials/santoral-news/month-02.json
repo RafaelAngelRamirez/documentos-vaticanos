@@ -1,7 +1,7 @@
 {
   "month": 2,
   "generatedAt": "2026-07-18T21:54:02.543Z",
-  "saintCount": 44,
+  "saintCount": 45,
   "saints": [
     {
       "id": "ludovica-albertoni",
@@ -875,6 +875,27 @@
       "authorAliases": [
         "San Augusto Chapdelaine",
         "Augusto Chapdelaine"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "escolastica",
+      "name": "Escolástica",
+      "displayName": "Santa Escolástica",
+      "role": "virgen, hermana de san Benito",
+      "bio": "Escolástica, hermana gemela de San Benito, fue la primera monja benedictina, siempre humildemente dedicada a su hermano y fiel a su Regla monástica. Después de una vida de oración, pobreza y caridad, supo vencer a Benito al obtener del Señor un milagro que solo su gran amor a Dios podía conseguir.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/02/10/s--escolastica--virgen--hermana-de-s--benedicto.html",
+      "locale": "es",
+      "feastDays": [
+        "02-10"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Santo del día (Vatican News)",
+      "meta": "02-10 · vaticannews.va",
+      "authorAliases": [
+        "Santa Escolástica",
+        "Escolástica",
+        "San Escolástica"
       ],
       "documentIds": []
     }

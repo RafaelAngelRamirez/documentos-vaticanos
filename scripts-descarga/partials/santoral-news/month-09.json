@@ -1,7 +1,7 @@
 {
   "month": 9,
   "generatedAt": "2026-07-18T21:54:01.353Z",
-  "saintCount": 58,
+  "saintCount": 59,
   "saints": [
     {
       "id": "egidio",
@@ -1154,6 +1154,26 @@
       "authorAliases": [
         "San Francisco de Borja",
         "Francisco de Borja"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "pedro-claver",
+      "name": "Pedro Claver",
+      "displayName": "San Pedro Claver",
+      "role": "sacerdote jesuita, apóstol entre los negros deportados",
+      "bio": "Sacerdote de la Compañía de Jesús, San Pedro Claver pasó a la historia como uno de los más generosos misioneros de América meridional. Celebrado por la Iglesia el 9 de septiembre, trabajó durante más de 40 años en Colombia en favor de los africanos reducidos a esclavitud, bautizando a unos 300.000.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/09/09/s--pedro-claver--sacerdote-jesuita--apostol-entre-los-negros-dep.html",
+      "locale": "es",
+      "feastDays": [
+        "09-09"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Santo del día (Vatican News)",
+      "meta": "09-09 · vaticannews.va",
+      "authorAliases": [
+        "San Pedro Claver",
+        "Pedro Claver"
       ],
       "documentIds": []
     }

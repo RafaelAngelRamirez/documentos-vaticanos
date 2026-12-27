@@ -11,18 +11,102 @@
   flex-direction: column;
 }
 
-/* Diseño 3A: contenido centrado vertical, texto centrado. */
+/* Hoy: estudio del día, texto al inicio, columna de teléfono. */
 .wbody {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  text-align: center;
-  padding: 20px 24px 28px;
+  text-align: start;
+  padding: 16px 20px 28px;
   max-width: 480px;
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
+}
+
+.hoy-head {
+  text-align: start;
+}
+
+.hoy-kicker {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hoy-search {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.hoy-search-field {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+  font-family: var(--app-font-sans, 'IBM Plex Sans', sans-serif);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--btn, var(--app-btn));
+  border: 1px solid var(--btnb, var(--line));
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.hoy-search-btn {
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--app-acc, var(--acc));
+  color: var(--app-acc-ink, var(--bg));
+  font-family: var(--app-font-sans, 'IBM Plex Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hoy-continue {
+  margin: 16px auto 0;
+  width: 100%;
+}
+
+.hoy-continue-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.hoy-continue-cta {
+  font-size: 13px;
+  color: var(--acc, var(--app-acc));
+}
+
+.hoy-history {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+.hoy-history a {
+  color: var(--acc, var(--app-acc));
+  text-decoration: none;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .wbody .mark {
@@ -37,16 +121,17 @@
 
 .wlede {
   line-height: 1.7;
-  max-width: 30ch;
-  margin: 16px auto 0;
+  max-width: 36ch;
+  margin: 10px 0 0;
 }
 
 .wbtn {
-  margin-top: 8px;
+  margin-top: 16px;
+  align-self: stretch;
 }
 
 .wday {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   font-size: 13px;
   letter-spacing: 0.02em;
 }
@@ -67,9 +152,9 @@
 /* —— Santos del día (offline pack) —— */
 .wsaints {
   margin: 18px auto 0;
-  max-width: 36ch;
+  max-width: 100%;
   width: 100%;
-  text-align: left;
+  text-align: start;
   font-family: var(--app-font-sans, 'IBM Plex Sans', sans-serif);
 }
 
@@ -80,14 +165,14 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
-  text-align: center;
+  text-align: start;
 }
 
 .wsaints-date,
 .wsaints-lit {
   margin: 4px 0 10px;
   font-size: 12px;
-  text-align: center;
+  text-align: start;
 }
 
 .wsaints-loading {

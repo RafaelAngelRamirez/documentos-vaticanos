@@ -11,7 +11,7 @@ Historial lists documents opened on this device, newest first. The page path is 
 
 ## How to get to it (user POV)
 
-- On a phone, tap Historial in the bottom nav.
+- On Hoy, tap Historial de lectura.
 - Open `/historial`.
 
 ## Driving it with dv-verify
