@@ -29,6 +29,11 @@ export interface ParsedPassage {
   code: string;
   display: string;
   spans: PassageSpan[];
+  /**
+   * Cite-map book when the lectionary names a Greek supplement
+   * (`Est C:12` → `ester suplementos griegos`). Absent: `bookSlugForCode`.
+   */
+  slug?: string;
 }
 
 /** One cited verse taken from the offline bible, with the gap verses left out. */
@@ -125,11 +130,34 @@ export const LECT_BOOK_SLUG: Record<string, string> = {
 };
 
 const CITE_RE = /^([1-3]?[A-Za-zÁÉÍÓÚáéíóúÑñ]+)\s+(.+)$/u;
-const CROSS_RE =
-  /^(\d+)[a-dA-D]*\s*[\u2012\u2013\u2014\u2212-]\s*(\d+)\s*,\s*(\d+)[a-dA-D]*$/;
-const RANGE_RE =
-  /^(\d+)[a-dA-D]*\s*[\u2012\u2013\u2014\u2212-]\s*(\d+)[a-dA-D]*$/;
-const SINGLE_RE = /^(\d+)[a-dA-D]*$/;
+/** Verse-part letters. The pack stores whole verses; `2cde` still names verse 2. */
+const PART = 'a-eA-E';
+const CROSS_RE = new RegExp(
+  `^(\\d+)[${PART}]*\\s*[\\u2012\\u2013\\u2014\\u2212-]\\s*(\\d+)\\s*,\\s*(\\d+)[${PART}]*$`,
+);
+const RANGE_RE = new RegExp(
+  `^(\\d+)[${PART}]*\\s*[\\u2012\\u2013\\u2014\\u2212-]\\s*(\\d+)[${PART}]*$`,
+);
+const SINGLE_RE = new RegExp(`^(\\d+)[${PART}]*$`);
+
+/** Single-chapter books stored as chapter 0. A dotted list is verses, not chapters. */
+const SINGLE_CHAPTER_CODES = new Set(['Flm', 'Judas', '2Jn', '3Jn', 'Ab']);
+
+/**
+ * Greek Esther additions in this pack (`ester suplementos griegos`).
+ * A→1, B→3, C→4, D→5, E→8, F→10. Chapter C is Esther's prayer.
+ */
+const ESTHER_GREEK_CHAPTER: Record<string, number> = {
+  A: 1,
+  B: 3,
+  C: 4,
+  D: 5,
+  E: 8,
+  F: 10,
+};
+
+const DANIEL_GREEK_SLUG = 'daniel suplementos griegos';
+const ESTHER_GREEK_SLUG = 'ester suplementos griegos';
 
 function verseSpan(chapter: number, start: number, end: number): PassageSpan {
   return { chapter, start, end, chapterEnd: null, verseEnd: null };
@@ -166,6 +194,7 @@ export function parseLectionaryCite(
  * An en dash runs across chapters (`Mt 9,35–10,1`). A plus joins verses
  * (`Sal 118,1+8-9`). A letter (`12a`, `4cd`) stays on that whole verse.
  * `Flm 7-20` is verses of the single chapter. `Sal 15` is the whole psalm.
+ * `Est C:12` is Greek Esther addition C. `Sal 119,127-28` is 127–128.
  */
 export function parseLectionaryPassage(
   raw: string | null | undefined,
@@ -174,40 +203,66 @@ export function parseLectionaryPassage(
   if (!display) return null;
   const match = loosenBibleCiteLabel(display).match(CITE_RE);
   if (!match) return null;
+  const code = match[1];
   const spans: PassageSpan[] = [];
+  let slug: string | undefined;
   for (const segment of match[2].split(';')) {
-    const part = parseSegment(segment);
+    const part = parseSegment(segment, code);
     if (!part) return null;
-    spans.push(...part);
+    if (part.slug) slug = part.slug;
+    spans.push(...part.spans);
   }
   if (!spans.length) return null;
-  return { code: match[1], display, spans };
+  return slug ? { code, display, spans, slug } : { code, display, spans };
 }
 
-function parseSegment(segment: string): PassageSpan[] | null {
+function parseSegment(
+  segment: string,
+  code: string,
+): { spans: PassageSpan[]; slug?: string } | null {
   let text = segment.trim();
   if (!text) return null;
+  let slug: string | undefined;
+  if (code === 'Est') {
+    const letter = text.match(/^([A-Fa-f])\s*[:.,]\s*(.*)$/);
+    if (letter) {
+      const chapter = ESTHER_GREEK_CHAPTER[letter[1].toUpperCase()];
+      if (!chapter) return null;
+      slug = ESTHER_GREEK_SLUG;
+      text = letter[2] ? `${chapter},${letter[2]}` : String(chapter);
+    }
+  }
+  const single = SINGLE_CHAPTER_CODES.has(code);
   if (!text.includes(',') && text.includes(':')) {
     text = text.replace(':', ',');
   }
   // `Jr 2-3. 31` is a chapter list, not verses of chapter 1.
-  if (!text.includes(',') && /\d\s*-\s*\d+\s*\.\s*\d/.test(text)) return null;
+  // Single-chapter books (`Flm 9-10.12-17`) use the same dots as verse jumps.
+  if (!single && !text.includes(',') && /\d\s*-\s*\d+\s*\.\s*\d/.test(text)) {
+    return null;
+  }
   // Period standing in for the chapter/verse comma (`Jn 3.16`, `Mt. 5.13-14`).
   // A dot that follows a comma stays a verse jump (`1-6.14-22`).
-  if (!text.includes(',') && /^\d+\s*\.\s*\d/.test(text)) {
+  // `Judas 17.20-25` is verses of the single chapter, not chapter 17.
+  if (!single && !text.includes(',') && /^\d+\s*\.\s*\d/.test(text)) {
     text = text.replace(/^(\d+)\s*\.\s*/, '$1,');
   }
   if (/^\d+$/.test(text)) {
-    const chapter = Number(text);
-    return chapter >= 1 ? [wholeChapter(chapter)] : null;
+    const n = Number(text);
+    if (single) return n >= 1 ? { spans: [verseSpan(1, n, n)], slug } : null;
+    return n >= 1 ? { spans: [wholeChapter(n)], slug } : null;
   }
   const comma = text.indexOf(',');
-  if (comma === -1) return parseVerseSpec(text, 1);
+  if (comma === -1) {
+    const spans = parseVerseSpec(text, 1);
+    return spans ? { spans, slug } : null;
+  }
   const chapter = Number(text.slice(0, comma).trim());
   if (!Number.isInteger(chapter) || chapter < 1) return null;
   const spec = text.slice(comma + 1).trim();
   if (!spec) return null;
-  return parseVerseSpec(spec, chapter);
+  const spans = parseVerseSpec(spec, chapter);
+  return spans ? { spans, slug } : null;
 }
 
 function parseVerseSpec(spec: string, chapter: number): PassageSpan[] | null {
@@ -267,14 +322,77 @@ function parseSimple(text: string, chapter: number): PassageSpan | null {
   const range = text.match(RANGE_RE);
   if (range) {
     const start = Number(range[1]);
-    const end = Number(range[2]);
-    if (end < start) return null;
+    let end = Number(range[2]);
+    if (end < start) {
+      const expanded = expandShortRangeEnd(start, end);
+      if (expanded == null) return null;
+      end = expanded;
+    }
     return verseSpan(chapter, start, end);
   }
   const single = text.match(SINGLE_RE);
   if (!single) return null;
   const verse = Number(single[1]);
   return verseSpan(chapter, verse, verse);
+}
+
+/** `127-28` is 127–128. A longer tail is not an abbreviation. */
+function expandShortRangeEnd(start: number, end: number): number | null {
+  const tail = String(end);
+  const head = String(start);
+  if (tail.length >= head.length) return null;
+  const merged = Number(head.slice(0, head.length - tail.length) + tail);
+  if (!Number.isInteger(merged) || merged < start) return null;
+  if (merged - start > 30) return null;
+  return merged;
+}
+
+/**
+ * Where this pack stores a cited verse.
+ * Daniel 13–14 and Greek Daniel 3,24-90 live in the supplements.
+ * Greek 3,91-97 is the Hebrew continuation stored as Daniel 3,24-30.
+ * Whole-chapter `Dn 3` stays on Hebrew Daniel 3,1-33.
+ */
+export function storedBibleAddress(
+  passage: ParsedPassage,
+  chapter: number,
+  verse: number | null,
+): { slug: string; chapter: number; verse: number | null } {
+  const primary = passage.slug || bookSlugForCode(passage.code) || '';
+  if (passage.slug) return { slug: passage.slug, chapter, verse };
+  if (passage.code === 'Dn' && (chapter === 13 || chapter === 14)) {
+    return { slug: DANIEL_GREEK_SLUG, chapter, verse };
+  }
+  if (
+    passage.code === 'Dn' &&
+    chapter === 3 &&
+    verse != null &&
+    passageUsesGreekDaniel3(passage)
+  ) {
+    if (verse >= 24 && verse <= 90) {
+      return { slug: DANIEL_GREEK_SLUG, chapter: 3, verse };
+    }
+    if (verse >= 91 && verse <= 97) {
+      return { slug: 'daniel', chapter: 3, verse: verse - 67 };
+    }
+  }
+  return { slug: primary, chapter, verse };
+}
+
+/** True when a Daniel 3 cite names a verse that only exists in Greek numbering. */
+export function passageUsesGreekDaniel3(passage: ParsedPassage): boolean {
+  if (passage.code !== 'Dn') return false;
+  for (const span of passage.spans) {
+    if (span.chapter !== 3 || span.start == null) continue;
+    const last =
+      span.chapterEnd != null
+        ? (span.verseEnd ?? span.start)
+        : (span.end ?? span.start);
+    for (let verse = span.start; verse <= last; verse++) {
+      if (verse >= 34) return true;
+    }
+  }
+  return false;
 }
 
 export function bookSlugForCode(code: string): string | null {
@@ -316,14 +434,15 @@ export function collectCitedVerses(
   units: readonly BibleUnitLike[] | null | undefined,
   passage: ParsedPassage,
 ): CitedVerse[] {
-  const slug = bookSlugForCode(passage.code);
+  const slug = passage.slug || bookSlugForCode(passage.code);
   if (!slug || !units?.length) return [];
   const byKey = new Map<string, IndexedVerse>();
-  const byChapter = new Map<number, IndexedVerse[]>();
+  const byBookChapter = new Map<string, IndexedVerse[]>();
   for (let i = 0; i < units.length; i++) {
     const unit = units[i];
     const biblia = unit?.biblia;
-    if (!biblia || (biblia.libro || '') !== slug) continue;
+    const libro = biblia?.libro || '';
+    if (!biblia || !libro) continue;
     const chapter = Number(biblia.capitulo);
     const verse = Number(biblia.versiculo);
     if (!Number.isInteger(chapter) || !Number.isInteger(verse)) continue;
@@ -334,20 +453,46 @@ export function collectCitedVerses(
       verse,
       contenido: (unit as { contenido?: string }).contenido || '',
     };
-    const key = `${chapter}:${verse}`;
+    const key = `${libro}:${chapter}:${verse}`;
     if (!byKey.has(key)) byKey.set(key, row);
-    const list = byChapter.get(chapter);
+    const chapterKey = `${libro}:${chapter}`;
+    const list = byBookChapter.get(chapterKey);
     if (list) list.push(row);
-    else byChapter.set(chapter, [row]);
+    else byBookChapter.set(chapterKey, [row]);
   }
-  for (const list of byChapter.values()) {
+  for (const list of byBookChapter.values()) {
     list.sort((a, b) => a.verse - b.verse || a.index - b.index);
   }
-  const present = new Set(byChapter.keys());
-  const storedChapter = (chapter: number): number => {
+  const chaptersOf = (libro: string): Set<number> => {
+    const present = new Set<number>();
+    const prefix = `${libro}:`;
+    for (const key of byBookChapter.keys()) {
+      if (!key.startsWith(prefix)) continue;
+      const chapter = Number(key.slice(prefix.length));
+      if (Number.isInteger(chapter)) present.add(chapter);
+    }
+    return present;
+  };
+  const storedChapterOf = (libro: string, chapter: number): number => {
+    const present = chaptersOf(libro);
     if (present.has(chapter)) return chapter;
     if (chapter === 1 && present.size === 1 && present.has(0)) return 0;
     return chapter;
+  };
+  const findRow = (
+    citedChapter: number,
+    citedVerse: number,
+  ): IndexedVerse | undefined => {
+    const stored = storedBibleAddress(passage, citedChapter, citedVerse);
+    const chapter = storedChapterOf(stored.slug, stored.chapter);
+    const verse = stored.verse ?? citedVerse;
+    const hit = byKey.get(`${stored.slug}:${chapter}:${verse}`);
+    if (hit) return hit;
+    // Cite-map stamp rewrites supplement units to the primary slug and the
+    // verse number the label named (`Dn 3,91` → daniel 3,91).
+    const primary = bookSlugForCode(passage.code) || slug;
+    const stampedChapter = storedChapterOf(primary, citedChapter);
+    return byKey.get(`${primary}:${stampedChapter}:${citedVerse}`);
   };
   const seen = new Set<string>();
   const out: CitedVerse[] = [];
@@ -388,29 +533,46 @@ export function collectCitedVerses(
       push(row, breakBefore && added === 0, citedChapter, citedVerse);
       if (out.length > before) added += 1;
     };
-    const chapter = storedChapter(span.chapter);
+    const storedHead = storedBibleAddress(passage, span.chapter, span.start);
+    const chapter = storedChapterOf(storedHead.slug, storedHead.chapter);
     if (span.start == null) {
-      for (const row of byChapter.get(chapter) || []) {
-        pushSpan(row, chapter, row.verse);
+      for (const row of byBookChapter.get(`${storedHead.slug}:${chapter}`) || []) {
+        pushSpan(row, span.chapter, row.verse);
       }
     } else if (span.chapterEnd != null && span.verseEnd != null) {
-      const endChapter = storedChapter(span.chapterEnd);
-      const chapters = [...byChapter.keys()]
-        .filter((ch) => ch >= chapter && ch <= endChapter)
-        .sort((a, b) => a - b);
-      for (const ch of chapters) {
-        for (const row of byChapter.get(ch) || []) {
-          if (ch === chapter && row.verse < span.start) continue;
-          if (ch === endChapter && row.verse > span.verseEnd) continue;
-          pushSpan(row, ch, row.verse);
+      const endStored = storedBibleAddress(
+        passage,
+        span.chapterEnd,
+        span.verseEnd,
+      );
+      const endChapter = storedChapterOf(endStored.slug, endStored.chapter);
+      if (storedHead.slug === endStored.slug) {
+        const chapters = [...chaptersOf(storedHead.slug)]
+          .filter((ch) => ch >= chapter && ch <= endChapter)
+          .sort((a, b) => a - b);
+        for (const ch of chapters) {
+          for (const row of byBookChapter.get(`${storedHead.slug}:${ch}`) || []) {
+            if (ch === chapter && row.verse < (storedHead.verse ?? span.start)) {
+              continue;
+            }
+            if (ch === endChapter && row.verse > (endStored.verse ?? span.verseEnd)) {
+              continue;
+            }
+            pushSpan(row, ch, row.verse);
+          }
         }
       }
     } else {
       const end = span.end ?? span.start;
       for (let verse = span.start; verse <= end; verse++) {
-        const row = byKey.get(`${chapter}:${verse}`);
+        const row = findRow(span.chapter, verse);
         // Verse number is the one the label cites, not a stale biblia.versiculo.
-        if (row) pushSpan(row, chapter, verse);
+        // Single-chapter books keep the stored chapter (Filemón stays 0).
+        if (row) {
+          const stored = storedBibleAddress(passage, span.chapter, verse);
+          const chapter = storedChapterOf(stored.slug, stored.chapter);
+          pushSpan(row, chapter, verse);
+        }
       }
     }
     if (added > 0) spanOrdinal += 1;
@@ -647,7 +809,7 @@ function normalizeVerseBody(body: string): string | null {
   text = text.replace(/(\d)\s*:\s*(?=\d)/g, '$1,');
   text = text.replace(/\s+/g, '');
   if (!/^\d/.test(text)) return null;
-  if (/[e-zE-ZÁÉÍÓÚáéíóúÑñ]/.test(text)) return null;
+  if (/[f-zF-ZÁÉÍÓÚáéíóúÑñ]/.test(text)) return null;
   return text;
 }
 
@@ -821,7 +983,7 @@ function endOfUnresolvedRun(text: string, from: number): number {
     const ch = text[i];
     if (
       /[\s\d,.;:+\u2012\u2013\u2014\u2212-]/.test(ch) ||
-      /[a-dA-D]/.test(ch)
+      /[a-eA-E]/.test(ch)
     ) {
       i += 1;
       continue;
@@ -886,7 +1048,7 @@ function longestBibleLabel(
   const tail = text.slice(bookEnd, Math.min(text.length, bookEnd + 280));
   if (!/^[\s.,]*\d/.test(tail)) return null;
   const ends: number[] = [];
-  const re = /\d+[a-dA-D]*/g;
+  const re = /\d+[a-eA-E]*/g;
   let prev = 0;
   let match: RegExpExecArray | null;
   while ((match = re.exec(tail))) {

@@ -6,6 +6,7 @@
 
 import {
   bookSlugForCode,
+  storedBibleAddress,
   type ParsedPassage,
   type PassageSpan,
 } from './bible-cite.logic';
@@ -61,9 +62,8 @@ export function unitIndexesForPassage(
   map: BibleCiteMap | null | undefined,
   passage: ParsedPassage,
 ): number[] {
-  const slug = bookSlugForCode(passage.code);
-  if (!slug || !map?.books?.[slug]) return [];
-  const book = map.books[slug];
+  const slug = passage.slug || bookSlugForCode(passage.code);
+  if (!slug || !map?.books) return [];
   const out: number[] = [];
   const seen = new Set<number>();
   const push = (idx: number | undefined): void => {
@@ -72,7 +72,7 @@ export function unitIndexesForPassage(
     out.push(idx);
   };
   for (const span of passage.spans) {
-    for (const idx of indexesForSpan(book, span)) push(idx);
+    for (const ref of verseRefsForSpan(map, passage, span)) push(ref.index);
   }
   return out;
 }
@@ -83,27 +83,62 @@ interface VerseRef {
   verse: number;
 }
 
+function bookOf(
+  map: BibleCiteMap,
+  slug: string,
+): Record<string, Record<string, number>> | undefined {
+  return map.books?.[slug];
+}
+
+/** Filemón, Judas, 2 Jn sit in chapter 0; a cite that names chapter 1 still hits them. */
+function chapterKey(
+  book: Record<string, Record<string, number>> | undefined,
+  chapter: number,
+): string {
+  if (!book) return String(chapter);
+  if (book[String(chapter)]) return String(chapter);
+  const keys = Object.keys(book);
+  if (chapter === 1 && keys.length === 1 && keys[0] === '0') return '0';
+  return String(chapter);
+}
+
 function verseRefsForSpan(
-  book: Record<string, Record<string, number>>,
+  map: BibleCiteMap,
+  passage: ParsedPassage,
   span: PassageSpan,
 ): VerseRef[] {
   const out: VerseRef[] = [];
-  const push = (chapter: number, verse: number): void => {
-    const index = book[String(chapter)]?.[String(verse)];
-    if (typeof index === 'number') out.push({ index, chapter, verse });
+  const pushCited = (citedChapter: number, citedVerse: number): void => {
+    const stored = storedBibleAddress(passage, citedChapter, citedVerse);
+    const book = bookOf(map, stored.slug);
+    const chapter = chapterKey(book, stored.chapter);
+    const verse = stored.verse ?? citedVerse;
+    const index = book?.[chapter]?.[String(verse)];
+    if (typeof index === 'number') {
+      out.push({ index, chapter: citedChapter, verse: citedVerse });
+    }
   };
   if (span.start == null) {
-    const chapterMap = book[String(span.chapter)] || {};
+    const stored = storedBibleAddress(passage, span.chapter, null);
+    const book = bookOf(map, stored.slug);
+    const chapterMap = book?.[chapterKey(book, stored.chapter)] || {};
     const verses = Object.keys(chapterMap)
       .map(Number)
       .filter((n) => Number.isFinite(n))
       .sort((a, b) => a - b);
-    for (const verse of verses) push(span.chapter, verse);
+    for (const verse of verses) {
+      const index = chapterMap[String(verse)];
+      if (typeof index === 'number') {
+        out.push({ index, chapter: span.chapter, verse });
+      }
+    }
     return out;
   }
   if (span.chapterEnd != null && span.verseEnd != null) {
     for (let ch = span.chapter; ch <= span.chapterEnd; ch++) {
-      const chapterMap = book[String(ch)] || {};
+      const storedHead = storedBibleAddress(passage, ch, 1);
+      const book = bookOf(map, storedHead.slug);
+      const chapterMap = book?.[chapterKey(book, storedHead.chapter)] || {};
       const verses = Object.keys(chapterMap)
         .map(Number)
         .filter((n) => Number.isFinite(n))
@@ -111,23 +146,16 @@ function verseRefsForSpan(
       for (const verse of verses) {
         if (ch === span.chapter && verse < (span.start ?? 0)) continue;
         if (ch === span.chapterEnd && verse > span.verseEnd) continue;
-        push(ch, verse);
+        pushCited(ch, verse);
       }
     }
     return out;
   }
   const end = span.end ?? span.start;
   for (let verse = span.start; verse <= end; verse++) {
-    push(span.chapter, verse);
+    pushCited(span.chapter, verse);
   }
   return out;
-}
-
-function indexesForSpan(
-  book: Record<string, Record<string, number>>,
-  span: PassageSpan,
-): number[] {
-  return verseRefsForSpan(book, span).map((ref) => ref.index);
 }
 
 /**
@@ -223,19 +251,20 @@ export function addressUnitsFromCiteMap<
   passage: ParsedPassage | null | undefined,
 ): T[] {
   const list: T[] = units ? (units.slice() as T[]) : [];
-  const slug = passage ? bookSlugForCode(passage.code) : null;
-  const book = slug && map?.books ? map.books[slug] : undefined;
-  if (!book || !passage || !slug) return list;
+  const slug = passage
+    ? passage.slug || bookSlugForCode(passage.code)
+    : null;
+  if (!map?.books || !passage || !slug) return list;
   const code = passage.code;
   for (const span of passage.spans) {
-    for (const ref of verseRefsForSpan(book, span)) {
+    for (const ref of verseRefsForSpan(map, passage, span)) {
       const unit = list[ref.index];
       if (!unit) continue;
       list[ref.index] = {
         ...unit,
         biblia: {
           ...(unit.biblia || {}),
-          libro: slug,
+          libro: bookSlugForCode(passage.code) || slug,
           capitulo: String(ref.chapter),
           versiculo: ref.verse,
           consecutivo_versiculo: `${code} ${ref.chapter}, ${ref.verse}`,
