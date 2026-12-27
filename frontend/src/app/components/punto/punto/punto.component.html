@@ -10,7 +10,12 @@
     [attr.data-heading]="isHeading ? '1' : null"
     [attr.data-heading-level]="headingLevel || null"
   >
-    <b class="punto-num" *ngIf="numLabel">{{ numLabel }}.</b>
+    <b
+      class="punto-num"
+      [class.punto-num--verse]="isBibleVerse"
+      *ngIf="numLabel"
+      >{{ isBibleVerse ? numLabel : numLabel + '.' }}</b
+    >
     <ng-container *ngFor="let seg of segments">
       <span *ngIf="seg.type === 'text'" [innerHTML]="seg.html"></span>
       <a

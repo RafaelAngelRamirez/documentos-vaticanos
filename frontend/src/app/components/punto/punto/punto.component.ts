@@ -167,6 +167,11 @@ export class PuntoComponent implements OnInit, OnDestroy {
     this.hlSub?.unsubscribe();
   }
 
+  get isBibleVerse(): boolean {
+    const bib = this._infoPunto?.article?.biblia?.consecutivo_versiculo;
+    return !!bib;
+  }
+
   /** Número inline al inicio del párrafo (diseño 2B: «17.»). */
   get numLabel(): string {
     const a = this._infoPunto?.article;

@@ -103,7 +103,7 @@ export class ReaderPreferencesService {
     });
   }
 
-  /** Resolve claro/sepia/oscuro from prefs + system preference. */
+  /** Resolve claro/sepia/oscuro/amoled from prefs + system preference. */
   resolveTheme(prefs: ReaderPreferences = this.prefsSubject.value): Exclude<
     ReaderTheme,
     'system'
@@ -134,6 +134,7 @@ export class ReaderPreferencesService {
     );
     root.style.setProperty('--reader-line-height', String(prefs.lineHeight));
     root.style.setProperty('--reader-max-width', `${prefs.maxWidthCh}ch`);
+    root.style.setProperty('--reader-margin', `${prefs.marginPx}px`);
     root.style.setProperty(
       '--reader-font-family',
       prefs.font === 'serif' ? FONT_SERIF : FONT_SANS

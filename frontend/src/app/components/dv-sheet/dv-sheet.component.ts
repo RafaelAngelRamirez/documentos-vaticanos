@@ -72,6 +72,9 @@ import {
         margin: 0 auto;
         box-sizing: border-box;
         padding-bottom: calc(26px + var(--safe-area-inset-bottom));
+        max-height: min(88vh, 720px);
+        overflow: auto;
+        background: var(--bg);
         animation: dv-sheet-up 0.18s ease-out;
         touch-action: pan-y;
         overscroll-behavior: contain;

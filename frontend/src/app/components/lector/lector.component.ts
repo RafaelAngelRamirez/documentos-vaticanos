@@ -43,6 +43,11 @@ import {
   scrollDeltaToHoldAnchor,
 } from 'src/app/core/shell/reader-window.logic';
 import { AnotacionesService } from 'src/app/services/anotaciones.service';
+import { findUnitIndexForJump } from 'src/app/core/reading/reader-jump.logic';
+import {
+  downloadLocalText,
+  formatAnotacionesExport,
+} from 'src/app/core/reading/anotaciones-export.logic';
 import {
   adoptSpiedUnit,
   cite,
@@ -217,6 +222,12 @@ export class LectorComponent implements OnInit, OnDestroy {
   chapters: TocEntry[] = [];
   private indexLoadSub: Subscription | null = null;
 
+  jumpOpen = false;
+  jumpQuery = '';
+  jumpError = '';
+  studyOpen = false;
+  exportMsg = '';
+
   /** Índice global (index_array) de la unidad visible — alimenta rfoot. */
   visibleIndex = 0;
   /** Cierre de vocabulario del párrafo visible. Cerrado al entrar; no es historial. */
@@ -283,10 +294,11 @@ export class LectorComponent implements OnInit, OnDestroy {
 
   /** Orden del diseño 3F + Mono (monocromo oscuro, default). */
   readonly themeOptions: ThemeOption[] = [
-    { value: 'mono', label: 'Mono' },
-    { value: 'sepia', label: 'Sepia' },
     { value: 'claro', label: 'Claro' },
+    { value: 'sepia', label: 'Sepia' },
     { value: 'oscuro', label: 'Oscuro' },
+    { value: 'amoled', label: 'AMOLED' },
+    { value: 'mono', label: 'Mono' },
     { value: 'system', label: 'Sistema' },
   ];
 
@@ -398,6 +410,8 @@ export class LectorComponent implements OnInit, OnDestroy {
           this.prefsOpen ||
           this.indexOpen ||
           this.notaOpen ||
+          this.jumpOpen ||
+          this.studyOpen ||
           !!this.quickCite ||
           this.narrPlaying,
         jumpGuardsBars: this.jumpGuardsBars,
@@ -1817,6 +1831,77 @@ export class LectorComponent implements OnInit, OnDestroy {
   bumpMeasure(direction: number): void {
     const step = direction < 0 ? -5 : 5;
     this.readerPrefs.update({ maxWidthCh: this.prefs.maxWidthCh + step });
+  }
+
+  bumpMargin(direction: number): void {
+    const step = direction < 0 ? -2 : 2;
+    this.readerPrefs.update({ marginPx: this.prefs.marginPx + step });
+  }
+
+  openJump(): void {
+    this.jumpOpen = true;
+    this.jumpError = '';
+  }
+
+  closeJump(): void {
+    this.jumpOpen = false;
+    this.jumpError = '';
+  }
+
+  submitJump(): void {
+    const id = this.document?.id;
+    if (!id) return;
+    this.corpus.ensureLoaded(id).subscribe({
+      next: (loaded) => {
+        if (this.document?.id !== id) return;
+        const idx = findUnitIndexForJump(loaded.documento, this.jumpQuery);
+        if (idx == null) {
+          this.jumpError = this.t('reader.jump_missing');
+          return;
+        }
+        this.closeJump();
+        this.navigationService.openReading(id, {
+          unitIndex: idx,
+          stack: 'keep',
+        });
+      },
+      error: () => {
+        this.jumpError = this.t('reader.jump_missing');
+      },
+    });
+  }
+
+  openStudy(): void {
+    this.studyOpen = true;
+    this.exportMsg = '';
+  }
+
+  closeStudy(): void {
+    this.studyOpen = false;
+  }
+
+  get documentNotes() {
+    const id = this.document?.id;
+    if (!id) return [];
+    return this.anotaciones.snapshot.filter((a) => a.documentId === id);
+  }
+
+  openDocumentNote(unitIndex: number): void {
+    const id = this.document?.id;
+    if (!id) return;
+    this.closeStudy();
+    this.navigationService.openReading(id, { unitIndex, stack: 'keep' });
+  }
+
+  exportDocumentNotes(): void {
+    const body = formatAnotacionesExport(this.documentNotes);
+    if (!body) {
+      this.exportMsg = this.t('reader.export_empty');
+      return;
+    }
+    const id = this.document?.id || 'lectura';
+    downloadLocalText(`dv-notas-${id}.txt`, body);
+    this.exportMsg = this.t('reader.export_done');
   }
 
   setTheme(theme: ReaderTheme): void {

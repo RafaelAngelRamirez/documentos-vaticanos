@@ -200,6 +200,7 @@ async function main() {
     'settings.theme_claro',
     'settings.theme_sepia',
     'settings.theme_oscuro',
+    'settings.theme_amoled',
     'settings.theme_system',
     'settings.narrator',
     'settings.notifications',
@@ -430,6 +431,10 @@ async function main() {
       'reader.narrator',
       'reader.prefs_title',
       'reader.prefs_aria',
+      'reader.index',
+      'reader.jump',
+      'reader.study_notes',
+      'reader.export_notes',
       'common.back',
     ],
   };

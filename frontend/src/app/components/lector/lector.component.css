@@ -81,7 +81,7 @@
 }
 
 .reader {
-  padding: 26px 24px
+  padding: 26px var(--reader-margin, 22px)
     calc(var(--reader-chrome-breathing) + var(--safe-area-inset-bottom));
 }
 
@@ -225,8 +225,18 @@
 
 .narr .npill {
   font-family: inherit;
-  background: transparent;
+  background: var(--btn);
+  border: 1px solid var(--btnb);
+  border-radius: 999px;
+  color: var(--ink);
   min-height: 36px;
+  padding: 6px 10px;
+}
+
+.narr .play {
+  background: var(--acc);
+  color: var(--accink);
+  border: 0;
 }
 
 @media (max-width: 1023px) {
@@ -265,7 +275,7 @@
 
   .reader {
     flex: 1;
-    padding: 44px 36px
+    padding: 44px var(--reader-margin, 36px)
       calc(var(--reader-chrome-breathing) + var(--safe-area-inset-bottom));
   }
 
@@ -326,6 +336,10 @@
   margin: 0 auto;
 }
 
+.rtxt {
+  font-family: var(--reader-font-family, 'EB Garamond', Georgia, serif);
+}
+
 .rtxt.sans {
   font-family: 'IBM Plex Sans', sans-serif;
 }
@@ -381,9 +395,75 @@
   gap: 12px;
   box-sizing: border-box;
   min-height: calc(var(--reader-rfoot-height) + var(--safe-area-inset-bottom));
-  background: var(--paper);
+  background: var(--bg);
   padding: 12px 22px calc(12px + var(--safe-area-inset-bottom));
   margin-top: 0;
+}
+
+.rfoot-jump {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.jump-field {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.jump-error {
+  color: var(--app-danger);
+  margin: 10px 0 0;
+}
+
+.study-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 16px;
+  max-height: min(46vh, 360px);
+  overflow: auto;
+}
+
+.study-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.study-kind {
+  flex-shrink: 0;
+  width: 1.4em;
+}
+
+.study-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 /* 4A · popover de selección: coordenadas fijas sobre la selección. */

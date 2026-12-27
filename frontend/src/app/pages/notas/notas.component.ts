@@ -14,6 +14,10 @@ import {
 } from 'src/app/core/account/references.service';
 import { AuthService } from 'src/app/core/auth/auth.service';
 import { NavigationService } from 'src/app/services/navigation.service';
+import {
+  downloadLocalText,
+  formatAnotacionesExport,
+} from 'src/app/core/reading/anotaciones-export.logic';
 import { environment } from 'src/environments/environment';
 import { RouterModule } from '@angular/router';
 
@@ -146,33 +150,16 @@ export class NotasComponent implements OnInit, OnDestroy {
 
   /** Exporta el contenido propio como texto plano (archivo local). */
   exportAll(): void {
-    const lines: string[] = [];
-    for (const a of this.anotaciones.snapshot) {
-      if (a.kind === 'marcador') {
-        lines.push(`★ ${a.unitLabel || a.documentId} · Nº ${a.unitIndex}`);
-        continue;
-      }
-      lines.push(
-        `«${a.excerpt}»${a.nota ? `\n  ${a.nota}` : ''}\n  — ${
-          a.unitLabel || a.documentId
-        } · Nº ${a.unitIndex}`
-      );
-    }
-    for (const r of this.refs) {
-      lines.push(
-        `★ ${r.unitLabel || r.documentId} · Nº ${r.unitIndex}${
-          r.note ? ` — ${r.note}` : ''
-        }`
-      );
-    }
-    const blob = new Blob([lines.join('\n\n') + '\n'], {
-      type: 'text/plain;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'mis-notas.txt';
-    a.click();
-    URL.revokeObjectURL(url);
+    const local = formatAnotacionesExport(this.anotaciones.snapshot);
+    const cloud = this.refs
+      .map(
+        (r) =>
+          `★ ${r.unitLabel || r.documentId} · Nº ${r.unitIndex}${
+            r.note ? ` — ${r.note}` : ''
+          }`,
+      )
+      .join('\n\n');
+    const body = [local.trim(), cloud.trim()].filter(Boolean).join('\n\n');
+    downloadLocalText('mis-notas.txt', body ? `${body}\n` : '');
   }
 }
