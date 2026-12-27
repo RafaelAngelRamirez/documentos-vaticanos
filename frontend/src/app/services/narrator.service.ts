@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
+import { DvTts } from './dv-tts.plugin';
+import { piperCatalogVoice, planNativeEngine } from './dv-tts.logic';
 import {
   NarratorVoice,
   buildGrokSpeakBody,
@@ -79,7 +81,8 @@ export {
  *   sigue sola al minimizar: no es un medio. En la web, la lectura en
  *   voz alta ancla un `<audio>` local (WAV inaudible, no es la voz) y
  *   publica título, play, pause, anterior y siguiente. La voz no cambia.
- * - APK (Capacitor): plugin nativo `@capacitor-community/text-to-speech`.
+ * - APK (Capacitor): Piper `es_AR-daniela-high` (ONNX HF de la escucha)
+ *   por el plugin `DvTts`. Si el motor no está, entra el TTS de Android.
  * - Online (opcional): voces Grok vía **API key del dispositivo**
  *   (`dv.narr.prefs.v1` → xaiApiKey) llamando a `https://api.x.ai/v1/tts`.
  *   La clave no se sube a la nube; sin key o sin red → solo sistema.
@@ -121,6 +124,8 @@ export class NarratorService {
   private carrierObjectUrl: string | null = null;
   private mediaHandlers: ReadAloudMediaHandlers | null = null;
   private mediaHandlersInstalled = false;
+  private piperReady = false;
+  private nativeMediaBound = false;
 
   constructor(private narrPrefs: NarratorPreferencesService) {}
 
@@ -253,9 +258,11 @@ export class NarratorService {
   }
 
   private async nativeEngineVoices(): Promise<DeviceEngineVoice[]> {
+    const piper = await this.probePiper();
+    let system: DeviceEngineVoice[] = [];
     try {
       const { voices } = await TextToSpeech.getSupportedVoices();
-      return (voices ?? []).map((voice, index) => ({
+      system = (voices ?? []).map((voice, index) => ({
         voiceURI: voice.voiceURI,
         name: voice.name,
         lang: voice.lang,
@@ -263,8 +270,20 @@ export class NarratorService {
         index,
       }));
     } catch {
-      return [];
+      system = [];
     }
+    return piper ? [piperCatalogVoice(), ...system] : system;
+  }
+
+  private async probePiper(): Promise<boolean> {
+    if (!this.native) return false;
+    try {
+      const state = await DvTts.ready();
+      this.piperReady = !!state?.piper;
+    } catch {
+      this.piperReady = false;
+    }
+    return this.piperReady;
   }
 
   private async webEngineVoices(): Promise<DeviceEngineVoice[]> {
@@ -386,12 +405,12 @@ export class NarratorService {
 
   /**
    * Engancha play, pause, anterior y siguiente del sistema a la sesión
-   * del lector. En el APK no hace nada: allí sostiene el proceso el
-   * servicio en primer plano.
+   * del lector. En la APK esos controles salen de MediaSession.
    */
   bindReadAloudSession(handlers: ReadAloudMediaHandlers): void {
     this.mediaHandlers = handlers;
     this.installMediaHandlers();
+    this.installNativeMediaHandlers();
   }
 
   /** Arranca el audio de anclaje dentro del gesto (clic o tecla de medios). */
@@ -410,7 +429,14 @@ export class NarratorService {
     title: string;
     phase: ReadAloudPhase;
   }): void {
-    if (this.native) return;
+    if (this.native) {
+      const plan = planMediaSession(input);
+      void DvTts.setSession({
+        title: plan.title,
+        phase: plan.playbackState,
+      }).catch(() => undefined);
+      return;
+    }
     const session = this.mediaSession();
     if (!session) return;
     this.installMediaHandlers();
@@ -453,6 +479,9 @@ export class NarratorService {
   /** Suelta controles, metadatos y el audio de anclaje. */
   releaseReadAloudSession(): void {
     this.mediaHandlers = null;
+    if (this.native) {
+      void DvTts.setSession({ title: '', phase: 'idle' }).catch(() => undefined);
+    }
     const session = this.mediaSession();
     if (session) {
       for (const action of MEDIA_SESSION_ACTIONS) {
@@ -478,6 +507,20 @@ export class NarratorService {
       return null;
     }
     return navigator.mediaSession;
+  }
+
+  private installNativeMediaHandlers(): void {
+    if (!this.native || this.nativeMediaBound) return;
+    this.nativeMediaBound = true;
+    void DvTts.addListener('mediaAction', (ev) => {
+      const action = ev?.action;
+      if (action === 'play') this.mediaHandlers?.onPlay();
+      else if (action === 'pause') this.mediaHandlers?.onPause();
+      else if (action === 'previous') this.mediaHandlers?.onPrevious();
+      else if (action === 'next') this.mediaHandlers?.onNext();
+    }).catch(() => {
+      this.nativeMediaBound = false;
+    });
   }
 
   private installMediaHandlers(): void {
@@ -621,8 +664,23 @@ export class NarratorService {
 
   private async speakNative(live: LiveSpeak, token: number): Promise<void> {
     try {
-      await TextToSpeech.stop().catch(() => undefined);
+      await this.stopPlaybackEngines();
       if (this.live !== live || live.token !== token || live.settled) return;
+      await this.probePiper();
+      const engine = planNativeEngine({
+        piperReady: this.piperReady,
+        voiceId: live.voice?.id ?? null,
+      });
+      if (engine === 'piper') {
+        const result = await DvTts.speak({
+          text: live.text,
+          lang: live.lang,
+          rate: live.rate,
+          voiceId: live.voice?.id ?? undefined,
+        });
+        this.finish(live, token, !!result?.ok);
+        return;
+      }
       const voiceIndex = await this.matchNativeVoiceIndex(live.voice);
       if (this.live !== live || live.token !== token || live.settled) return;
       await TextToSpeech.speak({
@@ -636,7 +694,19 @@ export class NarratorService {
       });
       this.finish(live, token, true);
     } catch {
-      this.finish(live, token, false);
+      try {
+        await TextToSpeech.speak({
+          text: live.text,
+          lang: live.lang,
+          rate: live.rate,
+          pitch: 1,
+          volume: 1,
+          category: 'playback',
+        });
+        this.finish(live, token, true);
+      } catch {
+        this.finish(live, token, false);
+      }
     }
   }
 
@@ -775,6 +845,7 @@ export class NarratorService {
     }
     this.revokeGrokUrl();
     if (this.native) {
+      await DvTts.stop().catch(() => undefined);
       await TextToSpeech.stop().catch(() => undefined);
     } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();

@@ -31,6 +31,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(DvSecureStorePlugin.class);
+        registerPlugin(digital.documentosvaticanos.app.tts.DvTtsPlugin.class);
         super.onCreate(savedInstanceState);
         // Full-bleed viewport; chrome clearance comes from injected CSS insets.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);

@@ -28,6 +28,15 @@
             android:name="io.capawesome.capacitorjs.plugins.foregroundservice.AndroidForegroundService"
             android:foregroundServiceType="mediaPlayback" />
 
+        <service
+            android:name="digital.documentosvaticanos.app.tts.DvTtsMediaService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <receiver
+            android:name="digital.documentosvaticanos.app.tts.DvTtsMediaReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
