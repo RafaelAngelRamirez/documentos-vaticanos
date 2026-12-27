@@ -14,7 +14,7 @@
       class="punto-num"
       [class.punto-num--verse]="isBibleVerse"
       *ngIf="numLabel"
-      >{{ isBibleVerse ? numLabel : numLabel + '.' }}</b
+      >{{ numLabel }}.</b
     >
     <ng-container *ngFor="let seg of segments">
       <span *ngIf="seg.type === 'text'" [innerHTML]="seg.html"></span>
