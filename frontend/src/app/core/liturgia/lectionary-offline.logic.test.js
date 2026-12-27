@@ -26,14 +26,6 @@ register(
   pathToFileURL(__filename),
 );
 
-/** Pack marks stay on the stored cite; this walk measures bible opening. */
-function stripOptionalMark(cite) {
-  const raw = String(cite || '').trim();
-  const marked = /^(?:optional:|opt\.:|opt:)\s*/i.test(raw);
-  if (!marked) return raw;
-  return raw.replace(/^(?:optional:|opt\.:|opt:)\s*/i, '').replace(/;\s*$/, '').trim();
-}
-
 async function main() {
   const cite = await import(
     pathToFileURL(path.join(__dirname, 'bible-cite.logic.ts')).href
@@ -102,7 +94,7 @@ async function main() {
 
   const failed = [];
   for (const raw of [...cites].sort()) {
-    const label = stripOptionalMark(raw);
+    const label = cite.stripLectionaryCiteLead(raw);
     const passages = cite.parseBibleCites(label);
     if (!passages?.length) {
       failed.push({ cite: raw, why: 'parse' });
