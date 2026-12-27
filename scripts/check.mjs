@@ -85,6 +85,7 @@ function cheapTests() {
     ['corpus structure contract', node, ['scripts-descarga/corpus_structure_contract.test.js']],
     ['corpus sync assets', node, ['scripts/corpus-sync-assets.test.js']],
     ['patristic pack test', node, ['scripts/patristic-pack.test.js']],
+    ['apk corpus coverage', node, ['scripts/apk-corpus-coverage.test.js']],
     [
       'patristic pack proof',
       node,
