@@ -106,7 +106,19 @@ async function main() {
   function namedVerses(passage) {
     const named = [];
     for (const span of passage.spans) {
-      if (span.start == null) continue;
+      if (span.start == null) {
+        const stored = cite.storedBibleAddress(passage, span.chapter, 1);
+        const chapter = map.books[stored.slug]?.[String(stored.chapter)]
+          ? stored.chapter
+          : stored.chapter === 1 && map.books[stored.slug]?.['0']
+            ? 0
+            : stored.chapter;
+        const last = lastVerse.get(`${stored.slug}:${chapter}`) || 0;
+        for (let verse = 1; verse <= last; verse++) {
+          named.push({ chapter: span.chapter, verse });
+        }
+        continue;
+      }
       if (span.chapterEnd != null && span.verseEnd != null) {
         for (let ch = span.chapter; ch <= span.chapterEnd; ch++) {
           const stored = cite.storedBibleAddress(passage, ch, 1);
