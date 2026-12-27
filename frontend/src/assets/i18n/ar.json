@@ -87,6 +87,7 @@
   "reader.previous": "الفقرة السابقة",
   "reader.next": "الفقرة التالية",
   "reader.sleep": "نوم",
+  "reader.sleep_aria": "مؤقت النوم",
   "reader.font_size": "حجم النص",
   "reader.line_height": "تباعد الأسطر",
   "reader.line_height_down": "تقليل تباعد الأسطر",

@@ -87,6 +87,7 @@
   "reader.previous": "पिछला अनुच्छेद",
   "reader.next": "अगला अनुच्छेद",
   "reader.sleep": "स्लीप",
+  "reader.sleep_aria": "स्लीप टाइमर",
   "reader.font_size": "पाठ का आकार",
   "reader.line_height": "पंक्ति अंतर",
   "reader.line_height_down": "पंक्ति अंतर घटाएँ",

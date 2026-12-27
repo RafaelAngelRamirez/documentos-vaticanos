@@ -131,6 +131,21 @@ export class NarratorService {
     );
   }
 
+  /** Cursor de la locución en curso (palabra o estimación). 0 si no hay. */
+  speakCursor(): number {
+    const live = this.live;
+    if (!live || live.settled) return 0;
+    if (live.heardBoundary) return live.cursor;
+    return estimateSpeakCharIndex(live.text, Date.now() - live.startedAt, live.rate);
+  }
+
+  /** Texto que se está pronunciando. Vacío si no hay locución. */
+  speakLiveText(): string {
+    const live = this.live;
+    if (!live || live.settled) return '';
+    return live.text;
+  }
+
   /**
    * Voces disponibles para el idioma indicado (prefijo BCP-47).
    * Incluye voces Grok al final si hay key local y Grok activo.
