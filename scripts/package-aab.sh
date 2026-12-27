@@ -129,11 +129,10 @@ if [[ ! -f "$PUBLIC_DIR/index.html" ]]; then
   exit 1
 fi
 if [[ -f "$PUBLIC_DIR/assets/corpus/manifest.json" ]]; then
-  echo "==> Patristic pack outside the base bundle"
-  run node "$ROOT/scripts/patristic-pack.js" split \
+  echo "==> Patristic works stay in the base bundle (deflate, not a stored zip)"
+  run node "$ROOT/scripts/apk-corpus-coverage.js" \
     --canonical "$ROOT/documentos/corpus" \
-    --ship "$PUBLIC_DIR/assets/corpus" \
-    --out "$ROOT/dist/packs/patristica"
+    --root "$PUBLIC_DIR/assets/corpus"
 fi
 
 if [[ ! -x "$ANDROID/gradlew" ]]; then
@@ -266,6 +265,11 @@ fi
 if command -v file >/dev/null 2>&1; then
   file "$OUT_AAB"
 fi
+
+echo "==> AAB corpus coverage, deflate, and Play 200 MB base-module cap"
+run node "$ROOT/scripts/apk-corpus-coverage.js" \
+  --canonical "$ROOT/documentos/corpus" \
+  --aab "$OUT_AAB"
 
 PACKAGE_NAME="${DV_PACKAGE_NAME:-}"
 if [[ -z "$PACKAGE_NAME" ]]; then

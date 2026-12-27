@@ -7,8 +7,9 @@
 export const PATRISTIC_PACK_ID = 'patristica';
 
 /**
- * The web ship already lists these works (no packId). The APK removes them
- * and they return only from the installed zip, which sets packId.
+ * The web ship and the Android ship list these works (no packId). The
+ * install control stays for a manifest that does not list them; an
+ * installed zip sets packId.
  */
 export function baseManifestIncludesPatristic(
   docs: readonly { kind?: string; packId?: string }[] | null | undefined,
