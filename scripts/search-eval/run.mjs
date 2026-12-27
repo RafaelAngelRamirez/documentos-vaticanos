@@ -132,12 +132,69 @@ function currentSearch(raw) {
   };
 }
 
-function hybridSearch(raw) {
-  if (!hybrid?.searchHybrid) return currentSearch(raw);
-  return hybrid.searchHybrid(raw, { packages, locale: 'es', shelves });
+function loadJson(rel) {
+  return JSON.parse(
+    fs.readFileSync(path.join(root, 'documentos/corpus', rel), 'utf8'),
+  );
 }
 
-const layer = process.env.DV_SEARCH_EVAL_LAYER === 'hybrid' && hybrid ? 'hybrid' : 'dvix';
+function numberedUnits() {
+  const ids = ['cic-es', 'cdc-es', 'lg-es', 'gs-es', 'dv-es', 'sc-es', 'dh-es', 'na-es', 'ur-es'];
+  const out = {};
+  for (const id of ids) {
+    const file = path.join(root, 'documentos/corpus/documents', id, 'content.json');
+    if (!fs.existsSync(file)) continue;
+    const units = loadJson(`documents/${id}/content.json`);
+    const table = {};
+    for (let i = 0; i < units.length; i++) {
+      const cons = String(units[i]?.consecutivo || '').trim();
+      const n = cons.match(/^(\d+)/);
+      if (n && table[n[1]] == null) table[n[1]] = i;
+    }
+    out[id] = table;
+  }
+  return out;
+}
+
+function bibleCiteMap() {
+  const units = loadJson('documents/bible-pueblo-de-dios-es/content.json');
+  const books = {};
+  for (let i = 0; i < units.length; i++) {
+    const bib = units[i]?.biblia;
+    if (!bib?.libro) continue;
+    const libro = String(bib.libro);
+    const ch = String(bib.capitulo ?? '');
+    const vs = String(bib.versiculo ?? '');
+    if (!books[libro]) books[libro] = {};
+    if (!books[libro][ch]) books[libro][ch] = {};
+    if (books[libro][ch][vs] == null) books[libro][ch][vs] = i;
+  }
+  return { books };
+}
+
+const locators = hybrid
+  ? { numberedUnits: numberedUnits(), bibleCiteMap: bibleCiteMap() }
+  : null;
+
+function hybridSearch(raw) {
+  if (!hybrid?.searchHybrid) return currentSearch(raw);
+  const result = hybrid.searchHybrid(raw, {
+    packages,
+    locale: 'es',
+    shelves,
+    numberedUnits: locators?.numberedUnits,
+    bibleCiteMap: locators?.bibleCiteMap,
+  });
+  return {
+    hits: (result.hits || []).slice(0, 20),
+    entities: result.entities || [],
+    studyMode: !!result.studyMode,
+    searchTerms: result.searchTerms || [],
+  };
+}
+
+const layer =
+  hybrid && process.env.DV_SEARCH_EVAL_LAYER !== 'dvix' ? 'hybrid' : 'dvix';
 const search = layer === 'hybrid' ? hybridSearch : currentSearch;
 
 const scores = [];

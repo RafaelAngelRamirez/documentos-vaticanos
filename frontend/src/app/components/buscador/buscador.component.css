@@ -10,6 +10,19 @@
   color: var(--app-danger);
 }
 
+.hybrid-notice {
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.hybrid-study pre {
+  white-space: pre-wrap;
+  margin: 8px 0 0;
+}
+
 .empty {
   margin-top: 18px;
 }
