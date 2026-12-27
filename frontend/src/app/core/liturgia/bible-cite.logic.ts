@@ -406,7 +406,16 @@ export function bookSlugForCode(code: string): string | null {
   return LECT_BOOK_SLUG[fold] || null;
 }
 
-function plainVerseText(raw: string, verse: number): string {
+function stripVersePrefix(plain: string, verse: number | null): string {
+  if (verse == null || !Number.isInteger(verse) || verse < 1) return plain;
+  return plain.replace(new RegExp(`^${verse}[.)]?\\s+`), '').trim();
+}
+
+function plainVerseText(
+  raw: string,
+  cited: number,
+  stored: number | null,
+): string {
   const plain = String(raw || '')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
@@ -416,11 +425,14 @@ function plainVerseText(raw: string, verse: number): string {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/\s+/g, ' ')
     .trim();
-  // The pack often prefixes the stored number (`24 El rey…`). Greek
-  // 3,91-97 is that Hebrew text, so the prefix is not the cited number.
-  const cited = plain.replace(new RegExp(`^${verse}[.)]?\\s+`), '').trim();
-  const stripped = cited.replace(/^\d+[.)]?\s+/, '').trim();
-  return stripped || plain;
+  // Only the verse number the unit carries: the cited number, or the
+  // stored one when Greek Dn 3,91-97 is the Hebrew text (`24 El rey…`).
+  // A leading figure that is part of the verse (`435 camellos`) stays.
+  let text = stripVersePrefix(plain, cited);
+  if (text === plain && stored != null && stored !== cited) {
+    text = stripVersePrefix(plain, stored);
+  }
+  return text || plain;
 }
 
 interface IndexedVerse {
@@ -537,11 +549,12 @@ export function collectCitedVerses(
     const key = `${chapter}:${verse}`;
     if (seen.has(key)) return;
     seen.add(key);
+    const stored = storedBibleAddress(passage, chapter, verse);
     out.push({
       index: row.index,
       chapter,
       verse,
-      text: plainVerseText(row.contenido, verse),
+      text: plainVerseText(row.contenido, verse, stored.verse),
       spanBreakBefore: breakBefore,
     });
   };

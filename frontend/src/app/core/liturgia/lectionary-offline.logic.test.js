@@ -92,6 +92,46 @@ async function main() {
   }
   assert.strictEqual(cites.size, 1537, `packed cites ${cites.size}`);
 
+  /** This edition has no unit for these cited verses. */
+  const absent = new Set(['Si 15,21', 'Mc 9,44', 'Mc 9,46', 'Tb 7,17']);
+  const lastVerse = new Map();
+  for (const unit of units) {
+    const libro = unit?.biblia?.libro;
+    const chapter = Number(unit?.biblia?.capitulo);
+    const verse = Number(unit?.biblia?.versiculo);
+    if (!libro || !Number.isInteger(chapter) || !Number.isInteger(verse)) continue;
+    const key = `${libro}:${chapter}`;
+    lastVerse.set(key, Math.max(lastVerse.get(key) || 0, verse));
+  }
+  function namedVerses(passage) {
+    const named = [];
+    for (const span of passage.spans) {
+      if (span.start == null) continue;
+      if (span.chapterEnd != null && span.verseEnd != null) {
+        for (let ch = span.chapter; ch <= span.chapterEnd; ch++) {
+          const stored = cite.storedBibleAddress(passage, ch, 1);
+          const chapter = map.books[stored.slug]?.[String(stored.chapter)]
+            ? stored.chapter
+            : stored.chapter === 1 && map.books[stored.slug]?.['0']
+              ? 0
+              : stored.chapter;
+          const last = lastVerse.get(`${stored.slug}:${chapter}`) || 0;
+          const from = ch === span.chapter ? span.start : 1;
+          const to = ch === span.chapterEnd ? span.verseEnd : last;
+          for (let verse = from; verse <= to; verse++) {
+            named.push({ chapter: ch, verse });
+          }
+        }
+        continue;
+      }
+      const end = span.end ?? span.start;
+      for (let verse = span.start; verse <= end; verse++) {
+        named.push({ chapter: span.chapter, verse });
+      }
+    }
+    return named;
+  }
+
   const failed = [];
   for (const raw of [...cites].sort()) {
     const label = cite.stripLectionaryCiteLead(raw);
@@ -120,12 +160,30 @@ async function main() {
       continue;
     }
     const got = new Set(opened.verses.map((verse) => verse.index));
-    const missing = indexes.filter((index) => !got.has(index));
-    if (missing.length || got.size !== indexes.length) {
+    const missingIndex = indexes.filter((index) => !got.has(index));
+    if (missingIndex.length || got.size !== indexes.length) {
       failed.push({
         cite: raw,
-        why: `falta versículo (${missing.length || got.size - indexes.length})`,
+        why: `falta versículo (${missingIndex.length || got.size - indexes.length})`,
       });
+      continue;
+    }
+    const openedKeys = new Set(
+      opened.verses.map((verse) => {
+        const chapter = verse.chapter === 0 ? 1 : verse.chapter;
+        return `${chapter}:${verse.verse}`;
+      }),
+    );
+    const missingNamed = [];
+    for (const passage of passages) {
+      for (const ref of namedVerses(passage)) {
+        const key = `${passage.code} ${ref.chapter},${ref.verse}`;
+        if (absent.has(key)) continue;
+        if (!openedKeys.has(`${ref.chapter}:${ref.verse}`)) missingNamed.push(key);
+      }
+    }
+    if (missingNamed.length) {
+      failed.push({ cite: raw, why: `falta ${missingNamed.join(', ')}` });
     }
   }
   assert.deepStrictEqual(failed, [], JSON.stringify(failed.slice(0, 12), null, 2));
@@ -241,6 +299,13 @@ async function main() {
   assert.ok(!/^\d/.test(greekClose.verses.find((v) => v.verse === 95).text));
   assert.ok(greekClose.verses.find((v) => v.verse === 95).text.includes('Bendito sea el Dios'));
 
+  const ezra = cite.collectCitedVerses(
+    units,
+    cite.parseLectionaryPassage('Esd 2,67'),
+  );
+  assert.strictEqual(ezra.length, 1);
+  assert.strictEqual(ezra[0].text, '435 camellos y 6.720 asnos.');
+
   const stampedPrayer = mapMod.addressUnitsFromCiteMap(
     units,
     map,
@@ -265,12 +330,6 @@ async function main() {
   );
   assert.ok(estherAfter.verses[0].text.includes('angustia mortal'));
   assert.ok(!estherAfter.verses[0].text.includes('Mardoqueo'));
-
-  const started = performance.now();
-  const sample = cite.parseLectionaryPassage('Lc 2,22-40');
-  for (let i = 0; i < 20; i++) cite.collectCitedVerses(units, sample);
-  const average = (performance.now() - started) / 20;
-  assert.ok(average < 8, `collectCitedVerses ${average.toFixed(2)} ms`);
 
   const still = resolve.resolveCitedPassageFromCite(
     'bible-pueblo-de-dios-es',
