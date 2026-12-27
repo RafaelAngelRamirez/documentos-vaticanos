@@ -31,6 +31,7 @@ import {
   mergeSaints,
   writeSantoralPack,
 } from './src/santoral/write_santoral';
+import { applyCoverageOverlay } from './src/santoral/apply_coverage_overlay';
 
 const REPO = path.resolve(__dirname, '..');
 const CORPUS_MANIFEST = path.join(REPO, 'documentos', 'corpus', 'manifest.json');
@@ -46,7 +47,7 @@ const VATICANSTATE_RSS =
   'https://www.vaticanstate.va/es/estado-y-gobierno/notas-generales/santo-del-dia.feed?type=rss';
 
 const SOURCE_NOTE =
-  'Santoral offline: Padres/autores del corpus + biografías de vatican.va/news_services/liturgy/saints (ES) + Santo del día de Vatican News (vaticannews.va/es/santos) y vaticanstate.va (notas/RSS). No inventa vidas; no incluye el Martirologio Romano completo (libro impreso).';
+  'Santoral offline: Padres/autores del corpus + biografías de vatican.va/news_services/liturgy/saints (ES) + Santo del día de Vatican News (vaticannews.va/es/santos) y vaticanstate.va (notas/RSS). Los días que Vatican News deja vacíos se cubren con el elogio del Martyrologium Romanum 2004. Las feastDays de fichas de causesanti.va salen de la Memoria Liturgica del Dicasterio. El overlay scripts-descarga/santoral_coverage_overlay.json conserva esas fichas. No inventa vidas; no incluye el Martirologio Romano completo (libro impreso).';
 
 function argFlag(name: string): boolean {
   return process.argv.includes(name);
@@ -525,6 +526,8 @@ async function main(): Promise<void> {
   }
 
   saints = collapseNumericIdSuffixes(saints);
+  saints = applyCoverageOverlay(saints);
+  console.log(`Coverage overlay applied → ${saints.length} saints`);
 
   // Ensure Agustín has confesiones among documentIds
   const ag = saints.find((s) => s.id === 'agustin-hipona');

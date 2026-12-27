@@ -49,3 +49,4 @@ npm --prefix backend run test:sync-theme
 npm --prefix backend run test:sync-anotacion
 npm --prefix frontend run test:anotaciones
 npm --prefix frontend run test:reading-history
+npm run test:santoral

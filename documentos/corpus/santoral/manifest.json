@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-07-18T21:54:52.334Z",
-  "sourceNote": "Santoral offline: Padres/autores del corpus + biografías de vatican.va/news_services/liturgy/saints (ES) + Santo del día de Vatican News (vaticannews.va/es/santos) y vaticanstate.va (notas/RSS). No inventa vidas; no incluye el Martirologio Romano completo (libro impreso).",
+  "generatedAt": "2026-12-27T03:07:05.947Z",
+  "sourceNote": "Santoral offline: Padres/autores del corpus + biografías de vatican.va/news_services/liturgy/saints (ES) + Santo del día de Vatican News (vaticannews.va/es/santos) y vaticanstate.va (notas/RSS). Los días que Vatican News deja vacíos se cubren con el elogio del Martyrologium Romanum 2004. Las feastDays de fichas de causesanti.va salen de la Memoria Liturgica del Dicasterio. El overlay scripts-descarga/santoral_coverage_overlay.json conserva esas fichas. No inventa vidas; no incluye el Martirologio Romano completo (libro impreso).",
   "saints": [
     {
       "id": "alejandrina-maria-da-costa",
@@ -16,7 +16,10 @@
       "authorAliases": [
         "Alejandrina Maria da Costa"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "10-13"
+      ]
     },
     {
       "id": "andres-sola-y-molist",
@@ -30,7 +33,10 @@
       "authorAliases": [
         "Andrés Solá y Molist"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "04-25"
+      ]
     },
     {
       "id": "augusto-czartoryski",
@@ -45,7 +51,10 @@
       "authorAliases": [
         "Augusto Czartoryski"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "04-08"
+      ]
     },
     {
       "id": "albertina-berkenbrock",
@@ -61,7 +70,10 @@
       "authorAliases": [
         "Beata Albertina Berkenbrock"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "06-15"
+      ]
     },
     {
       "id": "maria-mastena",
@@ -839,7 +851,10 @@
       "authorAliases": [
         "Bronislao Markiewicz"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "01-30"
+      ]
     },
     {
       "id": "carlos-de-foucauld",
@@ -853,7 +868,10 @@
       "authorAliases": [
         "Carlos de Foucauld"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "12-01"
+      ]
     },
     {
       "id": "anonimo-diogneto",
@@ -894,7 +912,10 @@
       "authorAliases": [
         "Celestina de la Madre de Dios"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "03-18"
+      ]
     },
     {
       "id": "conmemoracion-de-todos-los-fieles-difuntos",
@@ -947,7 +968,10 @@
       "authorAliases": [
         "Eusebia Palomino Yenes"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "02-10"
+      ]
     },
     {
       "id": "fiesta-de-todos-los-santos",
@@ -979,7 +1003,10 @@
       "authorAliases": [
         "Ignacio Klopotowski 1866-1931"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "09-07"
+      ]
     },
     {
       "id": "jose-olallo-valdes",
@@ -994,7 +1021,10 @@
       "authorAliases": [
         "José Olallo Valdés"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "03-07"
+      ]
     },
     {
       "id": "josefa-hendrina-stenmanns",
@@ -1009,7 +1039,10 @@
       "authorAliases": [
         "Josefa Hendrina Stenmanns"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "05-20"
+      ]
     },
     {
       "id": "juan-nepomuceno-zegri-y-moreno",
@@ -1024,7 +1057,10 @@
       "authorAliases": [
         "Juan Nepomuceno Zegrí y Moreno"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "03-17"
+      ]
     },
     {
       "id": "julia-nemesia-valle",
@@ -1039,7 +1075,10 @@
       "authorAliases": [
         "Julia Nemesia Valle"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "12-18"
+      ]
     },
     {
       "id": "luigi-maria-monti",
@@ -1054,7 +1093,10 @@
       "authorAliases": [
         "Luigi Maria Monti"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "10-01"
+      ]
     },
     {
       "id": "luis-boccardo-biografia",
@@ -1069,7 +1111,10 @@
       "authorAliases": [
         "Luis Boccardo - biografía"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "06-09"
+      ]
     },
     {
       "id": "luis-martin-1823-1894-y-celia-guerin",
@@ -1084,7 +1129,11 @@
       "authorAliases": [
         "Luis Martin (1823-1894) y Celia Guérin"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "07-29",
+        "08-28"
+      ]
     },
     {
       "id": "luis-monza",
@@ -1099,7 +1148,10 @@
       "authorAliases": [
         "Luis Monza"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "09-28"
+      ]
     },
     {
       "id": "madre-candelaria-de-san-jose",
@@ -1114,7 +1166,10 @@
       "authorAliases": [
         "Madre Candelaria de San José"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "01-31"
+      ]
     },
     {
       "id": "maria-candida-de-la-eucaristia",
@@ -1129,7 +1184,10 @@
       "authorAliases": [
         "Maria Cándida de la Eucaristía"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "06-12"
+      ]
     },
     {
       "id": "maria-de-los-angeles-ginard-marti",
@@ -1144,7 +1202,10 @@
       "authorAliases": [
         "Maria De Los Ángeles Ginard Martí"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "08-26"
+      ]
     },
     {
       "id": "maria-gabriela-sagheddu",
@@ -1179,7 +1240,10 @@
       "authorAliases": [
         "María Guadalupe García Zavala"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "06-24"
+      ]
     },
     {
       "id": "maria-josefina-de-jesus-crucificado",
@@ -1194,7 +1258,10 @@
       "authorAliases": [
         "María Josefina de Jesús Crucificado"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "03-14"
+      ]
     },
     {
       "id": "maria-ludovica-de-angelis",
@@ -1209,7 +1276,10 @@
       "authorAliases": [
         "María Ludovica De Angelis"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "02-25"
+      ]
     },
     {
       "id": "maria-magdalena-de-la-encarnacion",
@@ -1224,7 +1294,10 @@
       "authorAliases": [
         "María Magdalena de la Encarnación"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "11-29"
+      ]
     },
     {
       "id": "maria-rosa-flesch",
@@ -1239,7 +1312,10 @@
       "authorAliases": [
         "María Rosa Flesch"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "03-25"
+      ]
     },
     {
       "id": "marta-wiecka",
@@ -1254,7 +1330,10 @@
       "authorAliases": [
         "Marta Wiecka"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "05-30"
+      ]
     },
     {
       "id": "natividad-de-santo-juan-bautista",
@@ -1305,7 +1384,10 @@
       "authorAliases": [
         "Paula Frassinetti"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "06-11"
+      ]
     },
     {
       "id": "pietro-tarres-i-claret",
@@ -1320,7 +1402,10 @@
       "authorAliases": [
         "Pietro Tarrés i Claret"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "08-31"
+      ]
     },
     {
       "id": "pina-suriano",
@@ -1335,7 +1420,10 @@
       "authorAliases": [
         "Pina Suriano"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "05-19"
+      ]
     },
     {
       "id": "aaron",
@@ -9904,6 +9992,27 @@
       "documentIds": []
     },
     {
+      "id": "panteno-de-alejandria",
+      "name": "Panteno de Alejandría",
+      "displayName": "San Panteno de Alejandría",
+      "role": "varón apostólico",
+      "bio": "Conmemoración de san Panteno de Alejandría, varón apostólico, adornado de toda sabiduría. Se cuenta que su estudio y amor a la palabra de Dios fue tan grande que, encendido de fe y devoción, partió a predicar el Evangelio de Cristo a las gentes, incluso a las que se ocultan en remotos lugares de Oriente; y al fin, vuelto a Alejandría, allí descansó en paz bajo el emperador Antonino Caracalla.",
+      "sourceUrl": "https://www.cultodivino.va/en/formazione/pubblicazioni/libri-liturgici/aliae/martyrologium-romanum.html",
+      "locale": "es",
+      "feastDays": [
+        "07-07"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Martirologio Romano",
+      "meta": "07-07 · Martyrologium Romanum 2004",
+      "authorAliases": [
+        "San Panteno de Alejandría",
+        "Panteno de Alejandría",
+        "Panteno"
+      ],
+      "documentIds": []
+    },
+    {
       "id": "paola",
       "name": "Paola",
       "displayName": "San Paola",
@@ -10121,6 +10230,26 @@
       "authorAliases": [
         "San Pedro Chanel",
         "Pedro Chanel"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "pedro-claver",
+      "name": "Pedro Claver",
+      "displayName": "San Pedro Claver",
+      "role": "sacerdote jesuita, apóstol entre los negros deportados",
+      "bio": "Sacerdote de la Compañía de Jesús, San Pedro Claver pasó a la historia como uno de los más generosos misioneros de América meridional. Celebrado por la Iglesia el 9 de septiembre, trabajó durante más de 40 años en Colombia en favor de los africanos reducidos a esclavitud, bautizando a unos 300.000.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/09/09/s--pedro-claver--sacerdote-jesuita--apostol-entre-los-negros-dep.html",
+      "locale": "es",
+      "feastDays": [
+        "09-09"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Santo del día (Vatican News)",
+      "meta": "09-09 · vaticannews.va",
+      "authorAliases": [
+        "San Pedro Claver",
+        "Pedro Claver"
       ],
       "documentIds": []
     },
@@ -12730,6 +12859,27 @@
       "documentIds": []
     },
     {
+      "id": "escolastica",
+      "name": "Escolástica",
+      "displayName": "Santa Escolástica",
+      "role": "virgen, hermana de san Benito",
+      "bio": "Escolástica, hermana gemela de San Benito, fue la primera monja benedictina, siempre humildemente dedicada a su hermano y fiel a su Regla monástica. Después de una vida de oración, pobreza y caridad, supo vencer a Benito al obtener del Señor un milagro que solo su gran amor a Dios podía conseguir.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/02/10/s--escolastica--virgen--hermana-de-s--benedicto.html",
+      "locale": "es",
+      "feastDays": [
+        "02-10"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Santo del día (Vatican News)",
+      "meta": "02-10 · vaticannews.va",
+      "authorAliases": [
+        "Santa Escolástica",
+        "Escolástica",
+        "San Escolástica"
+      ],
+      "documentIds": []
+    },
+    {
       "id": "filomena",
       "name": "Filomena",
       "displayName": "Santa Filomena",
@@ -12785,6 +12935,27 @@
       "authorAliases": [
         "Santa Kateri (Catalina) Tekakwitha",
         "Kateri (Catalina) Tekakwitha"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "lucia-de-siracusa",
+      "name": "Lucía de Siracusa",
+      "displayName": "Santa Lucía",
+      "role": "virgen y mártir de Siracusa",
+      "bio": "Santa Lucía padeció el martirio el 13 de diciembre del año 304. Se narra que durante el proceso, el juez se enamoró de sus hermosos ojos, y que ella misma se los arrancó para acabar con esa pasión, enviándolos al juez. Nace de aquí la invocación a Lucía como protectora de la vista.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/12/13/s--lucia--virgen-y-martir-de-siracusa.html",
+      "locale": "es",
+      "feastDays": [
+        "12-13"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Santo del día (Vatican News)",
+      "meta": "12-13 · vaticannews.va",
+      "authorAliases": [
+        "Santa Lucía",
+        "Lucía de Siracusa",
+        "Lucía"
       ],
       "documentIds": []
     },
@@ -12986,6 +13157,27 @@
       "authorAliases": [
         "Santos Andrés Dũng Lạc",
         "Andrés Dũng Lạc"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "angeles-custodios",
+      "name": "Ángeles Custodios",
+      "displayName": "Santos Ángeles Custodios",
+      "role": "memoria del Calendario Romano General",
+      "bio": "Memoria de los santos Ángeles Custodios, que, llamados primero a contemplar en el esplendor el rostro de Dios, fueron también enviados por el Señor junto a los hombres, para que con su presencia invisible pero solícita les asistieran y velaran por ellos.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/10/02/ss--angeles-custodios.html",
+      "locale": "es",
+      "feastDays": [
+        "10-02"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Martirologio Romano",
+      "meta": "10-02 · Martyrologium Romanum 2004",
+      "authorAliases": [
+        "Santos Ángeles Custodios",
+        "Ángeles Custodios",
+        "Santos Angeles Custodios"
       ],
       "documentIds": []
     },
@@ -14275,7 +14467,10 @@
       "authorAliases": [
         "Sor Josefina Nicoli"
       ],
-      "documentIds": []
+      "documentIds": [],
+      "feastDays": [
+        "12-31"
+      ]
     },
     {
       "id": "st-andres-bessette",

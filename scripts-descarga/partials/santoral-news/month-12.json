@@ -1,7 +1,7 @@
 {
   "month": 12,
   "generatedAt": "2026-07-18T21:54:02.847Z",
-  "saintCount": 56,
+  "saintCount": 57,
   "saints": [
     {
       "id": "charles-de-foucauld",
@@ -1112,6 +1112,27 @@
       "authorAliases": [
         "San Melania",
         "Melania"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "lucia-de-siracusa",
+      "name": "Lucía de Siracusa",
+      "displayName": "Santa Lucía",
+      "role": "virgen y mártir de Siracusa",
+      "bio": "Santa Lucía padeció el martirio el 13 de diciembre del año 304. Se narra que durante el proceso, el juez se enamoró de sus hermosos ojos, y que ella misma se los arrancó para acabar con esa pasión, enviándolos al juez. Nace de aquí la invocación a Lucía como protectora de la vista.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/12/13/s--lucia--virgen-y-martir-de-siracusa.html",
+      "locale": "es",
+      "feastDays": [
+        "12-13"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Santo del día (Vatican News)",
+      "meta": "12-13 · vaticannews.va",
+      "authorAliases": [
+        "Santa Lucía",
+        "Lucía de Siracusa",
+        "Lucía"
       ],
       "documentIds": []
     }

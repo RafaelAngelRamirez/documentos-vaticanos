@@ -116,6 +116,7 @@ function cheapTests() {
     ['sync anotacion stamp', 'npm', ['--prefix', 'backend', 'run', 'test:sync-anotacion']],
     ['frontend test:anotaciones', 'npm', ['--prefix', 'frontend', 'run', 'test:anotaciones']],
     ['frontend test:reading-history', 'npm', ['--prefix', 'frontend', 'run', 'test:reading-history']],
+    ['santoral coverage', 'npm', ['run', 'test:santoral']],
   ];
   for (const [title, cmd, args] of commands) {
     run(title, cmd, args, root, env);
