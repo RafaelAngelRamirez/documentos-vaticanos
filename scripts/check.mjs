@@ -82,6 +82,7 @@ function cheapTests() {
     ['frontend test:sync-journal', 'npm', ['--prefix', 'frontend', 'run', 'test:sync-journal']],
     ['frontend test:unpack-ship-index', 'npm', ['--prefix', 'frontend', 'run', 'test:unpack-ship-index']],
     ['frontend test:shelf-search', 'npm', ['--prefix', 'frontend', 'run', 'test:shelf-search']],
+    ['search eval', 'yarn', ['test:search-eval']],
     ['corpus structure contract', node, ['scripts-descarga/corpus_structure_contract.test.js']],
     ['corpus sync assets', node, ['scripts/corpus-sync-assets.test.js']],
     ['patristic pack test', node, ['scripts/patristic-pack.test.js']],
