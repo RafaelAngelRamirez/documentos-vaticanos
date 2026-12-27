@@ -35,6 +35,7 @@ node scripts/patristic-pack.test.js
 node scripts/patristic-pack.js proof --canonical documentos/corpus --check --out scripts/proof/patristic-pack-hash.ndjson
 bash scripts/node-strip-types.sh frontend/src/app/core/corpus/patristic-pack.logic.test.js
 node scripts/apk-corpus-coverage.test.js
+node scripts/fetch-piper-daniela.test.js
 node scripts/on-demand-sources.test.js
 bash scripts/on-demand-ship.test.sh
 node scripts/dead-style-copies.test.js

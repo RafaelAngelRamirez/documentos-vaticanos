@@ -54,6 +54,9 @@ if ! ls "$CORPUS_DIST/documents"/*/content.json >/dev/null 2>&1 \
   exit 2
 fi
 
+echo "==> Piper es_AR-daniela-high (ONNX HF de la escucha, fuera de git)"
+run bash "$ROOT/scripts/fetch-piper-daniela.sh"
+
 run npx cap sync android
 
 # cap sync must leave these files (commit-tracked stubs + regenerated plugins)

@@ -1,0 +1,6 @@
+Voz: Piper es_AR-daniela-high
+ONNX: rhasspy/piper-voices revisión 6992629d6fdfcf57cbf19cae34e747a532a390f6
+Licencia del modelo: CC BY-SA 4.0
+Dataset: OpenSLR 61 (Attribution-ShareAlike 4.0), Buenos Aires
+https://www.openslr.org/61/
+Fonemas: espeak-ng, voz es-419

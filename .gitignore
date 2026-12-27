@@ -85,3 +85,10 @@ documentos/magisterium-source/clean/
 __pycache__/
 *.pyc
 *.pyo
+
+# Voz Piper: el ONNX de la escucha no entra en git. Lo baja scripts/fetch-piper-daniela.sh
+frontend/android/.tts-cache/
+frontend/android/app/src/main/assets/tts/*.onnx
+frontend/android/app/src/main/assets/tts/*.onnx.json
+frontend/android/app/src/main/assets/tts/espeak-ng-data/
+frontend/android/app/.cxx/
