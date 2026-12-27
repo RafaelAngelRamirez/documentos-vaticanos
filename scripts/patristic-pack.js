@@ -2,9 +2,10 @@
 /**
  * Offline patristic pack.
  *
- * The base APK keeps the ship corpus except kind=patristic. Those works
- * travel in a pack that is installed once on the device and read locally.
- * Canonical documentos/corpus is only read. The text is not rewritten.
+ * The optional zip is still built by `split` for a manual install. The
+ * Android package scripts leave kind=patristic in the ship corpus so the
+ * APK and AAB carry those works deflated. Canonical documentos/corpus is
+ * only read. The text is not rewritten.
  *
  *   node scripts/patristic-pack.js split \
  *     --canonical documentos/corpus \

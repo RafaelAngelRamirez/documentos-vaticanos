@@ -108,14 +108,14 @@ if ! ls "$PUBLIC_DIR/assets/corpus/documents"/*/content.json >/dev/null 2>&1 \
   exit 1
 fi
 
-# Patristics leave the base APK here, after cap sync, so the web dist
-# (PWA / Electron) keeps them. The pack is a sibling file, installed once.
+# Patristic ship works stay in the APK, as ordinary corpus files. aapt
+# deflates them with the rest of the assets. drop-ai already ran. dvix,
+# including es-padres.dvix, stays. The optional zip installer is unused here.
 if [[ -f "$PUBLIC_DIR/assets/corpus/manifest.json" ]]; then
-  echo "==> Patristic pack outside the base APK"
-  run node "$ROOT/scripts/patristic-pack.js" split \
+  echo "==> Patristic works stay in the APK (deflate, not a stored zip)"
+  run node "$ROOT/scripts/apk-corpus-coverage.js" \
     --canonical "$ROOT/documentos/corpus" \
-    --ship "$PUBLIC_DIR/assets/corpus" \
-    --out "$ROOT/dist/packs/patristica"
+    --root "$PUBLIC_DIR/assets/corpus"
 fi
 
 if [[ ! -x "$ANDROID/gradlew" ]]; then
@@ -275,6 +275,11 @@ verify_packaged_apk_version() {
   fi
 }
 verify_packaged_apk_version "$OUT_APK"
+
+echo "==> APK corpus coverage, deflate and weight"
+run node "$ROOT/scripts/apk-corpus-coverage.js" \
+  --canonical "$ROOT/documentos/corpus" \
+  --apk "$OUT_APK"
 
 {
   echo "artifact=apk"

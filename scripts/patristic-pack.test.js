@@ -195,7 +195,7 @@ function main() {
       ),
     );
 
-    section('apk and aab split the pack; web and electron do not');
+    section('apk and aab keep patristics; web and electron do not split');
     const apk = fs.readFileSync(path.join(ROOT, 'scripts', 'package-apk.sh'), 'utf8');
     const aab = fs.readFileSync(path.join(ROOT, 'scripts', 'package-aab.sh'), 'utf8');
     const web = fs.readFileSync(path.join(ROOT, 'scripts', 'package-web.sh'), 'utf8');
@@ -208,13 +208,17 @@ function main() {
       ['package-aab.sh', aab],
     ]) {
       assert.ok(
-        bodyText.includes('patristic-pack.js'),
-        `${label} builds the patristic pack`,
+        !bodyText.includes('patristic-pack.js'),
+        `${label} leaves patristic works in the Android corpus`,
       );
-      assert.ok(bodyText.includes('split'), `${label} runs split`);
       assert.ok(
-        bodyText.includes('assets/public'),
-        `${label} detaches the Android asset copy, not the web dist`,
+        !/\bsplit\b/.test(bodyText),
+        `${label} does not run patristic split`,
+      );
+      assert.ok(bodyText.includes('--drop-ai'), `${label} still drops AI translations`);
+      assert.ok(
+        bodyText.includes('apk-corpus-coverage.js'),
+        `${label} checks that patristic works remain`,
       );
     }
     assert.ok(!web.includes('patristic-pack.js'), 'PWA keeps patristics');
