@@ -5,9 +5,9 @@
     {
       "id": "base",
       "file": "es-base.dvix",
-      "docs": 356,
-      "terms": 68495,
-      "rawBytes": 4877136
+      "docs": 354,
+      "terms": 68865,
+      "rawBytes": 4912954
     },
     {
       "id": "padres",
