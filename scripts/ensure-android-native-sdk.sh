@@ -3,7 +3,9 @@
 # No escribe en ANDROID_HOME ni acepta licencias ahí: ese SDK puede ser el
 # volumen codice-progressio_n8n_android_sdk, compartido con Imperium.
 # Arma un overlay local, lee del SDK original y, si faltan, baja los zip
-# oficiales a la caché del APK.
+# oficiales. n8n vacía /work/docvat en cada build: un zip presente solo
+# evita repetir la descarga dentro de este árbol. Los zip se extraen con
+# Node para conservar permisos y enlaces del NDK.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -98,7 +100,7 @@ else
   fetch_checked "$NDK_URL" "$CACHE/$NDK_ZIP" "$NDK_SHA" "$NDK_BYTES"
   rm -rf "$OVERLAY/ndk/${NDK_VER}" "$CACHE/ndk-extract"
   mkdir -p "$CACHE/ndk-extract" "$OVERLAY/ndk"
-  unzip -q "$CACHE/$NDK_ZIP" -d "$CACHE/ndk-extract"
+  node "$ROOT/scripts/extract-zip.js" "$CACHE/$NDK_ZIP" "$CACHE/ndk-extract"
   if [[ ! -d "$CACHE/ndk-extract/android-ndk-r26b" ]]; then
     echo "ERROR: el zip del NDK no dejó android-ndk-r26b" >&2
     exit 1
@@ -122,7 +124,7 @@ else
   fetch_checked "$CMAKE_URL" "$CACHE/$CMAKE_ZIP" "$CMAKE_SHA" "$CMAKE_BYTES"
   rm -rf "$OVERLAY/cmake/${CMAKE_VER}"
   mkdir -p "$OVERLAY/cmake/${CMAKE_VER}"
-  unzip -q "$CACHE/$CMAKE_ZIP" -d "$OVERLAY/cmake/${CMAKE_VER}"
+  node "$ROOT/scripts/extract-zip.js" "$CACHE/$CMAKE_ZIP" "$OVERLAY/cmake/${CMAKE_VER}"
   if ! cmake_ready "$OVERLAY/cmake/${CMAKE_VER}"; then
     echo "ERROR: el zip de CMake no dejó bin/cmake" >&2
     exit 1

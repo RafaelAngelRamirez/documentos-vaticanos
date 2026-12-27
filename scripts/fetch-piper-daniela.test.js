@@ -29,6 +29,13 @@ assert.ok(ensure.includes('.android-sdk'), 'usa un overlay local');
 assert.ok(!ensure.includes('sdkmanager'), 'no llama a sdkmanager');
 assert.ok(!ensure.includes('android-sdk-license'), 'no acepta licencias');
 assert.ok(!ensure.includes('--licenses'), 'no acepta licencias');
+assert.ok(ensure.includes('extract-zip.js'), 'extrae los zip con Node');
+assert.ok(!ensure.includes('unzip'), 'no exige unzip');
+
+const extract = fs.readFileSync(path.join(__dirname, 'extract-zip.js'), 'utf8');
+assert.ok(extract.includes('symlinkSync'), 'restaura enlaces del NDK');
+assert.ok(extract.includes('chmodSync'), 'restaura permisos Unix');
+assert.ok(!/\bunzip\b/.test(extract), 'el extractor no llama al unzip del host');
 
 const apk = fs.readFileSync(path.join(__dirname, 'package-apk.sh'), 'utf8');
 assert.ok(apk.includes('ensure-android-native-sdk.sh'), 'package-apk aprovisiona NDK y CMake');
