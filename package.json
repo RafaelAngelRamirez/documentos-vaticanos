@@ -1,6 +1,6 @@
 {
   "name": "documentos-vaticanos",
-  "version": "0.0.82",
+  "version": "0.0.83",
   "private": true,
   "dependencies": {
     "googleapis": "^144.0.0",
