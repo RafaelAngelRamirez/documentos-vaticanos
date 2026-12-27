@@ -30,7 +30,9 @@ function aaptPresent() {
   const home = process.env.ANDROID_HOME || '';
   const tools = path.join(home, 'build-tools');
   if (!home || !fs.existsSync(tools)) return false;
-  const found = spawnSync('find', [tools, '-type', 'f', '-name', 'aapt'], {
+  // ANDROID_HOME puede ser el overlay: build-tools es un enlace al SDK
+  // original. find sin -L no recorre ese enlace.
+  const found = spawnSync('find', ['-L', tools, '-type', 'f', '-name', 'aapt'], {
     encoding: 'utf8',
   });
   if (found.status !== 0) return false;
@@ -95,6 +97,29 @@ function selfTest() {
       `self-test failed: present tool status=${present.status} out=${JSON.stringify(presentOut)}\n`,
     );
     process.exit(1);
+  }
+  const overlayRoot = fs.mkdtempSync(path.join(require('os').tmpdir(), 'dv-ci-skip-aapt-'));
+  try {
+    const origTools = path.join(overlayRoot, 'orig', 'build-tools', '35.0.0');
+    const overlayHome = path.join(overlayRoot, 'overlay');
+    fs.mkdirSync(origTools, { recursive: true });
+    fs.mkdirSync(overlayHome, { recursive: true });
+    const fakeAapt = path.join(origTools, 'aapt');
+    fs.writeFileSync(fakeAapt, '#!/bin/sh\nexit 0\n');
+    fs.chmodSync(fakeAapt, 0o755);
+    fs.symlinkSync(path.join(overlayRoot, 'orig', 'build-tools'), path.join(overlayHome, 'build-tools'));
+    const overlayRun = spawnSync(process.execPath, [script, '--need', 'aapt'], {
+      env: { ...base, ANDROID_HOME: overlayHome, DV_CI: '1' },
+      encoding: 'utf8',
+    });
+    if (overlayRun.status !== 0 || String(overlayRun.stdout || '').includes('fail:')) {
+      process.stderr.write(
+        `self-test failed: overlay aapt status=${overlayRun.status} out=${JSON.stringify(overlayRun.stdout)}\n`,
+      );
+      process.exit(1);
+    }
+  } finally {
+    fs.rmSync(overlayRoot, { recursive: true, force: true });
   }
   process.stdout.write('OK ci-skip\n');
 }

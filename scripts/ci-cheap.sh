@@ -41,6 +41,7 @@ bash scripts/node-strip-types.sh frontend/src/app/core/corpus/patristic-pack.log
 node scripts/apk-corpus-coverage.test.js
 node scripts/fetch-piper-daniela.test.js
 node scripts/extract-zip.test.js
+node scripts/ci-skip-aapt-overlay.test.js
 node scripts/on-demand-sources.test.js
 bash scripts/on-demand-ship.test.sh
 node scripts/dead-style-copies.test.js

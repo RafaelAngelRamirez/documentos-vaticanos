@@ -269,7 +269,10 @@ verify_packaged_apk_version() {
   local apk="$1"
   local aapt=""
   if [[ -n "${ANDROID_HOME:-}" && -d "${ANDROID_HOME}/build-tools" ]]; then
-    aapt=$(find "${ANDROID_HOME}/build-tools" -type f -name aapt | sort | tail -n 1 || true)
+    # El overlay de ensure-android-native-sdk.sh enlaza build-tools al SDK
+    # original. find sin -L no entra en ese enlace y, con DV_CI=1, ci-skip
+    # corta el build aunque aapt esté instalado.
+    aapt=$(find -L "${ANDROID_HOME}/build-tools" -type f -name aapt | sort | tail -n 1 || true)
   fi
   if [[ -z "$aapt" ]]; then
     node "$ROOT/scripts/ci-skip.js" --need aapt || exit $?
