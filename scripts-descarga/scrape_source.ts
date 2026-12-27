@@ -112,6 +112,14 @@ Adapters: ${listAdapterIds().join(", ")}
 `);
 }
 
+/** Same rule as crawl/fetcher: UTF-8 when the page declares it; else latin1. */
+function decodeFetchedHtml(buf: Buffer): string {
+  const head = buf.slice(0, 2000).toString("latin1");
+  const utf8 =
+    /charset\s*=\s*["']?utf-8/i.test(head) || /charset=utf-8/i.test(head);
+  return utf8 ? buf.toString("utf-8") : buf.toString("latin1");
+}
+
 async function fetchHtml(url: string): Promise<string> {
   // Vatican pages are often iso-8859-1 with HTML entities; latin1 + linkedom is reliable.
   // Prefer curl when available — axios sometimes truncates large vatican.va responses.
@@ -130,7 +138,7 @@ async function fetchHtml(url: string): Promise<string> {
       { maxBuffer: 20 * 1024 * 1024 },
     );
     if (buf && buf.length > 1000) {
-      return Buffer.from(buf).toString("latin1");
+      return decodeFetchedHtml(Buffer.from(buf));
     }
   } catch {
     /* fall through to axios */
@@ -148,7 +156,7 @@ async function fetchHtml(url: string): Promise<string> {
     maxBodyLength: 20 * 1024 * 1024,
   });
   const buf = Buffer.from(res.data);
-  return buf.toString("latin1");
+  return decodeFetchedHtml(buf);
 }
 
 function resolveFixturePath(

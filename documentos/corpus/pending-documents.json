@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-12T01:34:53.100Z",
+  "generatedAt": "2026-12-27T16:04:52.583Z",
   "pending": [],
   "corpusDocumentIds": [
     "20130711-organi-giudiziari-en",
@@ -367,7 +367,6 @@
     "beatifications-warsaw-es",
     "bible-pueblo-de-dios-ar",
     "bible-pueblo-de-dios-en",
-    "bible-pueblo-de-dios-es",
     "bible-pueblo-de-dios-hi",
     "bible-pueblo-de-dios-zh",
     "boni-pastoris-en",
@@ -1447,6 +1446,14 @@
     "vs-hi",
     "vs-zh",
     "vd-es",
-    "fratelli-tutti-es"
+    "fratelli-tutti-es",
+    "npnf-agustin-confesiones-en",
+    "npnf-agustin-de-trinitate-en",
+    "bible-pueblo-de-dios-es",
+    "ambrosio-explanatio-symboli-la",
+    "cipriano-de-dominica-oratione-la",
+    "spiritus-paraclitus-es",
+    "qui-pluribus-it",
+    "nostis-et-nobiscum-it"
   ]
 }

@@ -54,7 +54,7 @@
         "pacto"
       ],
       "unitCount": 200,
-      "documentCount": 36
+      "documentCount": 37
     },
     {
       "id": "topic:es:alma",
@@ -109,8 +109,8 @@
         "espíritus celestes",
         "arcángeles"
       ],
-      "unitCount": 195,
-      "documentCount": 63
+      "unitCount": 196,
+      "documentCount": 64
     },
     {
       "id": "topic:es:ano-liturgico",
@@ -146,7 +146,7 @@
         "obra apostólica"
       ],
       "unitCount": 200,
-      "documentCount": 77
+      "documentCount": 78
     },
     {
       "id": "topic:es:arrepentimiento",
@@ -402,7 +402,7 @@
         "gloria"
       ],
       "unitCount": 200,
-      "documentCount": 54
+      "documentCount": 55
     },
     {
       "id": "topic:es:comunion-de-los-santos",
@@ -421,7 +421,7 @@
         "comunión eclesial"
       ],
       "unitCount": 200,
-      "documentCount": 62
+      "documentCount": 63
     },
     {
       "id": "topic:es:conciencia",
@@ -496,7 +496,7 @@
         "crisma"
       ],
       "unitCount": 200,
-      "documentCount": 45
+      "documentCount": 46
     },
     {
       "id": "topic:es:contemplacion",
@@ -734,7 +734,7 @@
         "mandamientos de la Ley de Dios"
       ],
       "unitCount": 200,
-      "documentCount": 37
+      "documentCount": 38
     },
     {
       "id": "topic:es:dignidad",
@@ -772,7 +772,7 @@
         "Altísimo"
       ],
       "unitCount": 200,
-      "documentCount": 45
+      "documentCount": 46
     },
     {
       "id": "topic:es:discernimiento",
@@ -844,8 +844,8 @@
         "dogma de fe",
         "definiciones dogmáticas"
       ],
-      "unitCount": 70,
-      "documentCount": 25
+      "unitCount": 71,
+      "documentCount": 26
     },
     {
       "id": "topic:es:dones-del-espiritu",
@@ -996,7 +996,7 @@
         "Espíritu de Dios"
       ],
       "unitCount": 200,
-      "documentCount": 43
+      "documentCount": 44
     },
     {
       "id": "topic:es:eucaristia",
@@ -1054,7 +1054,7 @@
         "misión evangelizadora"
       ],
       "unitCount": 200,
-      "documentCount": 58
+      "documentCount": 59
     },
     {
       "id": "topic:es:exorcismo",
@@ -1110,7 +1110,7 @@
         "creer"
       ],
       "unitCount": 200,
-      "documentCount": 48
+      "documentCount": 49
     },
     {
       "id": "topic:es:fe-y-razon",
@@ -1202,8 +1202,8 @@
         "error doctrinal",
         "hereje"
       ],
-      "unitCount": 109,
-      "documentCount": 30
+      "unitCount": 113,
+      "documentCount": 31
     },
     {
       "id": "topic:es:hijo",
@@ -1243,7 +1243,7 @@
         "Esposa de Cristo"
       ],
       "unitCount": 200,
-      "documentCount": 71
+      "documentCount": 72
     },
     {
       "id": "topic:es:imagen-de-dios",
@@ -1369,8 +1369,8 @@
         "inspiración de la Escritura",
         "palabra inspirada"
       ],
-      "unitCount": 98,
-      "documentCount": 57
+      "unitCount": 102,
+      "documentCount": 58
     },
     {
       "id": "topic:es:jerarquia",
@@ -1410,7 +1410,7 @@
         "Señor Jesús"
       ],
       "unitCount": 200,
-      "documentCount": 56
+      "documentCount": 57
     },
     {
       "id": "topic:es:juicio",
@@ -1689,8 +1689,8 @@
         "magisterio de la Iglesia",
         "enseñanza oficial"
       ],
-      "unitCount": 154,
-      "documentCount": 61
+      "unitCount": 156,
+      "documentCount": 62
     },
     {
       "id": "topic:es:maria",
@@ -1801,8 +1801,8 @@
         "mérito de las obras",
         "méritos de Cristo"
       ],
-      "unitCount": 109,
-      "documentCount": 57
+      "unitCount": 110,
+      "documentCount": 58
     },
     {
       "id": "topic:es:migracion",
@@ -2024,7 +2024,7 @@
         "buenas obras"
       ],
       "unitCount": 200,
-      "documentCount": 81
+      "documentCount": 82
     },
     {
       "id": "topic:es:oracion",
@@ -2119,7 +2119,7 @@
         "romano pontífice"
       ],
       "unitCount": 200,
-      "documentCount": 51
+      "documentCount": 52
     },
     {
       "id": "topic:es:parusia",
@@ -2413,8 +2413,8 @@
         "virtud de la prudencia",
         "discreción"
       ],
-      "unitCount": 151,
-      "documentCount": 57
+      "unitCount": 152,
+      "documentCount": 58
     },
     {
       "id": "topic:es:pueblo-de-dios",
@@ -2603,8 +2603,8 @@
         "revelación divina",
         "palabra revelada"
       ],
-      "unitCount": 184,
-      "documentCount": 58
+      "unitCount": 185,
+      "documentCount": 59
     },
     {
       "id": "topic:es:sacerdocio",
@@ -2623,7 +2623,7 @@
         "sacerdocio común"
       ],
       "unitCount": 200,
-      "documentCount": 50
+      "documentCount": 51
     },
     {
       "id": "topic:es:sacramentales",
@@ -2680,7 +2680,7 @@
         "Sagradas Escrituras"
       ],
       "unitCount": 200,
-      "documentCount": 49
+      "documentCount": 44
     },
     {
       "id": "topic:es:sagrado-corazon",
@@ -2736,7 +2736,7 @@
         "vida santa"
       ],
       "unitCount": 200,
-      "documentCount": 59
+      "documentCount": 60
     },
     {
       "id": "topic:es:santificacion",
@@ -2773,7 +2773,7 @@
         "canonizados"
       ],
       "unitCount": 200,
-      "documentCount": 60
+      "documentCount": 59
     },
     {
       "id": "topic:es:sexto-mandamiento",
@@ -2809,8 +2809,8 @@
         "sexualidad humana",
         "dimensión sexual"
       ],
-      "unitCount": 194,
-      "documentCount": 66
+      "unitCount": 195,
+      "documentCount": 67
     },
     {
       "id": "topic:es:solidaridad",
@@ -2919,7 +2919,7 @@
         "ser testigos"
       ],
       "unitCount": 200,
-      "documentCount": 49
+      "documentCount": 50
     },
     {
       "id": "topic:es:trabajo",

@@ -2,13 +2,13 @@
   "version": "0.2.0",
   "schema": 1,
   "locale": "es",
-  "generatedAt": "2026-11-23T13:43:44.486Z",
+  "generatedAt": "2026-12-27T16:06:52.715Z",
   "corpusFingerprint": {
     "algo": "sha256",
-    "value": "9a9c5bfc25fb6049ee761f1b8e2155422f392d88dd48f4e2fc788ad83c27e9ba",
-    "docCount": 427,
-    "valueShort": "9a9c5bfc25fb6049",
-    "filesHashed": 854
+    "value": "810f0c5be7830b463446f317c149ee59157bacfadda6db963dabc736728db6a3",
+    "docCount": 428,
+    "valueShort": "810f0c5be7830b46",
+    "filesHashed": 856
   },
   "caps": {
     "maxTopics": 250,
@@ -16,7 +16,7 @@
     "maxRawBytes": 12000000
   },
   "topicCount": 171,
-  "edgeCount": 17796,
+  "edgeCount": 17810,
   "files": {
     "topics": "topics.json",
     "postings": "topic-postings.json",
@@ -24,5 +24,5 @@
     "graph": "unit-graph.json",
     "docGraph": "doc-graph.json"
   },
-  "sourceNote": "Hub topic postings for locale es. catalog=seed scripts-descarga/config/topics-seed.es.json; expand=true; hubs=380; assignments=89275; postings=24019."
+  "sourceNote": "Hub topic postings for locale es. catalog=seed scripts-descarga/config/topics-seed.es.json; expand=true; hubs=381; assignments=89531; postings=24035."
 }
