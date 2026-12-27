@@ -4,6 +4,7 @@ import { catchError, map, switchMap, take } from 'rxjs/operators';
 import { BuscadorService, TermsProcessed } from './buscador.service';
 import { IndiceDocumentos as DocumentoDatos } from 'src/app/core/corpus/corpus.models';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ArticleInfo } from '../punto/punto/punto.component';
 import { displayBody } from 'src/app/core/text/strip-shown-number.logic';
 import { stripDiacritics } from 'src/app/core/text/strip-diacritics.js';
@@ -48,6 +49,11 @@ import {
   bookSlugForCode,
   parseBibleCites,
 } from 'src/app/core/liturgia/bible-cite.logic';
+import { ByokSynthesisService } from 'src/app/core/search/byok-synthesis.service';
+import {
+  BYOK_COPYRIGHT_POLICY,
+  type ByokClaim,
+} from 'src/app/core/search/byok-synthesis.logic';
 import { unitIndexesForPassage } from 'src/app/core/liturgia/cite-map.logic';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -100,7 +106,7 @@ export interface ShelfColumnView {
   selector: 'app-buscador',
   templateUrl: './buscador.component.html',
   styleUrls: ['./buscador.component.css'],
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
 })
 export class BuscadorComponent implements OnInit, OnDestroy {
   terminos: TermsProcessed = {};
@@ -121,7 +127,15 @@ export class BuscadorComponent implements OnInit, OnDestroy {
   hybridNotice: string | null = null;
   hybridStudyTitle: string | null = null;
   hybridStudyPrompt: string | null = null;
+  hybridStudyPassages: { documentId: string; unitIndex: number }[] = [];
   hybridOriginalQuery: string | null = null;
+  byokIncludeBible = false;
+  byokBusy = false;
+  byokError: string | null = null;
+  byokWarning: string | null = null;
+  byokAbstain = false;
+  byokClaims: ByokClaim[] = [];
+  readonly byokCopyrightWarning = BYOK_COPYRIGHT_POLICY.warning;
   revertCorrections = false;
   private pendingRevert = false;
   private hybridResult: HybridResult | null = null;
@@ -160,6 +174,7 @@ export class BuscadorComponent implements OnInit, OnDestroy {
     private topics: TopicIndexService,
     private shelfIndex: ShelfIndexService,
     private zone: NgZone,
+    private byok: ByokSynthesisService,
   ) {}
 
   ngOnInit(): void {
@@ -330,7 +345,40 @@ export class BuscadorComponent implements OnInit, OnDestroy {
       const pack = buildStudyPackage(result);
       this.hybridStudyTitle = pack.title;
       this.hybridStudyPrompt = pack.prompt;
+      this.hybridStudyPassages = pack.passages.map((row) => ({
+        documentId: row.documentId,
+        unitIndex: row.unitIndex,
+      }));
     }
+  }
+
+  async requestByokSynthesis(): Promise<void> {
+    if (!this.hybridStudyPassages.length || this.byokBusy) return;
+    this.byokBusy = true;
+    this.byokError = null;
+    this.byokAbstain = false;
+    this.byokClaims = [];
+    const result = await this.byok.run(
+      this.hybridOriginalQuery || '',
+      this.hybridStudyPassages,
+      { includeBible: this.byokIncludeBible },
+    );
+    this.byokBusy = false;
+    this.byokWarning = result.warning;
+    this.byokError = result.error;
+    this.byokAbstain = !!result.synthesis?.abstain;
+    this.byokClaims = result.synthesis?.claims || [];
+  }
+
+  openByokClaim(claim: ByokClaim): void {
+    const [documentId, unitRaw] = String(claim.passageId || '').split('#');
+    const id = parseDocumentId(documentId);
+    const unit = parseUnitIndex(Number(unitRaw));
+    if (!id || unit == null) return;
+    this.navigationService.openReading(documentIdKey(id), {
+      unitIndex: unit,
+      stack: 'clear',
+    });
   }
 
   private async openHybridCitation(
@@ -462,6 +510,11 @@ export class BuscadorComponent implements OnInit, OnDestroy {
     this.hybridNotice = null;
     this.hybridStudyTitle = null;
     this.hybridStudyPrompt = null;
+    this.hybridStudyPassages = [];
+    this.byokError = null;
+    this.byokWarning = null;
+    this.byokAbstain = false;
+    this.byokClaims = [];
     this.hybridResult = null;
     this.hybridOriginalQuery = raw;
     this.revertCorrections = this.pendingRevert;

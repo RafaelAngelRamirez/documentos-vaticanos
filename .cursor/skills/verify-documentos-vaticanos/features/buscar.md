@@ -8,6 +8,7 @@ Buscar is the corpus search screen. The pages path is `buscar`. The field's acce
 - `buscar-query` types a word and shows matches or an empty state. The helper's smoke drive only proves the field is present.
 - `buscar-cita` types `Jn 3,16`, `CCE 2270`, `CIC 1055` or `LG 10` and opens that unit offline.
 - `buscar-estudio` types `Analisis sobre abrahm el baustista`. `análisis` is study mode, not a search term. A typo correction is visible and can revert to the original query.
+- `buscar-byok` is optional. The study pack can ask for a BYOK synthesis. Retrieval stays offline. Biblia Pueblo de Dios is excluded unless the reader opts in. Each claim is labeled `Síntesis IA` and opens the local unit.
 
 ## How to get to it (user POV)
 

@@ -29,6 +29,7 @@ npm --prefix frontend run test:sync-journal
 npm --prefix frontend run test:unpack-ship-index
 npm --prefix frontend run test:shelf-search
 npm --prefix frontend run test:hybrid-search
+npm --prefix frontend run test:byok-synthesis
 bash scripts/node-strip-types.sh scripts/search-eval/search-eval.test.js
 DV_SEARCH_EVAL_GATE=1 bash scripts/node-strip-types.sh scripts/search-eval/run.mjs
 node scripts-descarga/corpus_structure_contract.test.js

@@ -8,6 +8,7 @@ Ajustes holds reading preferences, UI language, content language, and notificati
 - `ajustes-locale` is the UI language control `data-testid="ajustes-ui-locale"`.
 - `ajustes-content-locale` is `data-testid="ajustes-content-locale"`.
 - `ajustes-anon` shows `settings.no_session` (`Sin sesión`).
+- `ajustes-byok` is the optional search synthesis key (`data-testid="ajustes-byok-key"`). It is stored on the device, not in the backup.
 
 ## How to get to it (user POV)
 
