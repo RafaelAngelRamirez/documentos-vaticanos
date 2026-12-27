@@ -87,6 +87,7 @@
   "reader.previous": "Previous paragraph",
   "reader.next": "Next paragraph",
   "reader.sleep": "Sleep",
+  "reader.sleep_aria": "Sleep timer",
   "reader.font_size": "Text size",
   "reader.line_height": "Line spacing",
   "reader.line_height_down": "Decrease line spacing",

@@ -38,7 +38,7 @@ export interface NarratorDevicePrefs {
   readCitationPrefix: boolean;
   /**
    * Velocidad de la lectura con el TTS del dispositivo.
-   * Solo 0.75, 1, 1.25 o 1.5 (misma lista que `READ_ALOUD_RATES`).
+   * Solo 0.75, 1, 1.25, 1.5, 1.75 o 2 (misma lista que `READ_ALOUD_RATES`).
    */
   rate: number;
 }
@@ -69,7 +69,16 @@ export function normalizeVoiceByLang(raw: unknown): Record<string, string> {
 
 /** Peldaños de velocidad. Tiene que coincidir con `READ_ALOUD_RATES`. */
 export function normalizeNarratorRate(rate: unknown): number {
-  if (rate === 0.75 || rate === 1 || rate === 1.25 || rate === 1.5) return rate;
+  if (
+    rate === 0.75 ||
+    rate === 1 ||
+    rate === 1.25 ||
+    rate === 1.5 ||
+    rate === 1.75 ||
+    rate === 2
+  ) {
+    return rate;
+  }
   return 1;
 }
 

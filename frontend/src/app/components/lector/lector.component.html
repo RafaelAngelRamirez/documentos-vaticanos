@@ -93,7 +93,7 @@
           [documentKind]="meta?.kind"
           [attr.data-unit]="article.article.index_array"
           [attr.data-idx]="actual_inferior_limit + i"
-          [class.narrando]="narrPlaying && actual_inferior_limit + i === narrIndex"
+          [class.narrando]="narrHighlightOn && actual_inferior_limit + i === narrIndex"
           (citationPreview)="onCitationPreview($event, article)"
         ></app-punto>
       </div>
@@ -177,8 +177,16 @@
     >
       {{ narrVoiceLabel }}
     </button>
-    <!-- 5D: pill adicional solo escritorio (lógica pendiente) -->
-    <button type="button" class="npill only-desktop">{{ t('reader.sleep') }}</button>
+    <button
+      type="button"
+      class="npill"
+      data-narr="sleep"
+      (click)="cycleSleep()"
+      [attr.aria-label]="t('reader.sleep_aria')"
+      [attr.title]="narrSleepTitle"
+    >
+      {{ narrSleepLabel }}
+    </button>
   </div>
 
   <!-- 4A · Popover de selección -->

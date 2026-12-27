@@ -87,6 +87,7 @@
   "reader.previous": "Párrafo anterior",
   "reader.next": "Párrafo siguiente",
   "reader.sleep": "Dormir",
+  "reader.sleep_aria": "Temporizador de sueño",
   "reader.font_size": "Tamaño del texto",
   "reader.line_height": "Interlineado",
   "reader.line_height_down": "Reducir interlineado",

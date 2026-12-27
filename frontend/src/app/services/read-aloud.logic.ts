@@ -8,7 +8,7 @@
  * la sesión de medios que la acompaña está en `read-aloud-media.logic.ts`.
  */
 
-export const READ_ALOUD_RATES = [0.75, 1, 1.25, 1.5] as const;
+export const READ_ALOUD_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2] as const;
 
 export type ReadAloudRate = (typeof READ_ALOUD_RATES)[number];
 

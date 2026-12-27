@@ -9,7 +9,14 @@
  * - Detect structural titles/sections and prepare calmer, clearer spoken form.
  * - Never invent theology; never join internal lowercase.period.lowercase
  *   (que.dista / es.decir / art.cit stay intact).
+ * - Spanish TTS dictionary (`speech-dict.logic`) runs after this cleanup
+ *   and only on the spoken string. Other languages skip it.
  */
+
+import {
+  expandSpeechDictionary,
+  type SpeechDictVariant,
+} from './speech-dict.logic';
 
 /** Placeholder written by ocr-abc garbage exclusion — must not be spoken. */
 export const OCR_OMIT_PLACEHOLDER =
@@ -445,7 +452,11 @@ export function prepareHeadingSpeakText(raw: string): string {
  */
 export function prepareSpeechText(
   raw: string,
-  opts?: { consecutivo?: string | null },
+  opts?: {
+    consecutivo?: string | null;
+    lang?: string | null;
+    dictVariant?: SpeechDictVariant | null;
+  },
 ): SpeechPrepResult {
   const original = String(raw ?? '').trim();
   if (!original) {
@@ -473,7 +484,7 @@ export function prepareSpeechText(
   }
 
   if (isStructuralHeading(original, opts)) {
-    const text = prepareHeadingSpeakText(original);
+    const text = speakableDictionary(prepareHeadingSpeakText(original), opts);
     const level = headingLevel(original, opts);
     if (!text) {
       return {
@@ -495,12 +506,23 @@ export function prepareSpeechText(
   }
 
   return {
-    text: normalized,
+    text: speakableDictionary(normalized, opts),
     skip: false,
     reason: null,
     kind: 'body',
     headingLevel: 0,
   };
+}
+
+function speakableDictionary(
+  text: string,
+  opts?: { lang?: string | null; dictVariant?: SpeechDictVariant | null },
+): string {
+  if (!opts?.lang) return text;
+  return expandSpeechDictionary(text, {
+    lang: opts.lang,
+    variant: opts.dictVariant,
+  });
 }
 
 /**
@@ -510,12 +532,15 @@ export function prepareSpeechText(
 export function nextSpeakableIndex(
   units: unknown[],
   from: number,
+  opts?: { lang?: string | null; dictVariant?: SpeechDictVariant | null },
 ): { index: number; prep: SpeechPrepResult } | null {
   if (!Array.isArray(units) || from >= units.length) return null;
   for (let i = Math.max(0, from); i < units.length; i++) {
     const fields = extractUnitFields(units[i]);
     const prep = prepareSpeechText(fields.raw, {
       consecutivo: fields.consecutivo,
+      lang: opts?.lang,
+      dictVariant: opts?.dictVariant,
     });
     if (!prep.skip && prep.text) {
       return { index: i, prep };
@@ -531,6 +556,7 @@ export function nextSpeakableIndex(
 export function previousSpeakableIndex(
   units: unknown[],
   from: number,
+  opts?: { lang?: string | null; dictVariant?: SpeechDictVariant | null },
 ): { index: number; prep: SpeechPrepResult } | null {
   if (!Array.isArray(units) || units.length === 0) return null;
   if (!Number.isInteger(from) || from < 0) return null;
@@ -539,6 +565,8 @@ export function previousSpeakableIndex(
     const fields = extractUnitFields(units[i]);
     const prep = prepareSpeechText(fields.raw, {
       consecutivo: fields.consecutivo,
+      lang: opts?.lang,
+      dictVariant: opts?.dictVariant,
     });
     if (!prep.skip && prep.text) {
       return { index: i, prep };
