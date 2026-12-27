@@ -89,11 +89,20 @@ async function main() {
   section('rate');
   assert.strictEqual(aloud.nextReadAloudRate(1), 1.25);
   assert.strictEqual(aloud.nextReadAloudRate(1.25), 1.5);
-  assert.strictEqual(aloud.nextReadAloudRate(1.5), 0.75);
+  assert.strictEqual(aloud.nextReadAloudRate(1.5), 1.75);
+  assert.strictEqual(aloud.nextReadAloudRate(1.75), 2);
+  assert.strictEqual(aloud.nextReadAloudRate(2), 0.75);
   assert.strictEqual(aloud.nextReadAloudRate(0.75), 1);
   assert.strictEqual(aloud.normalizeReadAloudRate(9), 1);
+  assert.strictEqual(aloud.normalizeReadAloudRate(1.5), 1.5);
+  assert.strictEqual(aloud.normalizeReadAloudRate(1.75), 1.75);
+  assert.strictEqual(aloud.normalizeReadAloudRate(2), 2);
   assert.strictEqual(aloud.utteranceRate(1, 'heading', 0.82), 0.82);
   assert.strictEqual(aloud.utteranceRate(1.5, 'body', 0.82), 1.5);
+  assert.strictEqual(aloud.utteranceRate(2, 'body', 1), 2);
+  assert.strictEqual(aloud.utteranceRate(2, 'heading', 0.82), 1.64);
+  assert.ok(aloud.utteranceRate(0.75, 'heading', 0.82) >= 0.5);
+  assert.ok(aloud.utteranceRate(2, 'body', 1) <= 2);
   const whilePlaying = aloud.changeReadAloudRate({
     phase: 'playing',
     rate: 1,
@@ -110,7 +119,7 @@ async function main() {
 
   assert.deepStrictEqual(
     [...aloud.READ_ALOUD_RATES],
-    [0.75, 1, 1.25, 1.5],
+    [0.75, 1, 1.25, 1.5, 1.75, 2],
   );
   for (const rate of aloud.READ_ALOUD_RATES) {
     assert.strictEqual(prefs.normalizeNarratorRate(rate), rate);
@@ -127,10 +136,15 @@ async function main() {
       voiceId: null,
       xaiApiKey: null,
       readCitationPrefix: true,
-      rate: 1.5,
+      rate: 2,
     }),
   );
-  assert.strictEqual(round.rate, 1.5);
+  assert.strictEqual(round.rate, 2);
+  assert.strictEqual(
+    prefs.parseNarratorDevicePrefs(JSON.stringify({ rate: 1.5 })).rate,
+    1.5,
+    'saved 1.5 stays',
+  );
   const backup = prefs.narratorPrefsForBackup({
     grokEnabled: true,
     voiceId: 'es-ES#0',

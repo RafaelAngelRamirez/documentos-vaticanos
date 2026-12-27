@@ -1,0 +1,10 @@
+feature buscar-capa1
+viewport 390x844
+cite Jn 3,16 http://127.0.0.1:4219/leyendo/bible-pueblo-de-dios-es/u/30680
+cite CCE 2270 http://127.0.0.1:4219/leyendo/cic-es/u/4080
+cite CIC 1055 http://127.0.0.1:4219/leyendo/cdc-es/u/1050
+cite LG 10 http://127.0.0.1:4219/leyendo/lg-es/u/9
+study notice Modo estudio: «análisis» no es término de búsqueda. Se corrigió «abrahm» → «abraham», «baustista» → «bautista». Puedes volver a la consulta original. Volver a la consulta original
+study groups ESTUDIO: ABRAHM EL BAUSTISTA | EN COMÚN | ABRAHAM | JUAN EL BAUTISTA
+typo revert ok
+multi groups EN COMÚN | ABRAHAM | MOISÉS

@@ -66,7 +66,16 @@ function isGrokVoice(
 
 /** Mismos peldaños que `normalizeNarratorRate`. Fuera de la lista, 1. */
 export function deviceSpeechRate(rate: unknown): number {
-  if (rate === 0.75 || rate === 1 || rate === 1.25 || rate === 1.5) return rate;
+  if (
+    rate === 0.75 ||
+    rate === 1 ||
+    rate === 1.25 ||
+    rate === 1.5 ||
+    rate === 1.75 ||
+    rate === 2
+  ) {
+    return rate;
+  }
   return 1;
 }
 

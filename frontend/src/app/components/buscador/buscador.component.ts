@@ -4,6 +4,7 @@ import { catchError, map, switchMap, take } from 'rxjs/operators';
 import { BuscadorService, TermsProcessed } from './buscador.service';
 import { IndiceDocumentos as DocumentoDatos } from 'src/app/core/corpus/corpus.models';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ArticleInfo } from '../punto/punto/punto.component';
 import { displayBody } from 'src/app/core/text/strip-shown-number.logic';
 import { stripDiacritics } from 'src/app/core/text/strip-diacritics.js';
@@ -37,6 +38,24 @@ import {
   type TopicPackQueryLike,
 } from 'src/app/core/search/topic-query.logic';
 import { ShelfIndexService } from 'src/app/core/search/shelf-index.service';
+import {
+  parseHybridQuery,
+  searchHybrid,
+  buildStudyPackage,
+  type HybridQuery,
+  type HybridResult,
+} from 'src/app/core/search/hybrid-search.logic';
+import {
+  bookSlugForCode,
+  parseBibleCites,
+} from 'src/app/core/liturgia/bible-cite.logic';
+import { ByokSynthesisService } from 'src/app/core/search/byok-synthesis.service';
+import {
+  BYOK_COPYRIGHT_POLICY,
+  type ByokClaim,
+} from 'src/app/core/search/byok-synthesis.logic';
+import { unitIndexesForPassage } from 'src/app/core/liturgia/cite-map.logic';
+import { firstValueFrom } from 'rxjs';
 import {
   SHELF_STORAGE_KEY,
   SHELF_OPEN_DOCS,
@@ -87,7 +106,7 @@ export interface ShelfColumnView {
   selector: 'app-buscador',
   templateUrl: './buscador.component.html',
   styleUrls: ['./buscador.component.css'],
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
 })
 export class BuscadorComponent implements OnInit, OnDestroy {
   terminos: TermsProcessed = {};
@@ -105,6 +124,21 @@ export class BuscadorComponent implements OnInit, OnDestroy {
 
   loading_docs = false;
   load_error: string | null = null;
+  hybridNotice: string | null = null;
+  hybridStudyTitle: string | null = null;
+  hybridStudyPrompt: string | null = null;
+  hybridStudyPassages: { documentId: string; unitIndex: number }[] = [];
+  hybridOriginalQuery: string | null = null;
+  byokIncludeBible = false;
+  byokBusy = false;
+  byokError: string | null = null;
+  byokWarning: string | null = null;
+  byokAbstain = false;
+  byokClaims: ByokClaim[] = [];
+  readonly byokCopyrightWarning = BYOK_COPYRIGHT_POLICY.warning;
+  revertCorrections = false;
+  private pendingRevert = false;
+  private hybridResult: HybridResult | null = null;
   /**
    * Opt-in: search all manifest locales (heavier). Default false = contentLocale only.
    */
@@ -140,6 +174,7 @@ export class BuscadorComponent implements OnInit, OnDestroy {
     private topics: TopicIndexService,
     private shelfIndex: ShelfIndexService,
     private zone: NgZone,
+    private byok: ByokSynthesisService,
   ) {}
 
   ngOnInit(): void {
@@ -282,6 +317,151 @@ export class BuscadorComponent implements OnInit, OnDestroy {
     this.paintShelves(this.searchGen);
   }
 
+  revertHybridQuery(): void {
+    this.pendingRevert = true;
+    const original = this.hybridOriginalQuery;
+    if (original) this.busadorService.buscar(original);
+  }
+
+  private applyHybridLayer(packages: ShelfPackage[], myGen: number): void {
+    if (myGen !== this.searchGen) return;
+    const raw = this.hybridOriginalQuery || '';
+    if (!raw || !packages.length) return;
+    const result = searchHybrid(raw, {
+      packages,
+      locale: this.shelfLocale,
+      shelves: this.enabledShelfIds,
+      revertCorrections: this.revertCorrections,
+    });
+    this.hybridResult = result;
+    this.hybridNotice = result.notice;
+    if (result.searchTerms.length) {
+      this.shelfQueryParts = expandQueryTerms(
+        result.searchTerms,
+        this.shelfLocale,
+      );
+    }
+    if (result.studyMode) {
+      const pack = buildStudyPackage(result);
+      this.hybridStudyTitle = pack.title;
+      this.hybridStudyPrompt = pack.prompt;
+      this.hybridStudyPassages = pack.passages.map((row) => ({
+        documentId: row.documentId,
+        unitIndex: row.unitIndex,
+      }));
+    }
+  }
+
+  async requestByokSynthesis(): Promise<void> {
+    if (!this.hybridStudyPassages.length || this.byokBusy) return;
+    this.byokBusy = true;
+    this.byokError = null;
+    this.byokAbstain = false;
+    this.byokClaims = [];
+    const result = await this.byok.run(
+      this.hybridOriginalQuery || '',
+      this.hybridStudyPassages,
+      { includeBible: this.byokIncludeBible },
+    );
+    this.byokBusy = false;
+    this.byokWarning = result.warning;
+    this.byokError = result.error;
+    this.byokAbstain = !!result.synthesis?.abstain;
+    this.byokClaims = result.synthesis?.claims || [];
+  }
+
+  openByokClaim(claim: ByokClaim): void {
+    const [documentId, unitRaw] = String(claim.passageId || '').split('#');
+    const id = parseDocumentId(documentId);
+    const unit = parseUnitIndex(Number(unitRaw));
+    if (!id || unit == null) return;
+    this.navigationService.openReading(documentIdKey(id), {
+      unitIndex: unit,
+      stack: 'clear',
+    });
+  }
+
+  private async openHybridCitation(
+    preview: HybridQuery,
+    myGen: number,
+  ): Promise<void> {
+    const cite = preview.citation;
+    if (!cite) return;
+    this.loading_docs = true;
+    try {
+      let unitIndex = cite.unitIndex;
+      if (cite.documentId === 'bible-pueblo-de-dios-es') {
+        const map = await firstValueFrom(
+          this.corpus.ensureCiteMap(cite.documentId),
+        );
+        const passages = parseBibleCites(cite.raw);
+        const indexes =
+          map && passages?.[0] ? unitIndexesForPassage(map, passages[0]) : [];
+        unitIndex = indexes[0] ?? null;
+        if (unitIndex == null) {
+          unitIndex = await this.bibleUnitFromBody(cite.raw);
+        }
+      } else {
+        const numbered = cite.label.match(/(\d+)\s*$/);
+        const n = numbered ? Number(numbered[1]) : NaN;
+        if (Number.isInteger(n)) {
+          const indexed = await firstValueFrom(
+            this.corpus.ensureIndex(cite.documentId),
+          );
+          const points = indexed?.indice?.indice_por_punto || {};
+          for (const [idx, point] of Object.entries(points)) {
+            if (Number(point) === n) {
+              unitIndex = Number(idx);
+              break;
+            }
+          }
+        }
+      }
+      if (myGen !== this.searchGen) return;
+      this.loading_docs = false;
+      if (unitIndex == null) {
+        this.load_error = `No está en el corpus local: ${cite.label}`;
+        return;
+      }
+      const id = parseDocumentId(cite.documentId);
+      const unit = parseUnitIndex(unitIndex);
+      if (!id || unit == null) return;
+      this.navigationService.openReading(documentIdKey(id), {
+        unitIndex: unit,
+        stack: 'clear',
+      });
+    } catch (err) {
+      if (myGen !== this.searchGen) return;
+      this.loading_docs = false;
+      this.load_error =
+        err instanceof Error ? err.message : 'No se pudo abrir la cita.';
+    }
+  }
+
+  /** Paquete sin cite-map: el cuerpo todavía trae `biblia`. */
+  private async bibleUnitFromBody(raw: string): Promise<number | null> {
+    const passages = parseBibleCites(raw);
+    const passage = passages?.[0];
+    const span = passage?.spans[0];
+    const slug = passage ? bookSlugForCode(passage.code) : null;
+    if (!slug || !span || span.start == null) return null;
+    const loaded = await firstValueFrom(
+      this.corpus.ensureLoaded('bible-pueblo-de-dios-es'),
+    );
+    const units = loaded?.documento || [];
+    for (let i = 0; i < units.length; i++) {
+      const bib = units[i]?.biblia;
+      if (
+        bib?.libro === slug &&
+        String(bib.capitulo ?? '') === String(span.chapter) &&
+        Number(bib.versiculo) === span.start
+      ) {
+        return i;
+      }
+    }
+    return null;
+  }
+
   searchAlternative(term: string): void {
     const control = this.busadorService.global_control_search_input;
     if (control) control.setValue(term, { emitEvent: false });
@@ -327,6 +507,18 @@ export class BuscadorComponent implements OnInit, OnDestroy {
         ...(terminos.terminos ?? []),
         ...(terminos.puntos ?? []).map((p) => `.${p}`),
       ].join(', ');
+    this.hybridNotice = null;
+    this.hybridStudyTitle = null;
+    this.hybridStudyPrompt = null;
+    this.hybridStudyPassages = [];
+    this.byokError = null;
+    this.byokWarning = null;
+    this.byokAbstain = false;
+    this.byokClaims = [];
+    this.hybridResult = null;
+    this.hybridOriginalQuery = raw;
+    this.revertCorrections = this.pendingRevert;
+    this.pendingRevert = false;
     const topicQ = parseTopicQuery(raw, {
       mode: terminos.mode,
       slug: terminos.topicSlug,
@@ -357,6 +549,37 @@ export class BuscadorComponent implements OnInit, OnDestroy {
         : parseSearchInput(lexicalSource);
 
     this.docs_resultados = [];
+    const localeEarly = this.readerPrefs.resolveContentLocale();
+    if (!isTopicMode) {
+      const preview = parseHybridQuery(raw, {
+        packages: this.shelfPackages,
+        locale: localeEarly,
+        revertCorrections: this.revertCorrections,
+      });
+      if (preview.citation) {
+        const myGen = ++this.searchGen;
+        this.loading_docs = true;
+        this.load_error = null;
+        if (preview.studyMode) {
+          this.hybridNotice =
+            'Modo estudio: «análisis» no es término de búsqueda.';
+        }
+        void this.openHybridCitation(preview, myGen);
+        return;
+      }
+      if (preview.studyMode && preview.searchText) {
+        const rest = parseSearchInput(preview.searchText);
+        if ((rest.contentTerms?.length ?? 0) > 0) {
+          parsed.phrases = rest.phrases;
+          parsed.contentTerms = rest.contentTerms;
+          parsed.points = rest.points;
+          parsed.empty = rest.empty;
+        }
+        this.hybridNotice =
+          'Modo estudio: «análisis» no es término de búsqueda.';
+      }
+    }
+
     if (parsed.empty && !isTopicMode) {
       this.searchGen++;
       this.loading_docs = false;
@@ -954,6 +1177,7 @@ export class BuscadorComponent implements OnInit, OnDestroy {
           const paintPackages = (packages: ShelfPackage[]) => {
             if (myGen !== this.searchGen) return;
             this.shelfPackages = packages;
+            this.applyHybridLayer(packages, myGen);
             this.paintShelves(myGen);
           };
           this.sub.add(
@@ -1035,7 +1259,11 @@ export class BuscadorComponent implements OnInit, OnDestroy {
       maxDocsPerShelf: this.shelfDocCap,
       maxUnitsPerDoc: Math.max(SHELF_OPEN_UNITS, widest * 2),
     });
-    const missing = open.filter((hit) => {
+    const hybridOpen = (this.hybridResult?.hits || []).slice(0, 24).map((hit) => ({
+      documentId: hit.documentId,
+      unitIndex: hit.unitIndex,
+    }));
+    const missing = [...open, ...hybridOpen].filter((hit) => {
       const key = `${hit.documentId}:${hit.unitIndex}`;
       if (this.shelfTexts.has(key) || this.triedUnits.has(key)) return false;
       return !this.openingDocs.has(hit.documentId);
@@ -1146,11 +1374,27 @@ export class BuscadorComponent implements OnInit, OnDestroy {
   ): void {
     if (myGen !== this.searchGen) return;
     this.loading_docs = false;
+    if (this.hybridResult?.groups[0]?.id === 'interseccion') {
+      this.paintHybridGroups(myGen);
+      return;
+    }
     const scored = scoreCandidates(
       candidates,
       this.shelfPackages,
       this.shelfTexts,
     );
+    const hybridScore = new Map(
+      (this.hybridResult?.hits || []).map((hit) => [
+        `${hit.documentId}:${hit.unitIndex}`,
+        hit.score,
+      ]),
+    );
+    if (hybridScore.size) {
+      for (const hit of scored) {
+        const hybrid = hybridScore.get(`${hit.documentId}:${hit.unitIndex}`);
+        if (hybrid != null) hit.score = hybrid;
+      }
+    }
     const ranked = rankShelves(scored, {
       shelves,
       maxPerDoc: 2,
@@ -1190,6 +1434,42 @@ export class BuscadorComponent implements OnInit, OnDestroy {
         rows,
         more:
           (column?.available || 0) > rows.length || loaded < candDocs.size,
+      });
+    }
+    this.shelfColumns = columns;
+    this.rows = columns.flatMap((column) => column.rows);
+    this.docs_resultados = columns.flatMap((column) =>
+      column.rows.map((row) => row.resultado),
+    );
+  }
+
+  private paintHybridGroups(myGen: number): void {
+    if (myGen !== this.searchGen || !this.hybridResult) return;
+    const columns: ShelfColumnView[] = [];
+    for (const group of this.hybridResult.groups) {
+      const cap = this.shelfVisibleCap[group.id] || 3;
+      const rows: SearchRow[] = [];
+      for (const hit of group.hits.slice(0, cap)) {
+        const row = this.rowFromShelfHit({
+          documentId: hit.documentId,
+          unitIndex: hit.unitIndex,
+          shelf: group.id,
+          official: true,
+          ai: false,
+          toc: false,
+          score: hit.score,
+          via: hit.via === 'lema' ? 'lema' : 'palabra',
+          matchedTerms: this.hybridResult.searchTerms,
+        });
+        if (row) rows.push(row);
+      }
+      columns.push({
+        id: group.id,
+        label: group.label,
+        empty: 'No hay pasajes en este grupo.',
+        alternatives: [],
+        rows,
+        more: group.hits.length > rows.length,
       });
     }
     this.shelfColumns = columns;

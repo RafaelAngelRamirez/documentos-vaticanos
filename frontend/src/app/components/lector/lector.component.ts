@@ -115,6 +115,24 @@ import {
   type ReadAloudPhase,
 } from 'src/app/services/read-aloud.logic';
 import { planTrackStep } from 'src/app/services/read-aloud-media.logic';
+import {
+  nextSleepMode,
+  sleepDurationMs,
+  sleepFireIsCurrent,
+  sleepPauseAfterUtterance,
+  sleepPillLabel,
+  type ReadAloudSleepMode,
+} from 'src/app/services/read-aloud-sleep.logic';
+import {
+  followAfterScroll,
+  followAfterTransport,
+  initialFollowScroll,
+  sentenceHighlightAllowed,
+  sentenceIndexAtChar,
+  shouldAutoScroll,
+  splitSpeechSentences,
+  type FollowScrollState,
+} from 'src/app/services/read-aloud-follow.logic';
 import { pickSavedDeviceVoice } from 'src/app/services/narrator-device.logic';
 import { coverNavCommandsForDocumentId } from 'src/app/core/santoral/santoral-units.logic';
 import {
@@ -242,7 +260,14 @@ export class LectorComponent implements OnInit, OnDestroy {
   narrRate = 1;
   narrIndex = 0;
   /** idle: play desde el párrafo visible. paused: retomar `narrIndex`. */
-  private narrPhase: ReadAloudPhase = 'idle';
+  narrPhase: ReadAloudPhase = 'idle';
+  narrSleepMode: ReadAloudSleepMode = 'off';
+  private sleepTimer: ReturnType<typeof setTimeout> | null = null;
+  private sleepTimerId = 0;
+  private followScroll: FollowScrollState = initialFollowScroll();
+  private narrProgrammaticScroll = false;
+  private narrProgrammaticTimer: ReturnType<typeof setTimeout> | null = null;
+  private narrHighlightTimer: ReturnType<typeof setInterval> | null = null;
 
   /** Voces del TTS del dispositivo para el idioma del documento. */
   narrVoices: NarratorVoice[] = [];
@@ -303,6 +328,7 @@ export class LectorComponent implements OnInit, OnDestroy {
       if (!this.jumpGuardsBars) this.growBurst = 0;
       this.updateBarsVisibility();
       this.updateVisibleUnit();
+      this.noteNarrManualScroll();
     });
   };
 
@@ -501,6 +527,8 @@ export class LectorComponent implements OnInit, OnDestroy {
     this.unregisterBack?.();
     this.unregisterBack = null;
     this.stopNarrator();
+    this.clearSleepTimer();
+    this.stopNarrHighlight();
     this.narrator.releaseReadAloudSession();
     this.loadSub?.unsubscribe();
     this.loadSub = null;
@@ -907,6 +935,8 @@ export class LectorComponent implements OnInit, OnDestroy {
     }
     this.narrator.holdWebMedia();
     this.narrPhase = 'playing';
+    this.followScroll = followAfterTransport();
+    this.armSleepTimer();
     this.narrator.syncReadAloudMedia({
       title: this.documentTitle,
       phase: 'playing',
@@ -928,13 +958,16 @@ export class LectorComponent implements OnInit, OnDestroy {
       unitCount: doc.length,
     });
     if (!step) return;
+    const speakOpts = this.speechPrepOpts();
     const hit =
       direction === 'next'
-        ? nextSpeakableIndex(doc as unknown[], step.fromIndex)
-        : previousSpeakableIndex(doc as unknown[], step.fromIndex);
+        ? nextSpeakableIndex(doc as unknown[], step.fromIndex, speakOpts)
+        : previousSpeakableIndex(doc as unknown[], step.fromIndex, speakOpts);
     if (!hit) return;
     this.narrator.holdWebMedia();
     this.narrPhase = 'playing';
+    this.followScroll = followAfterTransport();
+    this.armSleepTimer();
     this.narrator.syncReadAloudMedia({
       title: this.documentTitle,
       phase: 'playing',
@@ -971,11 +1004,33 @@ export class LectorComponent implements OnInit, OnDestroy {
     if (decision.action !== 'speak') return;
     this.narrator.holdWebMedia();
     this.narrPhase = 'playing';
+    this.followScroll = followAfterTransport();
+    this.armSleepTimer();
     this.narrator.syncReadAloudMedia({
       title: this.documentTitle,
       phase: 'playing',
     });
     void this.startNarratorFrom(decision.fromIndex);
+  }
+
+  cycleSleep(): void {
+    this.narrSleepMode = nextSleepMode(this.narrSleepMode);
+    if (this.narrPhase === 'playing') this.armSleepTimer();
+    else this.clearSleepTimer();
+  }
+
+  get narrSleepLabel(): string {
+    return sleepPillLabel(this.narrSleepMode, this.t('reader.sleep'));
+  }
+
+  get narrSleepTitle(): string {
+    if (this.narrSleepMode === 'off') return this.t('reader.sleep');
+    if (this.narrSleepMode === 'paragraph') return this.t('reader.sleep_aria');
+    return `${this.narrSleepMode} min`;
+  }
+
+  get narrHighlightOn(): boolean {
+    return this.narrPhase === 'playing' || this.narrPhase === 'paused';
   }
 
   cycleRate(): void {
@@ -1038,7 +1093,7 @@ export class LectorComponent implements OnInit, OnDestroy {
     const doc = this.document?.documento;
     const hit =
       doc && this.narrIndex >= 0
-        ? nextSpeakableIndex(doc as unknown[], this.narrIndex)
+        ? nextSpeakableIndex(doc as unknown[], this.narrIndex, this.speechPrepOpts())
         : null;
     return utteranceRate(this.narrRate, hit?.prep.kind, hit?.prep.rateScale);
   }
@@ -1089,6 +1144,8 @@ export class LectorComponent implements OnInit, OnDestroy {
     }
     if (generation !== this.narrStartGen || this.narrPhase !== 'playing') return;
     this.narrIndex = index;
+    this.followScroll = followAfterTransport();
+    this.armSleepTimer();
     this.speakFrom(this.narrIndex);
   }
 
@@ -1097,7 +1154,7 @@ export class LectorComponent implements OnInit, OnDestroy {
     const screenOff = this.screenOff();
     const hit =
       doc && index >= 0
-        ? nextSpeakableIndex(doc as unknown[], index)
+        ? nextSpeakableIndex(doc as unknown[], index, this.speechPrepOpts())
         : null;
     const step = planSpeak({
       speakableIndex: hit?.index ?? null,
@@ -1110,6 +1167,8 @@ export class LectorComponent implements OnInit, OnDestroy {
     if (!doc || step.action === 'stop') {
       this.narrPhase = 'idle';
       this.narrPlaying = false;
+      this.clearSleepTimer();
+      this.stopNarrHighlight();
       if (doc) this.clearReadAloudCheckpoint();
       void this.narracionFg.stop();
       this.narrator.syncReadAloudMedia({
@@ -1145,7 +1204,16 @@ export class LectorComponent implements OnInit, OnDestroy {
     } else {
       void this.narracionFg.stop();
     }
-    if (step.follow) this.ensureNarrVisible(step.index);
+    if (
+      shouldAutoScroll({
+        follow: this.followScroll.follow,
+        planFollow: step.follow,
+        screenOff,
+      })
+    ) {
+      this.ensureNarrVisible(step.index);
+    }
+    this.startNarrHighlight();
     if (screenOff) this.persistProgress(step.index);
     this.narrator.syncReadAloudMedia({
       title: this.documentTitle,
@@ -1173,6 +1241,16 @@ export class LectorComponent implements OnInit, OnDestroy {
             screenOff: this.screenOff(),
           });
           if (!next.advance) return;
+          if (
+            sleepPauseAfterUtterance({
+              mode: this.narrSleepMode,
+              finished,
+              phase: this.narrPhase,
+            })
+          ) {
+            this.zone.run(() => this.pauseNarrator());
+            return;
+          }
           const go = () => {
             this.narrIndex = next.unitIndex;
             if (next.persist) this.persistProgress(next.unitIndex);
@@ -1212,7 +1290,9 @@ export class LectorComponent implements OnInit, OnDestroy {
     }
     setTimeout(() => {
       const el = document.querySelector(`app-punto[data-idx="${index}"]`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!el) return;
+      this.markNarrProgrammaticScroll();
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 50);
   }
 
@@ -1220,6 +1300,8 @@ export class LectorComponent implements OnInit, OnDestroy {
     this.narrStartGen++;
     this.narrPhase = 'paused';
     this.narrPlaying = false;
+    this.clearSleepTimer();
+    this.stopNarrHighlight();
     this.rememberReadAloudCheckpoint('paused', this.narrIndex);
     void this.narrator.cancel();
     void this.narracionFg.stop();
@@ -1232,6 +1314,8 @@ export class LectorComponent implements OnInit, OnDestroy {
   /** Corta el audio. Si estaba sonando, el checkpoint queda en pausa para retomar. */
   private stopNarrator(): void {
     this.narrStartGen++;
+    this.clearSleepTimer();
+    this.stopNarrHighlight();
     if (this.narrPhase === 'playing') {
       this.narrPhase = 'paused';
       this.narrPlaying = false;
@@ -1362,6 +1446,180 @@ export class LectorComponent implements OnInit, OnDestroy {
     return speechLangForDocumentLocale(
       this.meta?.locale ?? this.document?.locale,
     );
+  }
+
+  private speechPrepOpts(): { lang: string } {
+    return { lang: this.speechLang() };
+  }
+
+  private armSleepTimer(): void {
+    this.clearSleepTimer();
+    const ms = sleepDurationMs(this.narrSleepMode);
+    if (ms == null || this.narrPhase !== 'playing') return;
+    const id = ++this.sleepTimerId;
+    this.sleepTimer = setTimeout(() => {
+      this.sleepTimer = null;
+      if (
+        !sleepFireIsCurrent({
+          liveId: this.sleepTimerId,
+          firedId: id,
+          mode: this.narrSleepMode,
+          phase: this.narrPhase,
+        })
+      ) {
+        return;
+      }
+      this.zone.run(() => this.pauseNarrator());
+    }, ms);
+  }
+
+  private clearSleepTimer(): void {
+    this.sleepTimerId++;
+    if (this.sleepTimer) {
+      clearTimeout(this.sleepTimer);
+      this.sleepTimer = null;
+    }
+  }
+
+  private markNarrProgrammaticScroll(): void {
+    this.narrProgrammaticScroll = true;
+    if (this.narrProgrammaticTimer) clearTimeout(this.narrProgrammaticTimer);
+    this.narrProgrammaticTimer = setTimeout(() => {
+      this.narrProgrammaticTimer = null;
+      this.narrProgrammaticScroll = false;
+    }, 450);
+  }
+
+  private noteNarrManualScroll(): void {
+    if (this.narrPhase !== 'playing' && this.narrPhase !== 'paused') return;
+    this.followScroll = followAfterScroll({
+      state: this.followScroll,
+      fromNarrator: this.narrProgrammaticScroll,
+      activeVisible: this.narrUnitVisible(this.narrIndex),
+    });
+  }
+
+  private narrUnitVisible(index: number): boolean {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return false;
+    }
+    const el = document.querySelector(`app-punto[data-idx="${index}"]`);
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const height = window.innerHeight || 0;
+    return rect.bottom > 0 && rect.top < height;
+  }
+
+  private startNarrHighlight(): void {
+    this.stopNarrHighlight();
+    ensureNarrSentenceHighlightStyle();
+    this.paintNarrSentence();
+    if (typeof setInterval !== 'function') return;
+    this.narrHighlightTimer = setInterval(() => this.paintNarrSentence(), 240);
+  }
+
+  private stopNarrHighlight(): void {
+    if (this.narrHighlightTimer) {
+      clearInterval(this.narrHighlightTimer);
+      this.narrHighlightTimer = null;
+    }
+    this.clearNarrSentenceHighlight();
+  }
+
+  private paintNarrSentence(): void {
+    if (this.narrPhase !== 'playing' || this.screenOff()) {
+      this.clearNarrSentenceHighlight();
+      return;
+    }
+    const highlights = narrHighlightRegistry();
+    if (!highlights) return;
+    const host = document.querySelector(
+      `app-punto[data-idx="${this.narrIndex}"]`,
+    );
+    if (!host) {
+      this.clearNarrSentenceHighlight();
+      return;
+    }
+    const visual = (host.textContent || '').replace(/\s+/g, ' ').trim();
+    const sentences = splitSpeechSentences(visual);
+    if (!sentenceHighlightAllowed(sentences, visual.length)) {
+      this.clearNarrSentenceHighlight();
+      return;
+    }
+    const spoken = this.narrator.speakLiveText();
+    const cursor = this.narrator.speakCursor();
+    const ratio =
+      spoken.length > 0 ? Math.min(1, Math.max(0, cursor / spoken.length)) : 0;
+    const visualIndex = Math.floor(ratio * visual.length);
+    const sentence = sentences[sentenceIndexAtChar(sentences, visualIndex)];
+    const range = this.rangeForSentence(host, sentence.text);
+    if (!range) {
+      this.clearNarrSentenceHighlight();
+      return;
+    }
+    const HighlightCtor = narrHighlightCtor();
+    if (!HighlightCtor) return;
+    highlights.set('dv-narr-sentence', new HighlightCtor(range));
+  }
+
+  private rangeForSentence(host: Element, sentence: string): Range | null {
+    const needle = sentence.replace(/\s+/g, ' ').trim();
+    if (!needle) return null;
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    let joined = '';
+    let node: Node | null;
+    while ((node = walker.nextNode())) {
+      nodes.push(node as Text);
+      joined += node.textContent || '';
+    }
+    const flat = joined.replace(/\s+/g, ' ');
+    const at = flat.indexOf(needle);
+    if (at < 0) return null;
+    const start = this.pointInTextNodes(nodes, at);
+    const end = this.pointInTextNodes(nodes, at + needle.length);
+    if (!start || !end) return null;
+    const range = document.createRange();
+    range.setStart(start.node, start.offset);
+    range.setEnd(end.node, end.offset);
+    return range;
+  }
+
+  private pointInTextNodes(
+    nodes: Text[],
+    flatIndex: number,
+  ): { node: Text; offset: number } | null {
+    let seen = 0;
+    let lastSpace = false;
+    for (const node of nodes) {
+      const raw = node.textContent || '';
+      for (let i = 0; i < raw.length; i++) {
+        const space = /\s/.test(raw.charAt(i));
+        if (space) {
+          if (lastSpace) continue;
+          if (seen === flatIndex) return { node, offset: i };
+          seen++;
+          lastSpace = true;
+          continue;
+        }
+        lastSpace = false;
+        if (seen === flatIndex) return { node, offset: i };
+        seen++;
+      }
+    }
+    const last = nodes[nodes.length - 1];
+    if (last && flatIndex >= seen) {
+      return { node: last, offset: (last.textContent || '').length };
+    }
+    return null;
+  }
+
+  private clearNarrSentenceHighlight(): void {
+    try {
+      narrHighlightRegistry()?.delete('dv-narr-sentence');
+    } catch {
+      /* Highlight API ausente */
+    }
   }
 
   get canLoadBefore(): boolean {
@@ -2304,4 +2562,41 @@ export class LectorComponent implements OnInit, OnDestroy {
         return { article, terms_pure: [] } as ArticleInfo;
       });
   }
+}
+
+/** Angular descarta `::highlight()` en la hoja. El estilo se inyecta una vez. */
+function ensureNarrSentenceHighlightStyle(): void {
+  if (typeof document === 'undefined') return;
+  if (document.getElementById('dv-narr-sentence-style')) return;
+  const style = document.createElement('style');
+  style.id = 'dv-narr-sentence-style';
+  style.textContent =
+    '::highlight(dv-narr-sentence){background:color-mix(in srgb, var(--reader-highlight, #ffe566) 42%, transparent)}';
+  document.head.appendChild(style);
+}
+
+function narrHighlightRegistry(): {
+  set: (name: string, value: unknown) => void;
+  delete: (name: string) => void;
+} | null {
+  try {
+    const registry = (
+      CSS as unknown as {
+        highlights?: {
+          set: (name: string, value: unknown) => void;
+          delete: (name: string) => void;
+        };
+      }
+    ).highlights;
+    return registry ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function narrHighlightCtor(): (new (range: Range) => unknown) | null {
+  const ctor = (
+    globalThis as unknown as { Highlight?: new (range: Range) => unknown }
+  ).Highlight;
+  return typeof ctor === 'function' ? ctor : null;
 }

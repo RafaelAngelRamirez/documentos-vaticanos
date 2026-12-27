@@ -7,6 +7,58 @@
     {{ load_error }}
   </div>
 
+  <div *ngIf="hybridNotice" class="hybrid-notice fs13" role="status" data-testid="buscar-hybrid-notice">
+    {{ hybridNotice }}
+    <button
+      *ngIf="hybridNotice.indexOf('consulta original') >= 0"
+      type="button"
+      class="chip"
+      data-testid="buscar-revert-query"
+      (click)="revertHybridQuery()"
+    >
+      Volver a la consulta original
+    </button>
+  </div>
+  <section *ngIf="hybridStudyPrompt" class="hybrid-study" data-testid="buscar-study-pack">
+    <h2 class="shelf-h">{{ hybridStudyTitle }}</h2>
+    <pre class="fs12">{{ hybridStudyPrompt }}</pre>
+    <div class="hybrid-byok">
+      <label class="fs13">
+        <input
+          type="checkbox"
+          data-testid="buscar-byok-include-bible"
+          [(ngModel)]="byokIncludeBible"
+        />
+        Incluir Biblia Pueblo de Dios (copyright)
+      </label>
+      <p *ngIf="!byokIncludeBible" class="fs12 muted">{{ byokCopyrightWarning }}</p>
+      <button
+        type="button"
+        class="chip"
+        data-testid="buscar-byok-run"
+        [disabled]="byokBusy"
+        (click)="requestByokSynthesis()"
+      >
+        Pedir síntesis IA (BYOK)
+      </button>
+      <p *ngIf="byokBusy" class="fs13 muted" role="status">Pidiendo síntesis…</p>
+      <p *ngIf="byokWarning" class="fs13" data-testid="buscar-byok-warning">{{ byokWarning }}</p>
+      <p *ngIf="byokError" class="fs13 error" role="alert">{{ byokError }}</p>
+      <section *ngIf="byokAbstain" class="hybrid-byok-out" data-testid="buscar-byok-abstain">
+        <h2 class="shelf-h">Síntesis IA</h2>
+        <p class="fs13">El modelo se abstuvo: no hay citas literales verificables.</p>
+      </section>
+      <section *ngIf="byokClaims.length" class="hybrid-byok-out" data-testid="buscar-byok-claims">
+        <h2 class="shelf-h">Síntesis IA</h2>
+        <article *ngFor="let claim of byokClaims" class="srow" (click)="openByokClaim(claim)">
+          <span class="st">Síntesis IA · {{ claim.passageId }}</span>
+          <span class="sx">{{ claim.text }}</span>
+          <span class="fs12 muted">«{{ claim.quote }}»</span>
+        </article>
+      </section>
+    </div>
+  </section>
+
   <ng-container *ngIf="!load_error && hasQuery && shelfMode">
     <div class="shelf-chips" role="group" aria-label="Estantes">
       <button

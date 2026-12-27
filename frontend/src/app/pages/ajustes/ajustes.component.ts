@@ -50,6 +50,7 @@ import {
   NotificationPrefsService,
 } from 'src/app/core/notifications/notification-prefs.service';
 import { DailyNotificationsService } from 'src/app/core/notifications/daily-notifications.service';
+import { ByokKeyStore } from 'src/app/core/search/byok-key.store';
 
 interface ThemeOption {
   value: ReaderTheme;
@@ -77,6 +78,11 @@ export class AjustesComponent implements OnInit, OnDestroy {
   xaiKeyDraft = '';
   xaiKeyMsg: string | null = null;
   xaiKeyMsgError = false;
+  byokSearchDraft = '';
+  byokSearchMsg: string | null = null;
+  byokSearchMsgError = false;
+  byokSearchMasked = '';
+  hasByokSearchKey = false;
 
   /** Orden del diseño 3F + Mono (monocromo oscuro, default). Labels via i18n. */
   readonly themes: ThemeOption[] = [
@@ -157,6 +163,7 @@ export class AjustesComponent implements OnInit, OnDestroy {
     private notifSvc: NotificationPrefsService,
     private dailyNotif: DailyNotificationsService,
     private corpus: CorpusService,
+    private byokKeys: ByokKeyStore,
   ) {}
 
   get notifPrefs(): DailyNotificationPrefs {
@@ -197,6 +204,41 @@ export class AjustesComponent implements OnInit, OnDestroy {
       void this.requestWakeLock();
     }
     void this.refreshPatristicPack();
+    void this.refreshByokSearchKey();
+  }
+
+  async refreshByokSearchKey(): Promise<void> {
+    const key = await this.byokKeys.get();
+    this.hasByokSearchKey = Boolean(key);
+    this.byokSearchMasked = this.byokKeys.mask(key);
+  }
+
+  onByokSearchKeyInput(ev: Event): void {
+    const el = ev.target as HTMLInputElement;
+    this.byokSearchDraft = el?.value ?? '';
+  }
+
+  async saveByokSearchKey(): Promise<void> {
+    const raw = this.byokSearchDraft.trim();
+    if (!raw) {
+      this.byokSearchMsg = 'Pega una API key de tu proveedor.';
+      this.byokSearchMsgError = true;
+      return;
+    }
+    await this.byokKeys.set(raw);
+    this.byokSearchDraft = '';
+    this.byokSearchMsg =
+      'Clave de síntesis guardada en el almacén seguro de este dispositivo.';
+    this.byokSearchMsgError = false;
+    await this.refreshByokSearchKey();
+  }
+
+  async clearByokSearchKey(): Promise<void> {
+    await this.byokKeys.clear();
+    this.byokSearchDraft = '';
+    this.byokSearchMsg = 'Clave de síntesis eliminada de este dispositivo.';
+    this.byokSearchMsgError = false;
+    await this.refreshByokSearchKey();
   }
 
   async refreshPatristicPack(): Promise<void> {

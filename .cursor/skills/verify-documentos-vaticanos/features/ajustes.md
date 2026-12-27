@@ -8,6 +8,7 @@ Ajustes holds reading preferences, UI language, content language, and notificati
 - `ajustes-locale` is the UI language control `data-testid="ajustes-ui-locale"`.
 - `ajustes-content-locale` is `data-testid="ajustes-content-locale"`.
 - `ajustes-anon` shows `settings.no_session` (`Sin sesión`).
+- `ajustes-byok` is the optional search synthesis key (`data-testid="ajustes-byok-key"`). It is stored on the device, not in the backup.
 
 ## How to get to it (user POV)
 
@@ -22,7 +23,7 @@ Preconditions:
 - The browser context is a fresh anonymous session (the helper does this).
 - UI locale is the default Spanish catalog (`frontend/src/assets/i18n/es.json`).
 
-- **Open settings.** Run `node .cursor/skills/verify-documentos-vaticanos/scripts/dv-verify.mjs drive ajustes`. The title `Ajustes` is visible and `[data-testid="ajustes-ui-locale"]` is attached. The evidence also records `narrador visible` when the Narrador section is on the page. The 280-character excerpt stops at the language row.
+- **Open settings.** Run `node .cursor/skills/verify-documentos-vaticanos/scripts/dv-verify.mjs drive ajustes`. The title `Ajustes` is visible and `[data-testid="ajustes-ui-locale"]` is attached. The evidence also records `narrador visible` when the Narrador section is on the page, and `byok visible` when `[data-testid="ajustes-byok-key"]` is attached. The 280-character excerpt stops at the language row.
 
 ## Gotchas
 
