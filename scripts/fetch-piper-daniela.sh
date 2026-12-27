@@ -16,6 +16,12 @@ JSON_SHA="aedbf69647e1d754c62ecf8e0366ca5f16af3e768e3c6b5329af6eb6bde3852b"
 ONNX_BYTES=114199011
 JSON_BYTES=7248
 ESPEAK_TAG="724808c5a83f9ef95fdd0db886ba7ba537ff224a"
+CMAKE_VER="3.22.1"
+CMAKE_TGZ="cmake-${CMAKE_VER}-linux-x86_64.tar.gz"
+CMAKE_URL_GH="https://github.com/Kitware/CMake/releases/download/v${CMAKE_VER}/${CMAKE_TGZ}"
+CMAKE_URL_ORG="https://cmake.org/files/v${CMAKE_VER}/${CMAKE_TGZ}"
+CMAKE_SHA="73565c72355c6652e9db149249af36bcab44d9d478c5546fd926e69ad6b43640"
+CMAKE_BYTES=45345904
 
 mkdir -p "$CACHE" "$ASSETS"
 
@@ -47,6 +53,63 @@ fetch_checked "$BASE/$JSON_NAME" "$CACHE/$JSON_NAME" "$JSON_SHA" "$JSON_BYTES"
 cp -f "$CACHE/$ONNX_NAME" "$ASSETS/$ONNX_NAME"
 cp -f "$CACHE/$JSON_NAME" "$ASSETS/$JSON_NAME"
 
+# El runner de n8n no trae cmake en el PATH (exit 127 en 224722/224723).
+# No se instala cmake en el host: se reutiliza el del SDK o se baja el
+# binario oficial de Kitware a la caché del APK.
+resolve_cmake() {
+  if [[ -n "${DV_CMAKE:-}" && -x "${DV_CMAKE}" ]]; then
+    echo "$DV_CMAKE"
+    return 0
+  fi
+  if command -v cmake >/dev/null 2>&1; then
+    command -v cmake
+    return 0
+  fi
+  local sdk cand
+  for sdk in \
+    "${ANDROID_HOME:-}" \
+    "${ANDROID_SDK_ROOT:-}" \
+    "$ROOT/frontend/.android-build-tools/sdk" \
+    "$ROOT/frontend/.android-build-tools" \
+    "${HOME}/Android/Sdk"; do
+    [[ -n "$sdk" ]] || continue
+    cand="$sdk/cmake/${CMAKE_VER}/bin/cmake"
+    if [[ -x "$cand" ]]; then
+      echo "$cand"
+      return 0
+    fi
+  done
+  local portable="$CACHE/cmake-${CMAKE_VER}-linux-x86_64/bin/cmake"
+  if [[ -x "$portable" ]]; then
+    echo "$portable"
+    return 0
+  fi
+  local arch
+  arch="$(uname -m)"
+  if [[ "$arch" != "x86_64" ]]; then
+    echo "ERROR: no hay cmake y el binario portable fijado es linux-x86_64 (esta máquina: $arch)" >&2
+    return 1
+  fi
+  echo "==> cmake no está en el PATH; se baja Kitware ${CMAKE_VER} a la caché" >&2
+  if ! fetch_checked "$CMAKE_URL_GH" "$CACHE/$CMAKE_TGZ" "$CMAKE_SHA" "$CMAKE_BYTES" >&2; then
+    fetch_checked "$CMAKE_URL_ORG" "$CACHE/$CMAKE_TGZ" "$CMAKE_SHA" "$CMAKE_BYTES" >&2
+  fi
+  tar -xzf "$CACHE/$CMAKE_TGZ" -C "$CACHE"
+  if [[ ! -x "$portable" ]]; then
+    echo "ERROR: el tar de CMake no dejó $portable" >&2
+    return 1
+  fi
+  echo "$portable"
+}
+
+require_host_tool() {
+  local tool="$1"
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "ERROR: falta $tool para generar espeak-ng-data" >&2
+    exit 1
+  fi
+}
+
 ESPEAK_SRC="$CACHE/espeak-ng"
 if [[ ! -d "$ESPEAK_SRC/.git" ]]; then
   echo "==> clone espeak-ng $ESPEAK_TAG"
@@ -59,7 +122,12 @@ git -C "$ESPEAK_SRC" checkout --detach "$ESPEAK_TAG"
 HOST_BUILD="$CACHE/espeak-host"
 if [[ ! -f "$CACHE/espeak-ng-data/phontab" ]]; then
   echo "==> build host espeak-ng (datos)"
-  cmake -S "$ESPEAK_SRC" -B "$HOST_BUILD" \
+  require_host_tool gcc
+  require_host_tool g++
+  require_host_tool make
+  CMAKE_BIN="$(resolve_cmake)"
+  echo "==> cmake $CMAKE_BIN ($("$CMAKE_BIN" --version | awk 'NR==1'))"
+  "$CMAKE_BIN" -S "$ESPEAK_SRC" -B "$HOST_BUILD" \
     -DCMAKE_C_COMPILER="${CC:-gcc}" \
     -DCMAKE_CXX_COMPILER="${CXX:-g++}" \
     -DCMAKE_BUILD_TYPE=Release \
@@ -71,7 +139,7 @@ if [[ ! -f "$CACHE/espeak-ng-data/phontab" ]]; then
     -DUSE_KLATT=OFF \
     -DUSE_SPEECHPLAYER=OFF \
     -DENABLE_TESTS=OFF
-  cmake --build "$HOST_BUILD" --target data -j"$(nproc)"
+  "$CMAKE_BIN" --build "$HOST_BUILD" --target data -j"$(nproc)"
   DATA_SRC=""
   for cand in \
     "$HOST_BUILD/espeak-ng-data" \

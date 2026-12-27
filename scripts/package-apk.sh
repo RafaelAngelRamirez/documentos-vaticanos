@@ -220,6 +220,11 @@ elif [[ -f "$ANDROID/local.properties" ]]; then
   cat "$ANDROID/local.properties" || true
 fi
 
+if [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME" ]]; then
+  echo "==> NDK 26.1.10909125 y CMake 3.22.1 (JNI de Piper)"
+  run bash "$ROOT/scripts/ensure-android-native-sdk.sh"
+fi
+
 echo "==> Gradle assembleDebug"
 cd "$ANDROID"
 run ./gradlew assembleDebug --no-daemon \
