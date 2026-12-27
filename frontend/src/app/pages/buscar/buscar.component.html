@@ -1,10 +1,11 @@
-<div class="app">
+<div class="app has-bnav web-shell">
+  <app-wbar active="buscar"></app-wbar>
   <div class="fbar hair">
     <button
       type="button"
       class="back"
-      (click)="goLib()"
-      aria-label="Volver a la biblioteca"
+      (click)="goHoy()"
+      aria-label="Volver a Hoy"
     >
       ←
     </button>
@@ -28,4 +29,5 @@
 
     <app-buscador></app-buscador>
   </div>
+  <app-bnav current="buscar"></app-bnav>
 </div>

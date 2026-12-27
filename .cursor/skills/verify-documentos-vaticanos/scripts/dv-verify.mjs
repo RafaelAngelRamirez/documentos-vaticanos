@@ -31,7 +31,7 @@ const DEBT_RULE =
 const FEATURES = {
   inicio: {
     path: '/inicio',
-    text: 'Empezar',
+    text: 'Hoy',
     selector: '.mark',
   },
   about: {
@@ -190,7 +190,7 @@ const FEATURES = {
   },
   wildcard: {
     path: '/no-such-verify-route',
-    text: 'Empezar',
+    text: 'Hoy',
     urlIncludes: '/inicio',
   },
 };

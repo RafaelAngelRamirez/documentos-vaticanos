@@ -130,11 +130,11 @@ async function main() {
   assert.strictEqual(L.interpolate('x {{missing}} y', {}), 'x {{missing}} y');
 
   // t() sample keys for each language
-  assert.strictEqual(L.t(catalogs, 'es', 'nav.home'), 'Inicio');
-  assert.strictEqual(L.t(catalogs, 'en', 'nav.home'), 'Home');
-  assert.strictEqual(L.t(catalogs, 'zh', 'nav.home'), '首页');
-  assert.strictEqual(L.t(catalogs, 'hi', 'nav.home'), 'मुख्य');
-  assert.strictEqual(L.t(catalogs, 'ar', 'nav.home'), 'الرئيسية');
+  assert.strictEqual(L.t(catalogs, 'es', 'nav.home'), 'Hoy');
+  assert.strictEqual(L.t(catalogs, 'en', 'nav.home'), 'Today');
+  assert.strictEqual(L.t(catalogs, 'zh', 'nav.home'), '今日');
+  assert.strictEqual(L.t(catalogs, 'hi', 'nav.home'), 'आज');
+  assert.strictEqual(L.t(catalogs, 'ar', 'nav.home'), 'اليوم');
 
   assert.strictEqual(L.t(catalogs, 'es', 'app.name'), 'Documentos Vaticanos');
   assert.strictEqual(L.t(catalogs, 'en', 'app.name'), 'Vatican Documents');
@@ -223,6 +223,9 @@ async function main() {
     'inicio.start',
     'inicio.have_account',
     'inicio.saints_today',
+    'inicio.continue',
+    'inicio.search_aria',
+    'inicio.history',
     'explore.title',
     'explore.masters',
     'explore.topics',
@@ -263,6 +266,9 @@ async function main() {
     'inicio.listen',
     'inicio.read',
     'inicio.read_failed',
+    'inicio.continue',
+    'inicio.search_aria',
+    'inicio.history',
   ];
   for (const loc of LOCALES) {
     for (const key of required) {
@@ -317,6 +323,9 @@ async function main() {
     'inicio.listen',
     'inicio.read',
     'inicio.read_failed',
+    'inicio.continue',
+    'inicio.search_aria',
+    'inicio.history',
   ];
   for (const loc of LOCALES.filter((l) => l !== 'es')) {
     for (const key of newChromeKeys) {
@@ -332,11 +341,12 @@ async function main() {
 
   // Chrome surfaces: keys used by shipped component templates
   const chromeKeysBySurface = {
-    bnav: ['nav.home', 'nav.library', 'nav.history', 'nav.study', 'nav.settings', 'nav.bottom_aria'],
+    bnav: ['nav.home', 'nav.library', 'nav.search', 'nav.study', 'nav.settings', 'nav.bottom_aria'],
     wbar: [
       'app.name',
       'nav.home',
       'nav.library',
+      'nav.search',
       'nav.study',
       'nav.parents',
       'nav.popes',
@@ -361,6 +371,11 @@ async function main() {
       'inicio.start',
       'inicio.saints_today',
       'inicio.lectio_today',
+      'inicio.continue',
+      'inicio.search_aria',
+      'inicio.history',
+      'nav.home',
+      'nav.search',
       'inicio.listen',
       'inicio.read',
       'inicio.read_failed',
@@ -632,7 +647,7 @@ async function main() {
     }
   }
   // Distinct labels across locales for primary nav (criterion 1)
-  for (const key of ['nav.home', 'nav.library', 'nav.history', 'nav.study', 'nav.settings']) {
+  for (const key of ['nav.home', 'nav.library', 'nav.search', 'nav.study', 'nav.settings']) {
     const vals = LOCALES.map((loc) => L.t(catalogs, loc, key));
     assert.strictEqual(new Set(vals).size, LOCALES.length, `all locales differ for ${key}: ${vals}`);
   }

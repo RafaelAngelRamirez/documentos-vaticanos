@@ -130,6 +130,42 @@ describe('InicioComponent', () => {
     expect(el.querySelector('[data-testid="inicio-lecturas"]')).toBeTruthy();
   });
 
+  it('Hoy shows search, lectio, saints and the study nav', () => {
+    createWithShell(true);
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('h1.wtitle')?.textContent).toContain('Hoy');
+    expect(el.querySelector('[data-testid="inicio-search"]')).toBeTruthy();
+    expect(el.querySelector('[data-testid="inicio-lectio"]')).toBeTruthy();
+    expect(el.querySelector('[data-testid="inicio-saints-day"]')).toBeTruthy();
+    expect(el.querySelector('[data-testid="inicio-history"]')).toBeTruthy();
+    expect(el.querySelector('app-bnav')).toBeTruthy();
+    expect(el.querySelector('[data-testid="bnav-buscar"]')).toBeTruthy();
+    expect(el.querySelector('[data-testid="inicio-continue"]')).toBeNull();
+  });
+
+  it('continue card opens the last-read cite', () => {
+    localStorage.setItem(
+      'dv.lastRead',
+      JSON.stringify({
+        documentId: 'cic-es',
+        title: 'Catecismo',
+        unitIndex: 2,
+        unitCount: 10,
+        label: '27',
+        updatedAt: '2026-12-27T00:00:00.000Z',
+      }),
+    );
+    createWithShell(true);
+    const el: HTMLElement = fixture.nativeElement;
+    const card = el.querySelector(
+      '[data-testid="inicio-continue-open"]',
+    ) as HTMLButtonElement;
+    expect(el.querySelector('[data-testid="inicio-continue"]')).toBeTruthy();
+    expect(card).toBeTruthy();
+    expect(card.textContent).toContain('Catecismo');
+    localStorage.removeItem('dv.lastRead');
+  });
+
   it('on web shows three download anchors with resolved hrefs and version label', () => {
     createWithShell(true);
     const el: HTMLElement = fixture.nativeElement;
