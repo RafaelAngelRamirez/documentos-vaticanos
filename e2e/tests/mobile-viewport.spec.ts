@@ -113,6 +113,56 @@ test.describe('viewport móvil 390×844', () => {
     await expect(page.locator('.dotp')).toHaveCount(0);
     await expect(page.locator('button.primary.wbtn')).toBeVisible();
     await expect(page.locator('[data-testid="inicio-lecturas"]')).toBeVisible();
+    await expect(page.locator('h1.wtitle')).toHaveText('Hoy');
+    await expect(page.getByTestId('inicio-search')).toBeVisible();
+    await expect(page.getByTestId('bnav-buscar')).toBeVisible();
+    await expect(page.locator('app-bnav')).toHaveCSS('display', 'block');
+    await expect(page.locator('.bnav')).toBeVisible();
+  });
+
+  test('Hoy busca y abre lectio sin red de cuenta', async ({ page }) => {
+    expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+    await page.goto('/inicio');
+    await expect(page.getByTestId('inicio-search-field')).toBeVisible({
+      timeout: 30_000,
+    });
+    await page.getByTestId('inicio-search-field').fill('gracia');
+    await page.getByTestId('inicio-search-submit').click();
+    await expect(page).toHaveURL(/\/buscar\?q=gracia/);
+    await expect(
+      page.getByRole('searchbox', {
+        name: 'Búsqueda en el texto: palabra, frase o intención',
+      }),
+    ).toBeVisible();
+    await page.getByTestId('bnav-buscar').waitFor();
+    await page.locator('app-bnav').getByRole('button', { name: 'Hoy' }).click();
+    await expect(page).toHaveURL(/\/inicio$/);
+    await page.getByTestId('inicio-lectio-open').click();
+    await expect(page).toHaveURL(/\/lectio$/);
+  });
+
+  test('Hoy continúa la última lectura guardada', async ({ page }) => {
+    expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'dv.lastRead',
+        JSON.stringify({
+          documentId: 'cic-es',
+          title: 'Catecismo de la Iglesia Católica',
+          unitIndex: 2,
+          unitCount: 2865,
+          label: '27',
+          updatedAt: '2026-12-27T00:00:00.000Z',
+        }),
+      );
+    });
+    await page.goto('/inicio');
+    await expect(page.getByTestId('inicio-continue')).toBeVisible({
+      timeout: 30_000,
+    });
+    await page.getByTestId('inicio-continue-open').click();
+    await expect(page).toHaveURL(/\/leyendo\/cic-es\/u\/2/, { timeout: 60_000 });
+    await expect(page.locator('app-lector')).toBeVisible();
   });
 
   test('lector', async ({ page }) => {
@@ -500,8 +550,8 @@ test.describe('viewport móvil 390×844', () => {
       return list[0]?.documentId === 'lg-es' && list[1]?.documentId === 'cic-es';
     });
 
-    await page.goto('/biblioteca');
-    await page.getByTestId('bnav-historial').click();
+    await page.goto('/inicio');
+    await page.getByTestId('inicio-history').click();
     await expect(page).toHaveURL(/\/historial/);
     const items = page.getByTestId('history-item');
     await expect(items).toHaveCount(2);

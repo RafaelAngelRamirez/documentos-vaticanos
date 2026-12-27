@@ -25,7 +25,9 @@ import {
   canContinueSaintReading,
   saintDocumentId,
 } from 'src/app/core/santoral/santoral-units.logic';
+import { BnavComponent } from 'src/app/components/bnav/bnav.component';
 import { PasajeComponent } from 'src/app/components/pasaje/pasaje.component';
+import { WbarComponent } from 'src/app/components/wbar/wbar.component';
 import { CorpusService } from 'src/app/core/corpus/corpus.service';
 import { citedDownloadCaption } from 'src/app/core/corpus/download-progress.logic';
 import { Article } from 'src/app/core/corpus/corpus.models';
@@ -45,7 +47,10 @@ import { NavigationService } from 'src/app/services/navigation.service';
 import { NarratorService } from 'src/app/services/narrator.service';
 import { speechLangForDocumentLocale } from 'src/app/services/speech-lang.logic';
 import { resolveCoverReadingIndex } from 'src/app/services/open-reading.logic';
-import { ReadingProgressService } from 'src/app/services/reading-progress.service';
+import {
+  LastRead,
+  ReadingProgressService,
+} from 'src/app/services/reading-progress.service';
 import { environment } from 'src/environments/environment';
 
 // Re-export for existing unit tests / external imports.
@@ -94,7 +99,13 @@ export function resolveAppVersionLabel(
   selector: 'app-inicio',
   templateUrl: './inicio.component.html',
   styleUrls: ['./inicio.component.css'],
-  imports: [CommonModule, RouterModule, PasajeComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    PasajeComponent,
+    BnavComponent,
+    WbarComponent,
+  ],
 })
 export class InicioComponent implements OnInit, OnDestroy {
   /** Quick-download icons only on public web (not native / Electron shell). */
@@ -143,6 +154,10 @@ export class InicioComponent implements OnInit, OnDestroy {
   private speechById: Record<string, string> = {};
   private lecturaToken: Record<string, number> = {};
   private bibleDocId = 'bible-pueblo-de-dios-es';
+
+  /** Resume card from `dv.lastRead`. Hidden when the device has none. */
+  lastRead: LastRead | null = null;
+  searchQuery = '';
 
   private sub = new Subscription();
   /** Tick so template labels re-resolve when UI locale changes. */
@@ -198,6 +213,8 @@ export class InicioComponent implements OnInit, OnDestroy {
         this.appUpdate = u;
       })
     );
+
+    this.lastRead = this.progress.getLastRead();
 
     const now = new Date();
     this.feastKeyToday = localFeastKey(now);
@@ -278,6 +295,29 @@ export class InicioComponent implements OnInit, OnDestroy {
 
   goDocuments(): void {
     this.navigation.go_to_documents();
+  }
+
+  onSearchInput(ev: Event): void {
+    this.searchQuery = ((ev.target as HTMLInputElement).value || '').trimStart();
+  }
+
+  goSearch(ev?: Event): void {
+    ev?.preventDefault();
+    const q = this.searchQuery.trim();
+    if (!q) {
+      void this.router.navigate(['/buscar']);
+      return;
+    }
+    void this.router.navigate(['/buscar'], { queryParams: { q } });
+  }
+
+  goContinue(): void {
+    if (!this.lastRead) {
+      return;
+    }
+    this.navigation.openReading(this.lastRead.documentId, {
+      unitIndex: this.lastRead.unitIndex,
+    });
   }
 
   goLectio(): void {

@@ -1,6 +1,6 @@
 feature inicio
 action GET /inicio
 action_url http://127.0.0.1:4219/inicio
-chromium /usr/bin/google-chrome
+chromium /usr/local/bin/google-chrome
 result_url http://127.0.0.1:4219/inicio
-excerpt DV Los grandes textos, para leer con calma Concilios, encíclicas, el Catecismo y los Padres de la Iglesia. Sin distracciones, también sin conexión. Empezar 22 de noviembre LECTURAS DEL DÍA 34º domingo del Tiempo Ordinario Primera lectura Ez 34,11-12.15-17 ▶ Escuchar Leer › Salmo 
+excerpt DV Documentos Vaticanos Hoy Biblioteca Buscar Estudio Padres Papas Doctores Santoral Temas D DV Hoy Estudio católico, sin conexión Lecturas, santoral, lectio y el corpus. Todo en el aparato, también sin red. 27 de diciembre · Tiempo de Navidad Buscar Empezar LECTURAS DEL DÍA Tiem

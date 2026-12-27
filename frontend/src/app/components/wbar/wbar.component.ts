@@ -9,6 +9,7 @@ import { ROUTE } from 'src/app/services/navigation.service';
 export type WbarSection =
   | 'inicio'
   | 'biblioteca'
+  | 'buscar'
   | 'estudio'
   | 'padres'
   | 'papas'
@@ -93,6 +94,9 @@ export type WbarMode = 'nav' | 'auth' | 'reader';
       }}</a>
       <a routerLink="/biblioteca" class="wlink" [class.on]="section === 'biblioteca'">{{
         t('nav.library')
+      }}</a>
+      <a routerLink="/buscar" class="wlink" [class.on]="section === 'buscar'">{{
+        t('nav.search')
       }}</a>
       <a routerLink="/estudio" class="wlink" [class.on]="section === 'estudio'">{{
         t('nav.study')
@@ -221,6 +225,7 @@ export class WbarComponent implements OnDestroy {
     if (p.startsWith('/papas')) return 'papas';
     if (p.startsWith('/doctores')) return 'doctores';
     if (p.startsWith('/santoral')) return 'santoral';
+    if (p.startsWith('/buscar')) return 'buscar';
     if (p.startsWith('/biblioteca') || p.startsWith('/list') || p.startsWith('/documento')) {
       return 'biblioteca';
     }

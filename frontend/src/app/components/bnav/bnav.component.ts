@@ -8,15 +8,16 @@ import { ROUTE } from 'src/app/services/navigation.service';
 export type BnavSection =
   | 'inicio'
   | 'biblioteca'
+  | 'buscar'
   | 'historial'
   | 'estudio'
   | 'ajustes'
   | null;
 
 /**
- * Barra de navegación inferior del diseño (móvil):
- * Inicio · Biblioteca · Historial · Estudio · Ajustes.
- * Oculta en ≥1024px (ver adaptaciones en styles.css).
+ * Barra de navegación inferior (móvil):
+ * Hoy · Biblioteca · Buscar · Estudio · Ajustes.
+ * Historial queda en Hoy. Oculta en ≥1024px (ver styles.css).
  */
 @Component({
   standalone: true,
@@ -28,42 +29,47 @@ export type BnavSection =
         type="button"
         class="bitem"
         [class.on]="section === 'inicio'"
+        [attr.aria-current]="section === 'inicio' ? 'page' : null"
         (click)="go(['/', route.inicio])"
       >
-        <span class="bico">⌂</span>{{ t('nav.home') }}
+        <span class="bico" aria-hidden="true">⌂</span>{{ t('nav.home') }}
       </button>
       <button
         type="button"
         class="bitem"
         [class.on]="section === 'biblioteca'"
+        [attr.aria-current]="section === 'biblioteca' ? 'page' : null"
         (click)="go(['/biblioteca'])"
       >
-        <span class="bico">▤</span>{{ t('nav.library') }}
+        <span class="bico" aria-hidden="true">▤</span>{{ t('nav.library') }}
       </button>
       <button
         type="button"
         class="bitem"
-        data-testid="bnav-historial"
-        [class.on]="section === 'historial'"
-        (click)="go(['/historial'])"
+        data-testid="bnav-buscar"
+        [class.on]="section === 'buscar'"
+        [attr.aria-current]="section === 'buscar' ? 'page' : null"
+        (click)="go(['/buscar'])"
       >
-        <span class="bico">◷</span>{{ t('nav.history') }}
+        <span class="bico" aria-hidden="true">⌕</span>{{ t('nav.search') }}
       </button>
       <button
         type="button"
         class="bitem"
         [class.on]="section === 'estudio'"
+        [attr.aria-current]="section === 'estudio' ? 'page' : null"
         (click)="go(['/estudios'])"
       >
-        <span class="bico">✎</span>{{ t('nav.study') }}
+        <span class="bico" aria-hidden="true">✎</span>{{ t('nav.study') }}
       </button>
       <button
         type="button"
         class="bitem"
         [class.on]="section === 'ajustes'"
+        [attr.aria-current]="section === 'ajustes' ? 'page' : null"
         (click)="go(['/ajustes'])"
       >
-        <span class="bico">☰</span>{{ t('nav.settings') }}
+        <span class="bico" aria-hidden="true">☰</span>{{ t('nav.settings') }}
       </button>
     </nav>
   `,
@@ -115,7 +121,8 @@ export class BnavComponent implements OnDestroy {
     if (this.current) return this.current;
     const p = (this.router.url || '').split('?')[0].split('#')[0];
     if (p.startsWith('/ajustes')) return 'ajustes';
-    if (p.startsWith('/historial')) return 'historial';
+    if (p.startsWith('/historial')) return 'inicio';
+    if (p.startsWith('/buscar')) return 'buscar';
     if (
       p.startsWith('/estudio') ||
       p.startsWith('/aprendizaje') ||
@@ -126,7 +133,6 @@ export class BnavComponent implements OnDestroy {
     if (
       p.startsWith('/biblioteca') ||
       p.includes('documentos/listar') ||
-      p.startsWith('/buscar') ||
       p.startsWith('/padres') ||
       p.startsWith('/papas') ||
       p.startsWith('/doctores') ||

@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { BnavComponent } from 'src/app/components/bnav/bnav.component';
 import { BuscadorComponent } from 'src/app/components/buscador/buscador.component';
 import { BuscadorService } from 'src/app/components/buscador/buscador.service';
-import { NavigationService } from 'src/app/services/navigation.service';
-import { ActivatedRoute } from '@angular/router';
+import { WbarComponent } from 'src/app/components/wbar/wbar.component';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime } from 'rxjs';
 
@@ -17,15 +18,21 @@ import { debounceTime } from 'rxjs';
   selector: 'app-buscar',
   templateUrl: './buscar.component.html',
   styleUrls: ['./buscar.component.css'],
-  imports: [CommonModule, BuscadorComponent, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    BuscadorComponent,
+    ReactiveFormsModule,
+    BnavComponent,
+    WbarComponent,
+  ],
 })
 export class BuscarComponent {
   control = new FormControl('', { nonNullable: true });
 
   constructor(
     public buscadorService: BuscadorService,
-    private navigation: NavigationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router,
   ) {
     // Keep global control in sync (legacy consumers / deep links).
     this.buscadorService.global_control_search_input = this.control;
@@ -49,7 +56,7 @@ export class BuscarComponent {
     }
   }
 
-  goLib(): void {
-    this.navigation.go_to_documents();
+  goHoy(): void {
+    void this.router.navigate(['/inicio']);
   }
 }
