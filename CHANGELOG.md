@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.84](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.83...v0.0.84) (2026-12-27)
+
+
+### Features
+
+* **android:** Piper Daniela offline con MediaSession ([#132](https://github.com/RafaelAngelRamirez/documentos-vaticanos/issues/132)) ([5934180](https://github.com/RafaelAngelRamirez/documentos-vaticanos/commit/593418044bd9e731ccbc37a4f75abd4d1582050e))
+* **corpus:** mete al APK Spiritus Paraclitus y dos encíclicas italianas ([#134](https://github.com/RafaelAngelRamirez/documentos-vaticanos/issues/134)) ([a398e7b](https://github.com/RafaelAngelRamirez/documentos-vaticanos/commit/a398e7b0f4f67477e47198cfd8c8337037c85151))
+
+
+### Bug Fixes
+
+* **apk:** encuentra aapt a través del overlay del SDK ([#136](https://github.com/RafaelAngelRamirez/documentos-vaticanos/issues/136)) ([b67fd95](https://github.com/RafaelAngelRamirez/documentos-vaticanos/commit/b67fd95b47cadacb94f643ae3c89af1a1165c354)), closes [#135](https://github.com/RafaelAngelRamirez/documentos-vaticanos/issues/135)
+
 ### [0.0.83](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.82...v0.0.83) (2026-12-27)
 
 ### [0.0.82](https://github.com/RafaelAngelRamirez/documentos-vaticanos/compare/v0.0.81...v0.0.82) (2026-12-27)
