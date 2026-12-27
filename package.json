@@ -89,6 +89,7 @@
     "test:topics-golden": "node scripts-descarga/topics_postings.test.js && bash scripts/node-strip-types.sh scripts-descarga/src/topics/corpus_fingerprint.test.js && npm run topics:validate -- --locale es",
     "test:context": "node scripts-descarga/context_offline_load.test.js && node scripts-descarga/context_ui_wiring.test.js && bash scripts/node-strip-types.sh frontend/src/app/core/context/historical-context-resolve.logic.test.js",
     "test:search-load": "bash scripts/node-strip-types.sh frontend/src/app/core/search/search-load.logic.test.js",
+    "test:search-eval": "bash scripts/node-strip-types.sh scripts/search-eval/search-eval.test.js && bash scripts/node-strip-types.sh scripts/search-eval/run.mjs",
     "test:topic-search": "bash scripts/node-strip-types.sh frontend/src/app/core/search/topic-search.logic.test.js",
     "package:aab": "bash scripts/package-aab.sh",
     "play:upload-closed": "node scripts/play-upload-closed.js",

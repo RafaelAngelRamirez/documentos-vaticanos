@@ -1,0 +1,8630 @@
+{
+  "version": 1,
+  "locale": "es",
+  "generatedAt": "2026-12-27T07:15:15.414Z",
+  "count": 539,
+  "requiredQuery": "Analisis sobre abrahm el baustista",
+  "queries": [
+    {
+      "id": "q001",
+      "locale": "es",
+      "q": "Analisis sobre abrahm el baustista",
+      "kind": "study-typo-entity",
+      "studyMode": true,
+      "searchTerms": [
+        "abraham",
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "abraham",
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "abraham",
+        "bautista"
+      ],
+      "note": "«análisis» es modo estudio, no término de búsqueda. abrahm→Abraham, baustista→Bautista."
+    },
+    {
+      "id": "q002",
+      "locale": "es",
+      "q": "Análisis sobre la eucaristía",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q003",
+      "locale": "es",
+      "q": "Análisis sobre la gracia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q004",
+      "locale": "es",
+      "q": "Análisis sobre el bautismo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q005",
+      "locale": "es",
+      "q": "Análisis sobre la misericordia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q006",
+      "locale": "es",
+      "q": "Análisis sobre Abraham",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q007",
+      "locale": "es",
+      "q": "Análisis sobre Juan el Bautista",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q008",
+      "locale": "es",
+      "q": "Análisis sobre la Iglesia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q009",
+      "locale": "es",
+      "q": "Análisis sobre el Espíritu Santo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "espiritu",
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q010",
+      "locale": "es",
+      "q": "Análisis sobre la creación",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "creacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q011",
+      "locale": "es",
+      "q": "Análisis sobre el pecado original",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "pecado",
+        "original"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q012",
+      "locale": "es",
+      "q": "Analisis sobre la eucaristía",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q013",
+      "locale": "es",
+      "q": "Analisis sobre la gracia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q014",
+      "locale": "es",
+      "q": "Analisis sobre el bautismo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q015",
+      "locale": "es",
+      "q": "Analisis sobre la misericordia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q016",
+      "locale": "es",
+      "q": "Analisis sobre Abraham",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q017",
+      "locale": "es",
+      "q": "Analisis sobre Juan el Bautista",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q018",
+      "locale": "es",
+      "q": "Analisis sobre la Iglesia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q019",
+      "locale": "es",
+      "q": "Analisis sobre el Espíritu Santo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "espiritu",
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q020",
+      "locale": "es",
+      "q": "Analisis sobre la creación",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "creacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q021",
+      "locale": "es",
+      "q": "Analisis sobre el pecado original",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "pecado",
+        "original"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q022",
+      "locale": "es",
+      "q": "Estudio de la eucaristía",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q023",
+      "locale": "es",
+      "q": "Estudio de la gracia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q024",
+      "locale": "es",
+      "q": "Estudio de el bautismo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q025",
+      "locale": "es",
+      "q": "Estudio de la misericordia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q026",
+      "locale": "es",
+      "q": "Estudio de Abraham",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q027",
+      "locale": "es",
+      "q": "Estudio de Juan el Bautista",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q028",
+      "locale": "es",
+      "q": "Estudio de la Iglesia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q029",
+      "locale": "es",
+      "q": "Estudio de el Espíritu Santo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "espiritu",
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q030",
+      "locale": "es",
+      "q": "Estudio de la creación",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "creacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q031",
+      "locale": "es",
+      "q": "Estudio de el pecado original",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "pecado",
+        "original"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q032",
+      "locale": "es",
+      "q": "Comentario sobre la eucaristía",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q033",
+      "locale": "es",
+      "q": "Comentario sobre la gracia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q034",
+      "locale": "es",
+      "q": "Comentario sobre el bautismo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q035",
+      "locale": "es",
+      "q": "Comentario sobre la misericordia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q036",
+      "locale": "es",
+      "q": "Comentario sobre Abraham",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q037",
+      "locale": "es",
+      "q": "Comentario sobre Juan el Bautista",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q038",
+      "locale": "es",
+      "q": "Comentario sobre la Iglesia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q039",
+      "locale": "es",
+      "q": "Comentario sobre el Espíritu Santo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "espiritu",
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q040",
+      "locale": "es",
+      "q": "Comentario sobre la creación",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "creacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q041",
+      "locale": "es",
+      "q": "Comentario sobre el pecado original",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "pecado",
+        "original"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q042",
+      "locale": "es",
+      "q": "Meditación sobre la eucaristía",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q043",
+      "locale": "es",
+      "q": "Meditación sobre la gracia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q044",
+      "locale": "es",
+      "q": "Meditación sobre el bautismo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q045",
+      "locale": "es",
+      "q": "Meditación sobre la misericordia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q046",
+      "locale": "es",
+      "q": "Meditación sobre Abraham",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q047",
+      "locale": "es",
+      "q": "Meditación sobre Juan el Bautista",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q048",
+      "locale": "es",
+      "q": "Meditación sobre la Iglesia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q049",
+      "locale": "es",
+      "q": "Meditación sobre el Espíritu Santo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "espiritu",
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q050",
+      "locale": "es",
+      "q": "Meditación sobre la creación",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "creacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q051",
+      "locale": "es",
+      "q": "Meditación sobre el pecado original",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "pecado",
+        "original"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q052",
+      "locale": "es",
+      "q": "Reflexión sobre la eucaristía",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q053",
+      "locale": "es",
+      "q": "Reflexión sobre la gracia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q054",
+      "locale": "es",
+      "q": "Reflexión sobre el bautismo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q055",
+      "locale": "es",
+      "q": "Reflexión sobre la misericordia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q056",
+      "locale": "es",
+      "q": "Reflexión sobre Abraham",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q057",
+      "locale": "es",
+      "q": "Reflexión sobre Juan el Bautista",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q058",
+      "locale": "es",
+      "q": "Reflexión sobre la Iglesia",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q059",
+      "locale": "es",
+      "q": "Reflexión sobre el Espíritu Santo",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "espiritu",
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q060",
+      "locale": "es",
+      "q": "Reflexión sobre la creación",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "creacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q061",
+      "locale": "es",
+      "q": "Reflexión sobre el pecado original",
+      "kind": "study",
+      "studyMode": true,
+      "searchTerms": [
+        "pecado",
+        "original"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q062",
+      "locale": "es",
+      "q": "Jn 3,16",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 30680
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san juan",
+        "chapter": 3,
+        "verse": 16
+      }
+    },
+    {
+      "id": "q063",
+      "locale": "es",
+      "q": "Jn 3, 16",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 30680
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san juan",
+        "chapter": 3,
+        "verse": 16
+      }
+    },
+    {
+      "id": "q064",
+      "locale": "es",
+      "q": "Jn 1,1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 30589
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san juan",
+        "chapter": 1,
+        "verse": 1
+      }
+    },
+    {
+      "id": "q065",
+      "locale": "es",
+      "q": "Mt 5,3",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 27783
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san mateo",
+        "chapter": 5,
+        "verse": 3
+      }
+    },
+    {
+      "id": "q066",
+      "locale": "es",
+      "q": "Mt 28,19",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 28760
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san mateo",
+        "chapter": 28,
+        "verse": 19
+      }
+    },
+    {
+      "id": "q067",
+      "locale": "es",
+      "q": "Lc 1,38",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 29475
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san lucas",
+        "chapter": 1,
+        "verse": 38
+      }
+    },
+    {
+      "id": "q068",
+      "locale": "es",
+      "q": "Lc 22,19",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 30427
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san lucas",
+        "chapter": 22,
+        "verse": 19
+      }
+    },
+    {
+      "id": "q069",
+      "locale": "es",
+      "q": "Mc 1,15",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 28776
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "evangelio segun san marcos",
+        "chapter": 1,
+        "verse": 15
+      }
+    },
+    {
+      "id": "q070",
+      "locale": "es",
+      "q": "Gn 1,1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 1
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "genesis",
+        "chapter": 1,
+        "verse": 1
+      }
+    },
+    {
+      "id": "q071",
+      "locale": "es",
+      "q": "Gn 12,1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 300
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "genesis",
+        "chapter": 12,
+        "verse": 1
+      }
+    },
+    {
+      "id": "q072",
+      "locale": "es",
+      "q": "Gn 22,2",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 550
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "genesis",
+        "chapter": 22,
+        "verse": 2
+      }
+    },
+    {
+      "id": "q073",
+      "locale": "es",
+      "q": "Ex 3,14",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 1597
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "exodo",
+        "chapter": 3,
+        "verse": 14
+      }
+    },
+    {
+      "id": "q074",
+      "locale": "es",
+      "q": "Ex 20,8",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 2062
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "exodo",
+        "chapter": 20,
+        "verse": 8
+      }
+    },
+    {
+      "id": "q075",
+      "locale": "es",
+      "q": "Sal 23,1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 15552
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "salmos",
+        "chapter": 23,
+        "verse": 1
+      }
+    },
+    {
+      "id": "q076",
+      "locale": "es",
+      "q": "Sal 51,3",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 16025
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "salmos",
+        "chapter": 51,
+        "verse": 3
+      }
+    },
+    {
+      "id": "q077",
+      "locale": "es",
+      "q": "Is 7,14",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 10398
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "isaias",
+        "chapter": 7,
+        "verse": 14
+      }
+    },
+    {
+      "id": "q078",
+      "locale": "es",
+      "q": "Is 53,5",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 11317
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "isaias",
+        "chapter": 53,
+        "verse": 5
+      }
+    },
+    {
+      "id": "q079",
+      "locale": "es",
+      "q": "Rm 8,28",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 32686
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "carta a los romanos",
+        "chapter": 8,
+        "verse": 28
+      }
+    },
+    {
+      "id": "q080",
+      "locale": "es",
+      "q": "1Co 13,4",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 33211
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "primera carta a los corintios",
+        "chapter": 13,
+        "verse": 4
+      }
+    },
+    {
+      "id": "q081",
+      "locale": "es",
+      "q": "Ga 5,22",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 33725
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "carta a los galatas",
+        "chapter": 5,
+        "verse": 22
+      }
+    },
+    {
+      "id": "q082",
+      "locale": "es",
+      "q": "Ef 2,8",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 33778
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "carta a los efesios",
+        "chapter": 2,
+        "verse": 8
+      }
+    },
+    {
+      "id": "q083",
+      "locale": "es",
+      "q": "Flp 2,6",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 33938
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "carta a los filipenses",
+        "chapter": 2,
+        "verse": 6
+      }
+    },
+    {
+      "id": "q084",
+      "locale": "es",
+      "q": "Hb 11,1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 34714
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "carta a los hebreos",
+        "chapter": 11,
+        "verse": 1
+      }
+    },
+    {
+      "id": "q085",
+      "locale": "es",
+      "q": "St 2,17",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 34851
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "carta de santiago",
+        "chapter": 2,
+        "verse": 17
+      }
+    },
+    {
+      "id": "q086",
+      "locale": "es",
+      "q": "1Jn 4,8",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 35152
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "primera carta de san juan",
+        "chapter": 4,
+        "verse": 8
+      }
+    },
+    {
+      "id": "q087",
+      "locale": "es",
+      "q": "Ap 21,4",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 35600
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "apocalipsis",
+        "chapter": 21,
+        "verse": 4
+      }
+    },
+    {
+      "id": "q088",
+      "locale": "es",
+      "q": "Hch 2,38",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 31531
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "hechos de los apostoles",
+        "chapter": 2,
+        "verse": 38
+      }
+    },
+    {
+      "id": "q089",
+      "locale": "es",
+      "q": "Dt 6,4",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 5096
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "deuteronomio",
+        "chapter": 6,
+        "verse": 4
+      }
+    },
+    {
+      "id": "q090",
+      "locale": "es",
+      "q": "Jos 1,9",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 5867
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "josue",
+        "chapter": 1,
+        "verse": 9
+      }
+    },
+    {
+      "id": "q091",
+      "locale": "es",
+      "q": "Mi 6,8",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "bible-pueblo-de-dios-es",
+          "unitIndex": 14749
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "bible",
+        "book": "miqueas",
+        "chapter": 6,
+        "verse": 8
+      }
+    },
+    {
+      "id": "q092",
+      "locale": "es",
+      "q": "CCE 2270",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cic-es",
+          "unitIndex": 4080
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cic-es",
+        "number": 2270
+      }
+    },
+    {
+      "id": "q093",
+      "locale": "es",
+      "q": "CCE 1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cic-es",
+          "unitIndex": 74
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cic-es",
+        "number": 1
+      }
+    },
+    {
+      "id": "q094",
+      "locale": "es",
+      "q": "CCE 1324",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cic-es",
+          "unitIndex": 2453
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cic-es",
+        "number": 1324
+      }
+    },
+    {
+      "id": "q095",
+      "locale": "es",
+      "q": "CCE 2558",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cic-es",
+          "unitIndex": 4548
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cic-es",
+        "number": 2558
+      }
+    },
+    {
+      "id": "q096",
+      "locale": "es",
+      "q": "CIC 1055",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cdc-es",
+          "unitIndex": 1050
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cdc-es",
+        "number": 1055
+      }
+    },
+    {
+      "id": "q097",
+      "locale": "es",
+      "q": "CIC 1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cdc-es",
+          "unitIndex": 0
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cdc-es",
+        "number": 1
+      }
+    },
+    {
+      "id": "q098",
+      "locale": "es",
+      "q": "CIC 204",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cdc-es",
+          "unitIndex": 203
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cdc-es",
+        "number": 204
+      }
+    },
+    {
+      "id": "q099",
+      "locale": "es",
+      "q": "CIC 849",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cdc-es",
+          "unitIndex": 844
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cdc-es",
+        "number": 849
+      }
+    },
+    {
+      "id": "q100",
+      "locale": "es",
+      "q": "CIC 897",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cdc-es",
+          "unitIndex": 892
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cdc-es",
+        "number": 897
+      }
+    },
+    {
+      "id": "q101",
+      "locale": "es",
+      "q": "CDC 1055",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "cdc-es",
+          "unitIndex": 1050
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "cdc-es",
+        "number": 1055
+      }
+    },
+    {
+      "id": "q102",
+      "locale": "es",
+      "q": "LG 10",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "lg-es",
+          "unitIndex": 9
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "lg-es",
+        "number": 10
+      }
+    },
+    {
+      "id": "q103",
+      "locale": "es",
+      "q": "LG 1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "lg-es",
+          "unitIndex": 0
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "lg-es",
+        "number": 1
+      }
+    },
+    {
+      "id": "q104",
+      "locale": "es",
+      "q": "LG 16",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "lg-es",
+          "unitIndex": 15
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "lg-es",
+        "number": 16
+      }
+    },
+    {
+      "id": "q105",
+      "locale": "es",
+      "q": "GS 22",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "gs-es",
+          "unitIndex": 21
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "gs-es",
+        "number": 22
+      }
+    },
+    {
+      "id": "q106",
+      "locale": "es",
+      "q": "GS 24",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "gs-es",
+          "unitIndex": 23
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "gs-es",
+        "number": 24
+      }
+    },
+    {
+      "id": "q107",
+      "locale": "es",
+      "q": "DV 12",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "dv-es",
+          "unitIndex": 10
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "dv-es",
+        "number": 12
+      }
+    },
+    {
+      "id": "q108",
+      "locale": "es",
+      "q": "SC 7",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "sc-es",
+          "unitIndex": 6
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "sc-es",
+        "number": 7
+      }
+    },
+    {
+      "id": "q109",
+      "locale": "es",
+      "q": "DH 2",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "dh-es",
+          "unitIndex": 1
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "dh-es",
+        "number": 2
+      }
+    },
+    {
+      "id": "q110",
+      "locale": "es",
+      "q": "NA 1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "na-es",
+          "unitIndex": 0
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "na-es",
+        "number": 1
+      }
+    },
+    {
+      "id": "q111",
+      "locale": "es",
+      "q": "UR 1",
+      "kind": "cite",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [],
+      "cites": [
+        {
+          "documentId": "ur-es",
+          "unitIndex": 0
+        }
+      ],
+      "relevantTerms": [],
+      "cite": {
+        "kind": "numbered",
+        "documentId": "ur-es",
+        "number": 1
+      }
+    },
+    {
+      "id": "q112",
+      "locale": "es",
+      "q": "Abraham",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q113",
+      "locale": "es",
+      "q": "Abrahán",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "abrahan"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q114",
+      "locale": "es",
+      "q": "Abram",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "abram"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q115",
+      "locale": "es",
+      "q": "Abraham el patriarca",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "abraham",
+        "patriarca"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q116",
+      "locale": "es",
+      "q": "Juan el Bautista",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q117",
+      "locale": "es",
+      "q": "Juan Bautista",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q118",
+      "locale": "es",
+      "q": "el Precursor",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "precursor"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q119",
+      "locale": "es",
+      "q": "el Bautista",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q120",
+      "locale": "es",
+      "q": "Moisés",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "moises"
+      ],
+      "entities": [
+        "moises"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q121",
+      "locale": "es",
+      "q": "Moises",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "moises"
+      ],
+      "entities": [
+        "moises"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q122",
+      "locale": "es",
+      "q": "David",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "david"
+      ],
+      "entities": [
+        "david"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q123",
+      "locale": "es",
+      "q": "el rey David",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "rey",
+        "david"
+      ],
+      "entities": [
+        "david"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q124",
+      "locale": "es",
+      "q": "María",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "maria"
+      ],
+      "entities": [
+        "maria"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q125",
+      "locale": "es",
+      "q": "la Virgen María",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "virgen",
+        "maria"
+      ],
+      "entities": [
+        "maria"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q126",
+      "locale": "es",
+      "q": "Santa María",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "maria"
+      ],
+      "entities": [
+        "maria"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q127",
+      "locale": "es",
+      "q": "José",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "jose"
+      ],
+      "entities": [
+        "jose"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q128",
+      "locale": "es",
+      "q": "San José",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "jose"
+      ],
+      "entities": [
+        "jose"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q129",
+      "locale": "es",
+      "q": "Pedro",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "pedro"
+      ],
+      "entities": [
+        "pedro"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q130",
+      "locale": "es",
+      "q": "Simón Pedro",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "simon",
+        "pedro"
+      ],
+      "entities": [
+        "pedro"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q131",
+      "locale": "es",
+      "q": "San Pedro",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "pedro"
+      ],
+      "entities": [
+        "pedro"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q132",
+      "locale": "es",
+      "q": "Pablo",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "pablo"
+      ],
+      "entities": [
+        "pablo"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q133",
+      "locale": "es",
+      "q": "San Pablo",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "pablo"
+      ],
+      "entities": [
+        "pablo"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q134",
+      "locale": "es",
+      "q": "Saulo",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "saulo"
+      ],
+      "entities": [
+        "pablo"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q135",
+      "locale": "es",
+      "q": "Juan el evangelista",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "juan",
+        "evangelista"
+      ],
+      "entities": [
+        "juan-evangelista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q136",
+      "locale": "es",
+      "q": "San Juan",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "juan"
+      ],
+      "entities": [
+        "juan-evangelista"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q137",
+      "locale": "es",
+      "q": "Agustín",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "agustin"
+      ],
+      "entities": [
+        "agustin"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q138",
+      "locale": "es",
+      "q": "San Agustín",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "agustin"
+      ],
+      "entities": [
+        "agustin"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q139",
+      "locale": "es",
+      "q": "Agustín de Hipona",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "agustin",
+        "hipona"
+      ],
+      "entities": [
+        "agustin"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q140",
+      "locale": "es",
+      "q": "Tomás de Aquino",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "tomas",
+        "aquino"
+      ],
+      "entities": [
+        "tomas-aquino"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q141",
+      "locale": "es",
+      "q": "Santo Tomás",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "tomas"
+      ],
+      "entities": [
+        "tomas-aquino"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q142",
+      "locale": "es",
+      "q": "Francisco de Asís",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "francisco",
+        "asis"
+      ],
+      "entities": [
+        "francisco-asis"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q143",
+      "locale": "es",
+      "q": "San Francisco",
+      "kind": "entity",
+      "studyMode": false,
+      "searchTerms": [
+        "francisco"
+      ],
+      "entities": [
+        "francisco-asis"
+      ],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q144",
+      "locale": "es",
+      "q": "Abraham y Moisés",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "abraham",
+        "moises"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q145",
+      "locale": "es",
+      "q": "Abraham y Juan el Bautista",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "abraham",
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q146",
+      "locale": "es",
+      "q": "Pedro y Pablo",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "pedro",
+        "pablo"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q147",
+      "locale": "es",
+      "q": "María y José",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "maria",
+        "jose"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q148",
+      "locale": "es",
+      "q": "Agustín y Tomás de Aquino",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "agustin",
+        "tomas-aquino"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q149",
+      "locale": "es",
+      "q": "David y Abraham",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "david",
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q150",
+      "locale": "es",
+      "q": "Moisés y el Precursor",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "moises",
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q151",
+      "locale": "es",
+      "q": "Pedro, Pablo y María",
+      "kind": "multi-entity",
+      "studyMode": false,
+      "searchTerms": [],
+      "entities": [
+        "pedro",
+        "pablo",
+        "maria"
+      ],
+      "cites": [],
+      "relevantTerms": [],
+      "intersectionFirst": true
+    },
+    {
+      "id": "q152",
+      "locale": "es",
+      "q": "Abrahán",
+      "kind": "alias",
+      "studyMode": false,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "abraham"
+      ]
+    },
+    {
+      "id": "q153",
+      "locale": "es",
+      "q": "Abram",
+      "kind": "alias",
+      "studyMode": false,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "abraham"
+      ]
+    },
+    {
+      "id": "q154",
+      "locale": "es",
+      "q": "el Precursor",
+      "kind": "alias",
+      "studyMode": false,
+      "searchTerms": [
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "bautista"
+      ]
+    },
+    {
+      "id": "q155",
+      "locale": "es",
+      "q": "Juan Bautista",
+      "kind": "alias",
+      "studyMode": false,
+      "searchTerms": [
+        "juan",
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "juan",
+        "bautista"
+      ]
+    },
+    {
+      "id": "q156",
+      "locale": "es",
+      "q": "eucaristia",
+      "kind": "alias",
+      "studyMode": false,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "eucaristia"
+      ]
+    },
+    {
+      "id": "q157",
+      "locale": "es",
+      "q": "Eucaristía",
+      "kind": "alias",
+      "studyMode": false,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "eucaristia"
+      ]
+    },
+    {
+      "id": "q158",
+      "locale": "es",
+      "q": "abrahm",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "abraham"
+      ],
+      "correction": {
+        "from": "abrahm",
+        "to": "abraham",
+        "silent": false
+      }
+    },
+    {
+      "id": "q159",
+      "locale": "es",
+      "q": "abrahamm",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [
+        "abraham"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "abraham"
+      ],
+      "correction": {
+        "from": "abrahamm",
+        "to": "abraham",
+        "silent": false
+      }
+    },
+    {
+      "id": "q160",
+      "locale": "es",
+      "q": "baustista",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "bautista"
+      ],
+      "correction": {
+        "from": "baustista",
+        "to": "bautista",
+        "silent": false
+      }
+    },
+    {
+      "id": "q161",
+      "locale": "es",
+      "q": "bautsta",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "bautista"
+      ],
+      "entities": [
+        "juan-bautista"
+      ],
+      "cites": [],
+      "relevantTerms": [
+        "bautista"
+      ],
+      "correction": {
+        "from": "bautsta",
+        "to": "bautista",
+        "silent": false
+      }
+    },
+    {
+      "id": "q162",
+      "locale": "es",
+      "q": "eucarestia",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "eucaristia"
+      ],
+      "correction": {
+        "from": "eucarestia",
+        "to": "eucaristia",
+        "silent": false
+      }
+    },
+    {
+      "id": "q163",
+      "locale": "es",
+      "q": "eucaristiaa",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "eucaristia"
+      ],
+      "correction": {
+        "from": "eucaristiaa",
+        "to": "eucaristia",
+        "silent": false
+      }
+    },
+    {
+      "id": "q164",
+      "locale": "es",
+      "q": "bautismoo",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bautismo"
+      ],
+      "correction": {
+        "from": "bautismoo",
+        "to": "bautismo",
+        "silent": false
+      }
+    },
+    {
+      "id": "q165",
+      "locale": "es",
+      "q": "misericorda",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "misericordia"
+      ],
+      "correction": {
+        "from": "misericorda",
+        "to": "misericordia",
+        "silent": false
+      }
+    },
+    {
+      "id": "q166",
+      "locale": "es",
+      "q": "resureccion",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "resurreccion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "resurreccion"
+      ],
+      "correction": {
+        "from": "resureccion",
+        "to": "resurreccion",
+        "silent": false
+      }
+    },
+    {
+      "id": "q167",
+      "locale": "es",
+      "q": "encarnasion",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "encarnacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "encarnacion"
+      ],
+      "correction": {
+        "from": "encarnasion",
+        "to": "encarnacion",
+        "silent": false
+      }
+    },
+    {
+      "id": "q168",
+      "locale": "es",
+      "q": "trancendencia",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "trascendencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "trascendencia"
+      ],
+      "correction": {
+        "from": "trancendencia",
+        "to": "trascendencia",
+        "silent": false
+      }
+    },
+    {
+      "id": "q169",
+      "locale": "es",
+      "q": "pentecostes",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "pentecostes"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pentecostes"
+      ],
+      "correction": {
+        "from": "pentecostes",
+        "to": "pentecostes",
+        "silent": false
+      }
+    },
+    {
+      "id": "q170",
+      "locale": "es",
+      "q": "igecia",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "iglesia"
+      ],
+      "correction": {
+        "from": "igecia",
+        "to": "iglesia",
+        "silent": false
+      }
+    },
+    {
+      "id": "q171",
+      "locale": "es",
+      "q": "grasia",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "gracia"
+      ],
+      "correction": {
+        "from": "grasia",
+        "to": "gracia",
+        "silent": false
+      }
+    },
+    {
+      "id": "q172",
+      "locale": "es",
+      "q": "pecao",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "pecado"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pecado"
+      ],
+      "correction": {
+        "from": "pecao",
+        "to": "pecado",
+        "silent": false
+      }
+    },
+    {
+      "id": "q173",
+      "locale": "es",
+      "q": "orasion",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "oracion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "oracion"
+      ],
+      "correction": {
+        "from": "orasion",
+        "to": "oracion",
+        "silent": false
+      }
+    },
+    {
+      "id": "q174",
+      "locale": "es",
+      "q": "salvasion",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "salvacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "salvacion"
+      ],
+      "correction": {
+        "from": "salvasion",
+        "to": "salvacion",
+        "silent": false
+      }
+    },
+    {
+      "id": "q175",
+      "locale": "es",
+      "q": "redencionn",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "redencion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "redencion"
+      ],
+      "correction": {
+        "from": "redencionn",
+        "to": "redencion",
+        "silent": false
+      }
+    },
+    {
+      "id": "q176",
+      "locale": "es",
+      "q": "apostoless",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "apostoles"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "apostoles"
+      ],
+      "correction": {
+        "from": "apostoless",
+        "to": "apostoles",
+        "silent": false
+      }
+    },
+    {
+      "id": "q177",
+      "locale": "es",
+      "q": "profetta",
+      "kind": "typo",
+      "studyMode": false,
+      "searchTerms": [
+        "profeta"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "profeta"
+      ],
+      "correction": {
+        "from": "profetta",
+        "to": "profeta",
+        "silent": false
+      }
+    },
+    {
+      "id": "q178",
+      "locale": "es",
+      "q": "gracia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "gracia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "gracia"
+      ]
+    },
+    {
+      "id": "q179",
+      "locale": "es",
+      "q": "eucaristia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "eucaristia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "eucaristia"
+      ]
+    },
+    {
+      "id": "q180",
+      "locale": "es",
+      "q": "bautismo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "bautismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bautismo"
+      ]
+    },
+    {
+      "id": "q181",
+      "locale": "es",
+      "q": "iglesia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "iglesia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "iglesia"
+      ]
+    },
+    {
+      "id": "q182",
+      "locale": "es",
+      "q": "misericordia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "misericordia"
+      ]
+    },
+    {
+      "id": "q183",
+      "locale": "es",
+      "q": "pecado",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pecado"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pecado"
+      ]
+    },
+    {
+      "id": "q184",
+      "locale": "es",
+      "q": "oracion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "oracion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "oracion"
+      ]
+    },
+    {
+      "id": "q185",
+      "locale": "es",
+      "q": "salvacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "salvacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "salvacion"
+      ]
+    },
+    {
+      "id": "q186",
+      "locale": "es",
+      "q": "redencion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "redencion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "redencion"
+      ]
+    },
+    {
+      "id": "q187",
+      "locale": "es",
+      "q": "encarnacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "encarnacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "encarnacion"
+      ]
+    },
+    {
+      "id": "q188",
+      "locale": "es",
+      "q": "resurreccion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "resurreccion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "resurreccion"
+      ]
+    },
+    {
+      "id": "q189",
+      "locale": "es",
+      "q": "trinidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "trinidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "trinidad"
+      ]
+    },
+    {
+      "id": "q190",
+      "locale": "es",
+      "q": "espiritu",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "espiritu"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "espiritu"
+      ]
+    },
+    {
+      "id": "q191",
+      "locale": "es",
+      "q": "maria",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "maria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "maria"
+      ]
+    },
+    {
+      "id": "q192",
+      "locale": "es",
+      "q": "pedro",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pedro"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pedro"
+      ]
+    },
+    {
+      "id": "q193",
+      "locale": "es",
+      "q": "pablo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pablo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pablo"
+      ]
+    },
+    {
+      "id": "q194",
+      "locale": "es",
+      "q": "abraham",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "abraham"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "abraham"
+      ]
+    },
+    {
+      "id": "q195",
+      "locale": "es",
+      "q": "moises",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "moises"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "moises"
+      ]
+    },
+    {
+      "id": "q196",
+      "locale": "es",
+      "q": "david",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "david"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "david"
+      ]
+    },
+    {
+      "id": "q197",
+      "locale": "es",
+      "q": "alianza",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "alianza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "alianza"
+      ]
+    },
+    {
+      "id": "q198",
+      "locale": "es",
+      "q": "profeta",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "profeta"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "profeta"
+      ]
+    },
+    {
+      "id": "q199",
+      "locale": "es",
+      "q": "apostol",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "apostol"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "apostol"
+      ]
+    },
+    {
+      "id": "q200",
+      "locale": "es",
+      "q": "evangelio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "evangelio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "evangelio"
+      ]
+    },
+    {
+      "id": "q201",
+      "locale": "es",
+      "q": "parroquia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "parroquia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "parroquia"
+      ]
+    },
+    {
+      "id": "q202",
+      "locale": "es",
+      "q": "obispo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "obispo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "obispo"
+      ]
+    },
+    {
+      "id": "q203",
+      "locale": "es",
+      "q": "presbitero",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "presbitero"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "presbitero"
+      ]
+    },
+    {
+      "id": "q204",
+      "locale": "es",
+      "q": "diacono",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "diacono"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "diacono"
+      ]
+    },
+    {
+      "id": "q205",
+      "locale": "es",
+      "q": "laico",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "laico"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "laico"
+      ]
+    },
+    {
+      "id": "q206",
+      "locale": "es",
+      "q": "concilio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "concilio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "concilio"
+      ]
+    },
+    {
+      "id": "q207",
+      "locale": "es",
+      "q": "dogma",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "dogma"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "dogma"
+      ]
+    },
+    {
+      "id": "q208",
+      "locale": "es",
+      "q": "herejia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "herejia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "herejia"
+      ]
+    },
+    {
+      "id": "q209",
+      "locale": "es",
+      "q": "cisma",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cisma"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cisma"
+      ]
+    },
+    {
+      "id": "q210",
+      "locale": "es",
+      "q": "liturgia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "liturgia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "liturgia"
+      ]
+    },
+    {
+      "id": "q211",
+      "locale": "es",
+      "q": "sacrificio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sacrificio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sacrificio"
+      ]
+    },
+    {
+      "id": "q212",
+      "locale": "es",
+      "q": "altar",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "altar"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "altar"
+      ]
+    },
+    {
+      "id": "q213",
+      "locale": "es",
+      "q": "caliz",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "caliz"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "caliz"
+      ]
+    },
+    {
+      "id": "q214",
+      "locale": "es",
+      "q": "hostia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "hostia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hostia"
+      ]
+    },
+    {
+      "id": "q215",
+      "locale": "es",
+      "q": "comunion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "comunion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "comunion"
+      ]
+    },
+    {
+      "id": "q216",
+      "locale": "es",
+      "q": "confirmacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "confirmacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "confirmacion"
+      ]
+    },
+    {
+      "id": "q217",
+      "locale": "es",
+      "q": "uncion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "uncion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "uncion"
+      ]
+    },
+    {
+      "id": "q218",
+      "locale": "es",
+      "q": "matrimonio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "matrimonio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "matrimonio"
+      ]
+    },
+    {
+      "id": "q219",
+      "locale": "es",
+      "q": "orden",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "orden"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "orden"
+      ]
+    },
+    {
+      "id": "q220",
+      "locale": "es",
+      "q": "penitencia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "penitencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "penitencia"
+      ]
+    },
+    {
+      "id": "q221",
+      "locale": "es",
+      "q": "reconciliacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "reconciliacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "reconciliacion"
+      ]
+    },
+    {
+      "id": "q222",
+      "locale": "es",
+      "q": "indulgencia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "indulgencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "indulgencia"
+      ]
+    },
+    {
+      "id": "q223",
+      "locale": "es",
+      "q": "purgatorio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "purgatorio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "purgatorio"
+      ]
+    },
+    {
+      "id": "q224",
+      "locale": "es",
+      "q": "infierno",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "infierno"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "infierno"
+      ]
+    },
+    {
+      "id": "q225",
+      "locale": "es",
+      "q": "cielo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cielo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cielo"
+      ]
+    },
+    {
+      "id": "q226",
+      "locale": "es",
+      "q": "juicio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "juicio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "juicio"
+      ]
+    },
+    {
+      "id": "q227",
+      "locale": "es",
+      "q": "parusía",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "parusia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "parusia"
+      ]
+    },
+    {
+      "id": "q228",
+      "locale": "es",
+      "q": "escatologia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "escatologia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "escatologia"
+      ]
+    },
+    {
+      "id": "q229",
+      "locale": "es",
+      "q": "creacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "creacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "creacion"
+      ]
+    },
+    {
+      "id": "q230",
+      "locale": "es",
+      "q": "providencia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "providencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "providencia"
+      ]
+    },
+    {
+      "id": "q231",
+      "locale": "es",
+      "q": "angel",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "angel"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "angel"
+      ]
+    },
+    {
+      "id": "q232",
+      "locale": "es",
+      "q": "demonio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "demonio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "demonio"
+      ]
+    },
+    {
+      "id": "q233",
+      "locale": "es",
+      "q": "tentacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "tentacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "tentacion"
+      ]
+    },
+    {
+      "id": "q234",
+      "locale": "es",
+      "q": "virtud",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "virtud"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "virtud"
+      ]
+    },
+    {
+      "id": "q235",
+      "locale": "es",
+      "q": "caridad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "caridad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "caridad"
+      ]
+    },
+    {
+      "id": "q236",
+      "locale": "es",
+      "q": "esperanza",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "esperanza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "esperanza"
+      ]
+    },
+    {
+      "id": "q237",
+      "locale": "es",
+      "q": "fe",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "fe"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": []
+    },
+    {
+      "id": "q238",
+      "locale": "es",
+      "q": "prudencia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "prudencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "prudencia"
+      ]
+    },
+    {
+      "id": "q239",
+      "locale": "es",
+      "q": "justicia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "justicia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "justicia"
+      ]
+    },
+    {
+      "id": "q240",
+      "locale": "es",
+      "q": "fortaleza",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "fortaleza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "fortaleza"
+      ]
+    },
+    {
+      "id": "q241",
+      "locale": "es",
+      "q": "templanza",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "templanza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "templanza"
+      ]
+    },
+    {
+      "id": "q242",
+      "locale": "es",
+      "q": "humildad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "humildad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "humildad"
+      ]
+    },
+    {
+      "id": "q243",
+      "locale": "es",
+      "q": "pobreza",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pobreza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pobreza"
+      ]
+    },
+    {
+      "id": "q244",
+      "locale": "es",
+      "q": "castidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "castidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "castidad"
+      ]
+    },
+    {
+      "id": "q245",
+      "locale": "es",
+      "q": "obediencia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "obediencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "obediencia"
+      ]
+    },
+    {
+      "id": "q246",
+      "locale": "es",
+      "q": "ayuno",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "ayuno"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ayuno"
+      ]
+    },
+    {
+      "id": "q247",
+      "locale": "es",
+      "q": "limosna",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "limosna"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "limosna"
+      ]
+    },
+    {
+      "id": "q248",
+      "locale": "es",
+      "q": "diezmo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "diezmo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "diezmo"
+      ]
+    },
+    {
+      "id": "q249",
+      "locale": "es",
+      "q": "sabado",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sabado"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sabado"
+      ]
+    },
+    {
+      "id": "q250",
+      "locale": "es",
+      "q": "domingo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "domingo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "domingo"
+      ]
+    },
+    {
+      "id": "q251",
+      "locale": "es",
+      "q": "pascua",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pascua"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pascua"
+      ]
+    },
+    {
+      "id": "q252",
+      "locale": "es",
+      "q": "navidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "navidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "navidad"
+      ]
+    },
+    {
+      "id": "q253",
+      "locale": "es",
+      "q": "adviento",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "adviento"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "adviento"
+      ]
+    },
+    {
+      "id": "q254",
+      "locale": "es",
+      "q": "cuaresma",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cuaresma"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cuaresma"
+      ]
+    },
+    {
+      "id": "q255",
+      "locale": "es",
+      "q": "pentecostes",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pentecostes"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pentecostes"
+      ]
+    },
+    {
+      "id": "q256",
+      "locale": "es",
+      "q": "ascension",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "ascension"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ascension"
+      ]
+    },
+    {
+      "id": "q257",
+      "locale": "es",
+      "q": "asuncion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "asuncion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "asuncion"
+      ]
+    },
+    {
+      "id": "q258",
+      "locale": "es",
+      "q": "inmaculada",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "inmaculada"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "inmaculada"
+      ]
+    },
+    {
+      "id": "q259",
+      "locale": "es",
+      "q": "rosario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "rosario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "rosario"
+      ]
+    },
+    {
+      "id": "q260",
+      "locale": "es",
+      "q": "cruz",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cruz"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cruz"
+      ]
+    },
+    {
+      "id": "q261",
+      "locale": "es",
+      "q": "calvario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "calvario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "calvario"
+      ]
+    },
+    {
+      "id": "q262",
+      "locale": "es",
+      "q": "getsemani",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "getsemani"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "getsemani"
+      ]
+    },
+    {
+      "id": "q263",
+      "locale": "es",
+      "q": "belen",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "belen"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "belen"
+      ]
+    },
+    {
+      "id": "q264",
+      "locale": "es",
+      "q": "nazaret",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "nazaret"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "nazaret"
+      ]
+    },
+    {
+      "id": "q265",
+      "locale": "es",
+      "q": "jerusalen",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "jerusalen"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "jerusalen"
+      ]
+    },
+    {
+      "id": "q266",
+      "locale": "es",
+      "q": "galilea",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "galilea"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "galilea"
+      ]
+    },
+    {
+      "id": "q267",
+      "locale": "es",
+      "q": "jordan",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "jordan"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "jordan"
+      ]
+    },
+    {
+      "id": "q268",
+      "locale": "es",
+      "q": "sinai",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sinai"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sinai"
+      ]
+    },
+    {
+      "id": "q269",
+      "locale": "es",
+      "q": "sion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sion"
+      ]
+    },
+    {
+      "id": "q270",
+      "locale": "es",
+      "q": "templo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "templo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "templo"
+      ]
+    },
+    {
+      "id": "q271",
+      "locale": "es",
+      "q": "arca",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "arca"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "arca"
+      ]
+    },
+    {
+      "id": "q272",
+      "locale": "es",
+      "q": "manna",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "manna"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "manna"
+      ]
+    },
+    {
+      "id": "q273",
+      "locale": "es",
+      "q": "cordero",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cordero"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cordero"
+      ]
+    },
+    {
+      "id": "q274",
+      "locale": "es",
+      "q": "pastor",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pastor"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pastor"
+      ]
+    },
+    {
+      "id": "q275",
+      "locale": "es",
+      "q": "vid",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "vid"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vid"
+      ]
+    },
+    {
+      "id": "q276",
+      "locale": "es",
+      "q": "trigo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "trigo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "trigo"
+      ]
+    },
+    {
+      "id": "q277",
+      "locale": "es",
+      "q": "semilla",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "semilla"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "semilla"
+      ]
+    },
+    {
+      "id": "q278",
+      "locale": "es",
+      "q": "luz",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "luz"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "luz"
+      ]
+    },
+    {
+      "id": "q279",
+      "locale": "es",
+      "q": "agua",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "agua"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "agua"
+      ]
+    },
+    {
+      "id": "q280",
+      "locale": "es",
+      "q": "fuego",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "fuego"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "fuego"
+      ]
+    },
+    {
+      "id": "q281",
+      "locale": "es",
+      "q": "viento",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "viento"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "viento"
+      ]
+    },
+    {
+      "id": "q282",
+      "locale": "es",
+      "q": "paloma",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "paloma"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "paloma"
+      ]
+    },
+    {
+      "id": "q283",
+      "locale": "es",
+      "q": "aceite",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "aceite"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "aceite"
+      ]
+    },
+    {
+      "id": "q284",
+      "locale": "es",
+      "q": "vino",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "vino"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vino"
+      ]
+    },
+    {
+      "id": "q285",
+      "locale": "es",
+      "q": "pan",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pan"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pan"
+      ]
+    },
+    {
+      "id": "q286",
+      "locale": "es",
+      "q": "sal",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sal"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sal"
+      ]
+    },
+    {
+      "id": "q287",
+      "locale": "es",
+      "q": "levadura",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "levadura"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "levadura"
+      ]
+    },
+    {
+      "id": "q288",
+      "locale": "es",
+      "q": "red",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "red"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "red"
+      ]
+    },
+    {
+      "id": "q289",
+      "locale": "es",
+      "q": "pesca",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pesca"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pesca"
+      ]
+    },
+    {
+      "id": "q290",
+      "locale": "es",
+      "q": "oveja",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "oveja"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "oveja"
+      ]
+    },
+    {
+      "id": "q291",
+      "locale": "es",
+      "q": "lobo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "lobo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "lobo"
+      ]
+    },
+    {
+      "id": "q292",
+      "locale": "es",
+      "q": "hijo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "hijo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hijo"
+      ]
+    },
+    {
+      "id": "q293",
+      "locale": "es",
+      "q": "padre",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "padre"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "padre"
+      ]
+    },
+    {
+      "id": "q294",
+      "locale": "es",
+      "q": "madre",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "madre"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "madre"
+      ]
+    },
+    {
+      "id": "q295",
+      "locale": "es",
+      "q": "hermano",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "hermano"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hermano"
+      ]
+    },
+    {
+      "id": "q296",
+      "locale": "es",
+      "q": "proximo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "proximo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "proximo"
+      ]
+    },
+    {
+      "id": "q297",
+      "locale": "es",
+      "q": "pobre",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pobre"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pobre"
+      ]
+    },
+    {
+      "id": "q298",
+      "locale": "es",
+      "q": "viuda",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "viuda"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "viuda"
+      ]
+    },
+    {
+      "id": "q299",
+      "locale": "es",
+      "q": "huerfano",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "huerfano"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "huerfano"
+      ]
+    },
+    {
+      "id": "q300",
+      "locale": "es",
+      "q": "extranjero",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "extranjero"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "extranjero"
+      ]
+    },
+    {
+      "id": "q301",
+      "locale": "es",
+      "q": "enfermo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "enfermo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "enfermo"
+      ]
+    },
+    {
+      "id": "q302",
+      "locale": "es",
+      "q": "preso",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "preso"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "preso"
+      ]
+    },
+    {
+      "id": "q303",
+      "locale": "es",
+      "q": "hambriento",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "hambriento"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hambriento"
+      ]
+    },
+    {
+      "id": "q304",
+      "locale": "es",
+      "q": "sediento",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sediento"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sediento"
+      ]
+    },
+    {
+      "id": "q305",
+      "locale": "es",
+      "q": "desnudo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "desnudo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "desnudo"
+      ]
+    },
+    {
+      "id": "q306",
+      "locale": "es",
+      "q": "peregrino",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "peregrino"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "peregrino"
+      ]
+    },
+    {
+      "id": "q307",
+      "locale": "es",
+      "q": "maestro",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "maestro"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "maestro"
+      ]
+    },
+    {
+      "id": "q308",
+      "locale": "es",
+      "q": "discipulo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "discipulo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "discipulo"
+      ]
+    },
+    {
+      "id": "q309",
+      "locale": "es",
+      "q": "testigo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "testigo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "testigo"
+      ]
+    },
+    {
+      "id": "q310",
+      "locale": "es",
+      "q": "martir",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "martir"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "martir"
+      ]
+    },
+    {
+      "id": "q311",
+      "locale": "es",
+      "q": "santo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "santo"
+      ]
+    },
+    {
+      "id": "q312",
+      "locale": "es",
+      "q": "bienaventurado",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "bienaventurado"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bienaventurado"
+      ]
+    },
+    {
+      "id": "q313",
+      "locale": "es",
+      "q": "justo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "justo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "justo"
+      ]
+    },
+    {
+      "id": "q314",
+      "locale": "es",
+      "q": "impio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "impio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "impio"
+      ]
+    },
+    {
+      "id": "q315",
+      "locale": "es",
+      "q": "fariseo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "fariseo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "fariseo"
+      ]
+    },
+    {
+      "id": "q316",
+      "locale": "es",
+      "q": "saduceo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "saduceo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "saduceo"
+      ]
+    },
+    {
+      "id": "q317",
+      "locale": "es",
+      "q": "escriba",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "escriba"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "escriba"
+      ]
+    },
+    {
+      "id": "q318",
+      "locale": "es",
+      "q": "publicano",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "publicano"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "publicano"
+      ]
+    },
+    {
+      "id": "q319",
+      "locale": "es",
+      "q": "samaritano",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "samaritano"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "samaritano"
+      ]
+    },
+    {
+      "id": "q320",
+      "locale": "es",
+      "q": "gentil",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "gentil"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "gentil"
+      ]
+    },
+    {
+      "id": "q321",
+      "locale": "es",
+      "q": "judio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "judio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "judio"
+      ]
+    },
+    {
+      "id": "q322",
+      "locale": "es",
+      "q": "pagano",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pagano"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pagano"
+      ]
+    },
+    {
+      "id": "q323",
+      "locale": "es",
+      "q": "idolo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "idolo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "idolo"
+      ]
+    },
+    {
+      "id": "q324",
+      "locale": "es",
+      "q": "idolatria",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "idolatria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "idolatria"
+      ]
+    },
+    {
+      "id": "q325",
+      "locale": "es",
+      "q": "blasfemia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "blasfemia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "blasfemia"
+      ]
+    },
+    {
+      "id": "q326",
+      "locale": "es",
+      "q": "sacrilegio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sacrilegio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sacrilegio"
+      ]
+    },
+    {
+      "id": "q327",
+      "locale": "es",
+      "q": "supersticion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "supersticion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "supersticion"
+      ]
+    },
+    {
+      "id": "q328",
+      "locale": "es",
+      "q": "magia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "magia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "magia"
+      ]
+    },
+    {
+      "id": "q329",
+      "locale": "es",
+      "q": "adivinacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "adivinacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "adivinacion"
+      ]
+    },
+    {
+      "id": "q330",
+      "locale": "es",
+      "q": "juramento",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "juramento"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "juramento"
+      ]
+    },
+    {
+      "id": "q331",
+      "locale": "es",
+      "q": "voto",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "voto"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "voto"
+      ]
+    },
+    {
+      "id": "q332",
+      "locale": "es",
+      "q": "promesa",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "promesa"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "promesa"
+      ]
+    },
+    {
+      "id": "q333",
+      "locale": "es",
+      "q": "voto religioso",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "voto",
+        "religioso"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "voto",
+        "religioso"
+      ]
+    },
+    {
+      "id": "q334",
+      "locale": "es",
+      "q": "vida consagrada",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "vida",
+        "consagrada"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vida",
+        "consagrada"
+      ]
+    },
+    {
+      "id": "q335",
+      "locale": "es",
+      "q": "clausura",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "clausura"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "clausura"
+      ]
+    },
+    {
+      "id": "q336",
+      "locale": "es",
+      "q": "monasterio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "monasterio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "monasterio"
+      ]
+    },
+    {
+      "id": "q337",
+      "locale": "es",
+      "q": "abad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "abad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "abad"
+      ]
+    },
+    {
+      "id": "q338",
+      "locale": "es",
+      "q": "monje",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "monje"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "monje"
+      ]
+    },
+    {
+      "id": "q339",
+      "locale": "es",
+      "q": "ermitaño",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "ermitano"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ermitano"
+      ]
+    },
+    {
+      "id": "q340",
+      "locale": "es",
+      "q": "mision",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "mision"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "mision"
+      ]
+    },
+    {
+      "id": "q341",
+      "locale": "es",
+      "q": "misionero",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "misionero"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "misionero"
+      ]
+    },
+    {
+      "id": "q342",
+      "locale": "es",
+      "q": "catequesis",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "catequesis"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "catequesis"
+      ]
+    },
+    {
+      "id": "q343",
+      "locale": "es",
+      "q": "homilia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "homilia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "homilia"
+      ]
+    },
+    {
+      "id": "q344",
+      "locale": "es",
+      "q": "predicacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "predicacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "predicacion"
+      ]
+    },
+    {
+      "id": "q345",
+      "locale": "es",
+      "q": "kerigma",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "kerigma"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "kerigma"
+      ]
+    },
+    {
+      "id": "q346",
+      "locale": "es",
+      "q": "didaskalia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "didaskalia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "didaskalia"
+      ]
+    },
+    {
+      "id": "q347",
+      "locale": "es",
+      "q": "tradicion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "tradicion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "tradicion"
+      ]
+    },
+    {
+      "id": "q348",
+      "locale": "es",
+      "q": "escritura",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "escritura"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "escritura"
+      ]
+    },
+    {
+      "id": "q349",
+      "locale": "es",
+      "q": "canon",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "canon"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "canon"
+      ]
+    },
+    {
+      "id": "q350",
+      "locale": "es",
+      "q": "inspiracion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "inspiracion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "inspiracion"
+      ]
+    },
+    {
+      "id": "q351",
+      "locale": "es",
+      "q": "inerrancia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "inerrancia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "inerrancia"
+      ]
+    },
+    {
+      "id": "q352",
+      "locale": "es",
+      "q": "hermeneutica",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "hermeneutica"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hermeneutica"
+      ]
+    },
+    {
+      "id": "q353",
+      "locale": "es",
+      "q": "tipologia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "tipologia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "tipologia"
+      ]
+    },
+    {
+      "id": "q354",
+      "locale": "es",
+      "q": "alegoria",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "alegoria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "alegoria"
+      ]
+    },
+    {
+      "id": "q355",
+      "locale": "es",
+      "q": "sensus fidei",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "sensus",
+        "fidei"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sensus",
+        "fidei"
+      ]
+    },
+    {
+      "id": "q356",
+      "locale": "es",
+      "q": "magisterio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "magisterio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "magisterio"
+      ]
+    },
+    {
+      "id": "q357",
+      "locale": "es",
+      "q": "infalibilidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "infalibilidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "infalibilidad"
+      ]
+    },
+    {
+      "id": "q358",
+      "locale": "es",
+      "q": "primado",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "primado"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "primado"
+      ]
+    },
+    {
+      "id": "q359",
+      "locale": "es",
+      "q": "colegialidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "colegialidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "colegialidad"
+      ]
+    },
+    {
+      "id": "q360",
+      "locale": "es",
+      "q": "sinodo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sinodo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sinodo"
+      ]
+    },
+    {
+      "id": "q361",
+      "locale": "es",
+      "q": "consistorio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "consistorio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "consistorio"
+      ]
+    },
+    {
+      "id": "q362",
+      "locale": "es",
+      "q": "curia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "curia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "curia"
+      ]
+    },
+    {
+      "id": "q363",
+      "locale": "es",
+      "q": "nuncio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "nuncio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "nuncio"
+      ]
+    },
+    {
+      "id": "q364",
+      "locale": "es",
+      "q": "diocesis",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "diocesis"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "diocesis"
+      ]
+    },
+    {
+      "id": "q365",
+      "locale": "es",
+      "q": "parroco",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "parroco"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "parroco"
+      ]
+    },
+    {
+      "id": "q366",
+      "locale": "es",
+      "q": "vicario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "vicario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vicario"
+      ]
+    },
+    {
+      "id": "q367",
+      "locale": "es",
+      "q": "cardenal",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cardenal"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cardenal"
+      ]
+    },
+    {
+      "id": "q368",
+      "locale": "es",
+      "q": "papa",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "papa"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "papa"
+      ]
+    },
+    {
+      "id": "q369",
+      "locale": "es",
+      "q": "pontifice",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pontifice"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pontifice"
+      ]
+    },
+    {
+      "id": "q370",
+      "locale": "es",
+      "q": "sede vacante",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "sede",
+        "vacante"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sede",
+        "vacante"
+      ]
+    },
+    {
+      "id": "q371",
+      "locale": "es",
+      "q": "conclave",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "conclave"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "conclave"
+      ]
+    },
+    {
+      "id": "q372",
+      "locale": "es",
+      "q": "enciclica",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "enciclica"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "enciclica"
+      ]
+    },
+    {
+      "id": "q373",
+      "locale": "es",
+      "q": "exhortacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "exhortacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "exhortacion"
+      ]
+    },
+    {
+      "id": "q374",
+      "locale": "es",
+      "q": "motu proprio",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "motu",
+        "proprio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "motu",
+        "proprio"
+      ]
+    },
+    {
+      "id": "q375",
+      "locale": "es",
+      "q": "bula",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "bula"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bula"
+      ]
+    },
+    {
+      "id": "q376",
+      "locale": "es",
+      "q": "decreto",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "decreto"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "decreto"
+      ]
+    },
+    {
+      "id": "q377",
+      "locale": "es",
+      "q": "constitucion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "constitucion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "constitucion"
+      ]
+    },
+    {
+      "id": "q378",
+      "locale": "es",
+      "q": "declaracion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "declaracion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "declaracion"
+      ]
+    },
+    {
+      "id": "q379",
+      "locale": "es",
+      "q": "instruccion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "instruccion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "instruccion"
+      ]
+    },
+    {
+      "id": "q380",
+      "locale": "es",
+      "q": "directorio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "directorio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "directorio"
+      ]
+    },
+    {
+      "id": "q381",
+      "locale": "es",
+      "q": "ritual",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "ritual"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ritual"
+      ]
+    },
+    {
+      "id": "q382",
+      "locale": "es",
+      "q": "misal",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "misal"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "misal"
+      ]
+    },
+    {
+      "id": "q383",
+      "locale": "es",
+      "q": "breviario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "breviario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "breviario"
+      ]
+    },
+    {
+      "id": "q384",
+      "locale": "es",
+      "q": "leccionario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "leccionario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "leccionario"
+      ]
+    },
+    {
+      "id": "q385",
+      "locale": "es",
+      "q": "calendario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "calendario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "calendario"
+      ]
+    },
+    {
+      "id": "q386",
+      "locale": "es",
+      "q": "santoral",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "santoral"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "santoral"
+      ]
+    },
+    {
+      "id": "q387",
+      "locale": "es",
+      "q": "octava",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "octava"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "octava"
+      ]
+    },
+    {
+      "id": "q388",
+      "locale": "es",
+      "q": "vigilia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "vigilia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vigilia"
+      ]
+    },
+    {
+      "id": "q389",
+      "locale": "es",
+      "q": "solemnidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "solemnidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "solemnidad"
+      ]
+    },
+    {
+      "id": "q390",
+      "locale": "es",
+      "q": "fiesta",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "fiesta"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "q391",
+      "locale": "es",
+      "q": "memoria",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "memoria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "memoria"
+      ]
+    },
+    {
+      "id": "q392",
+      "locale": "es",
+      "q": "feria",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "feria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "feria"
+      ]
+    },
+    {
+      "id": "q393",
+      "locale": "es",
+      "q": "tiempo ordinario",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "tiempo",
+        "ordinario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "tiempo",
+        "ordinario"
+      ]
+    },
+    {
+      "id": "q394",
+      "locale": "es",
+      "q": "color liturgico",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "color",
+        "liturgico"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "color",
+        "liturgico"
+      ]
+    },
+    {
+      "id": "q395",
+      "locale": "es",
+      "q": "incienso",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "incienso"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "incienso"
+      ]
+    },
+    {
+      "id": "q396",
+      "locale": "es",
+      "q": "cirio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cirio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cirio"
+      ]
+    },
+    {
+      "id": "q397",
+      "locale": "es",
+      "q": "alba",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "alba"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "alba"
+      ]
+    },
+    {
+      "id": "q398",
+      "locale": "es",
+      "q": "casulla",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "casulla"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "casulla"
+      ]
+    },
+    {
+      "id": "q399",
+      "locale": "es",
+      "q": "estola",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "estola"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "estola"
+      ]
+    },
+    {
+      "id": "q400",
+      "locale": "es",
+      "q": "mitra",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "mitra"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "mitra"
+      ]
+    },
+    {
+      "id": "q401",
+      "locale": "es",
+      "q": "baculo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "baculo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "baculo"
+      ]
+    },
+    {
+      "id": "q402",
+      "locale": "es",
+      "q": "palio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "palio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "palio"
+      ]
+    },
+    {
+      "id": "q403",
+      "locale": "es",
+      "q": "anilo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "anilo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "anilo"
+      ]
+    },
+    {
+      "id": "q404",
+      "locale": "es",
+      "q": "solideo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "solideo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "solideo"
+      ]
+    },
+    {
+      "id": "q405",
+      "locale": "es",
+      "q": "sagrario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sagrario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sagrario"
+      ]
+    },
+    {
+      "id": "q406",
+      "locale": "es",
+      "q": "custodia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "custodia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "custodia"
+      ]
+    },
+    {
+      "id": "q407",
+      "locale": "es",
+      "q": "copon",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "copon"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "copon"
+      ]
+    },
+    {
+      "id": "q408",
+      "locale": "es",
+      "q": "patena",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "patena"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "patena"
+      ]
+    },
+    {
+      "id": "q409",
+      "locale": "es",
+      "q": "corporal",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "corporal"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "corporal"
+      ]
+    },
+    {
+      "id": "q410",
+      "locale": "es",
+      "q": "purificador",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "purificador"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "purificador"
+      ]
+    },
+    {
+      "id": "q411",
+      "locale": "es",
+      "q": "ambon",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "ambon"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ambon"
+      ]
+    },
+    {
+      "id": "q412",
+      "locale": "es",
+      "q": "sede",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sede"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sede"
+      ]
+    },
+    {
+      "id": "q413",
+      "locale": "es",
+      "q": "credencia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "credencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "credencia"
+      ]
+    },
+    {
+      "id": "q414",
+      "locale": "es",
+      "q": "baptisterio",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "baptisterio"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "baptisterio"
+      ]
+    },
+    {
+      "id": "q415",
+      "locale": "es",
+      "q": "confesonario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "confesonario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "confesonario"
+      ]
+    },
+    {
+      "id": "q416",
+      "locale": "es",
+      "q": "via crucis",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "via",
+        "crucis"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "via",
+        "crucis"
+      ]
+    },
+    {
+      "id": "q417",
+      "locale": "es",
+      "q": "bendicion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "bendicion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bendicion"
+      ]
+    },
+    {
+      "id": "q418",
+      "locale": "es",
+      "q": "exorcismo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "exorcismo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "exorcismo"
+      ]
+    },
+    {
+      "id": "q419",
+      "locale": "es",
+      "q": "sacramental",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sacramental"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sacramental"
+      ]
+    },
+    {
+      "id": "q420",
+      "locale": "es",
+      "q": "agua bendita",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "agua",
+        "bendita"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "agua",
+        "bendita"
+      ]
+    },
+    {
+      "id": "q421",
+      "locale": "es",
+      "q": "medalla",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "medalla"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "medalla"
+      ]
+    },
+    {
+      "id": "q422",
+      "locale": "es",
+      "q": "escapulario",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "escapulario"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "escapulario"
+      ]
+    },
+    {
+      "id": "q423",
+      "locale": "es",
+      "q": "reliquia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "reliquia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "reliquia"
+      ]
+    },
+    {
+      "id": "q424",
+      "locale": "es",
+      "q": "icono",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "icono"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "icono"
+      ]
+    },
+    {
+      "id": "q425",
+      "locale": "es",
+      "q": "imagen",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "imagen"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "imagen"
+      ]
+    },
+    {
+      "id": "q426",
+      "locale": "es",
+      "q": "procesion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "procesion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "procesion"
+      ]
+    },
+    {
+      "id": "q427",
+      "locale": "es",
+      "q": "peregrinacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "peregrinacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "peregrinacion"
+      ]
+    },
+    {
+      "id": "q428",
+      "locale": "es",
+      "q": "jubileo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "jubileo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "jubileo"
+      ]
+    },
+    {
+      "id": "q429",
+      "locale": "es",
+      "q": "año santo",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "ano",
+        "santo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ano",
+        "santo"
+      ]
+    },
+    {
+      "id": "q430",
+      "locale": "es",
+      "q": "indulgencia plenaria",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "indulgencia",
+        "plenaria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "indulgencia",
+        "plenaria"
+      ]
+    },
+    {
+      "id": "q431",
+      "locale": "es",
+      "q": "obra de misericordia",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "obra",
+        "de",
+        "misericordia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "obra",
+        "misericordia"
+      ]
+    },
+    {
+      "id": "q432",
+      "locale": "es",
+      "q": "bienaventuranza",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "bienaventuranza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bienaventuranza"
+      ]
+    },
+    {
+      "id": "q433",
+      "locale": "es",
+      "q": "mandamiento",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "mandamiento"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "mandamiento"
+      ]
+    },
+    {
+      "id": "q434",
+      "locale": "es",
+      "q": "decalogo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "decalogo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "decalogo"
+      ]
+    },
+    {
+      "id": "q435",
+      "locale": "es",
+      "q": "precepto",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "precepto"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "precepto"
+      ]
+    },
+    {
+      "id": "q436",
+      "locale": "es",
+      "q": "ley natural",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "ley",
+        "natural"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ley",
+        "natural"
+      ]
+    },
+    {
+      "id": "q437",
+      "locale": "es",
+      "q": "conciencia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "conciencia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "conciencia"
+      ]
+    },
+    {
+      "id": "q438",
+      "locale": "es",
+      "q": "libertad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "libertad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "libertad"
+      ]
+    },
+    {
+      "id": "q439",
+      "locale": "es",
+      "q": "verdad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "verdad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "verdad"
+      ]
+    },
+    {
+      "id": "q440",
+      "locale": "es",
+      "q": "dignidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "dignidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "dignidad"
+      ]
+    },
+    {
+      "id": "q441",
+      "locale": "es",
+      "q": "persona",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "persona"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "persona"
+      ]
+    },
+    {
+      "id": "q442",
+      "locale": "es",
+      "q": "alma",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "alma"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "alma"
+      ]
+    },
+    {
+      "id": "q443",
+      "locale": "es",
+      "q": "cuerpo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "cuerpo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cuerpo"
+      ]
+    },
+    {
+      "id": "q444",
+      "locale": "es",
+      "q": "muerte",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "muerte"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "muerte"
+      ]
+    },
+    {
+      "id": "q445",
+      "locale": "es",
+      "q": "vida eterna",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "vida",
+        "eterna"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vida",
+        "eterna"
+      ]
+    },
+    {
+      "id": "q446",
+      "locale": "es",
+      "q": "comunion de los santos",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "comunion",
+        "de",
+        "los",
+        "santos"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "comunion",
+        "los",
+        "santos"
+      ]
+    },
+    {
+      "id": "q447",
+      "locale": "es",
+      "q": "iglesia domestica",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "iglesia",
+        "domestica"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "iglesia",
+        "domestica"
+      ]
+    },
+    {
+      "id": "q448",
+      "locale": "es",
+      "q": "familia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "familia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "familia"
+      ]
+    },
+    {
+      "id": "q449",
+      "locale": "es",
+      "q": "educacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "educacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "educacion"
+      ]
+    },
+    {
+      "id": "q450",
+      "locale": "es",
+      "q": "trabajo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "trabajo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "trabajo"
+      ]
+    },
+    {
+      "id": "q451",
+      "locale": "es",
+      "q": "propiedad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "propiedad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "propiedad"
+      ]
+    },
+    {
+      "id": "q452",
+      "locale": "es",
+      "q": "justicia social",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "justicia",
+        "social"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "justicia",
+        "social"
+      ]
+    },
+    {
+      "id": "q453",
+      "locale": "es",
+      "q": "bien comun",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "bien",
+        "comun"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bien",
+        "comun"
+      ]
+    },
+    {
+      "id": "q454",
+      "locale": "es",
+      "q": "subsidiariedad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "subsidiariedad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "subsidiariedad"
+      ]
+    },
+    {
+      "id": "q455",
+      "locale": "es",
+      "q": "solidaridad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "solidaridad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "solidaridad"
+      ]
+    },
+    {
+      "id": "q456",
+      "locale": "es",
+      "q": "paz",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "paz"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "paz"
+      ]
+    },
+    {
+      "id": "q457",
+      "locale": "es",
+      "q": "guerra",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "guerra"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "guerra"
+      ]
+    },
+    {
+      "id": "q458",
+      "locale": "es",
+      "q": "objecion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "objecion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "objecion"
+      ]
+    },
+    {
+      "id": "q459",
+      "locale": "es",
+      "q": "pena de muerte",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "pena",
+        "de",
+        "muerte"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pena",
+        "muerte"
+      ]
+    },
+    {
+      "id": "q460",
+      "locale": "es",
+      "q": "aborto",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "aborto"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "aborto"
+      ]
+    },
+    {
+      "id": "q461",
+      "locale": "es",
+      "q": "eutanasia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "eutanasia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "eutanasia"
+      ]
+    },
+    {
+      "id": "q462",
+      "locale": "es",
+      "q": "fecundacion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "fecundacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "fecundacion"
+      ]
+    },
+    {
+      "id": "q463",
+      "locale": "es",
+      "q": "anticoncepcion",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "anticoncepcion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "anticoncepcion"
+      ]
+    },
+    {
+      "id": "q464",
+      "locale": "es",
+      "q": "homosexualidad",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "homosexualidad"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "homosexualidad"
+      ]
+    },
+    {
+      "id": "q465",
+      "locale": "es",
+      "q": "genero",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "genero"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "genero"
+      ]
+    },
+    {
+      "id": "q466",
+      "locale": "es",
+      "q": "ecologia",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "ecologia"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ecologia"
+      ]
+    },
+    {
+      "id": "q467",
+      "locale": "es",
+      "q": "creacion cuidado",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "creacion",
+        "cuidado"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "creacion",
+        "cuidado"
+      ]
+    },
+    {
+      "id": "q468",
+      "locale": "es",
+      "q": "pobreza evangelica",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "pobreza",
+        "evangelica"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pobreza",
+        "evangelica"
+      ]
+    },
+    {
+      "id": "q469",
+      "locale": "es",
+      "q": "opcion preferencial",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "opcion",
+        "preferencial"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "opcion",
+        "preferencial"
+      ]
+    },
+    {
+      "id": "q470",
+      "locale": "es",
+      "q": "doctrina social",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "doctrina",
+        "social"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "doctrina",
+        "social"
+      ]
+    },
+    {
+      "id": "q471",
+      "locale": "es",
+      "q": "rerum novarum",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "rerum",
+        "novarum"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "rerum",
+        "novarum"
+      ]
+    },
+    {
+      "id": "q472",
+      "locale": "es",
+      "q": "laudato",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "laudato"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "laudato"
+      ]
+    },
+    {
+      "id": "q473",
+      "locale": "es",
+      "q": "gaudium",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "gaudium"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "gaudium"
+      ]
+    },
+    {
+      "id": "q474",
+      "locale": "es",
+      "q": "lumen",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "lumen"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "lumen"
+      ]
+    },
+    {
+      "id": "q475",
+      "locale": "es",
+      "q": "verbum",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "verbum"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "verbum"
+      ]
+    },
+    {
+      "id": "q476",
+      "locale": "es",
+      "q": "dei verbum",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "dei",
+        "verbum"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "dei",
+        "verbum"
+      ]
+    },
+    {
+      "id": "q477",
+      "locale": "es",
+      "q": "sacrosanctum",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sacrosanctum"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sacrosanctum"
+      ]
+    },
+    {
+      "id": "q478",
+      "locale": "es",
+      "q": "gaudete",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "gaudete"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "gaudete"
+      ]
+    },
+    {
+      "id": "q479",
+      "locale": "es",
+      "q": "laetare",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "laetare"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "laetare"
+      ]
+    },
+    {
+      "id": "q480",
+      "locale": "es",
+      "q": "hosanna",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "hosanna"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hosanna"
+      ]
+    },
+    {
+      "id": "q481",
+      "locale": "es",
+      "q": "aleluya",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "aleluya"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "aleluya"
+      ]
+    },
+    {
+      "id": "q482",
+      "locale": "es",
+      "q": "amen",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "amen"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "amen"
+      ]
+    },
+    {
+      "id": "q483",
+      "locale": "es",
+      "q": "kyrie",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "kyrie"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "kyrie"
+      ]
+    },
+    {
+      "id": "q484",
+      "locale": "es",
+      "q": "gloria",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "gloria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "gloria"
+      ]
+    },
+    {
+      "id": "q485",
+      "locale": "es",
+      "q": "credo",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "credo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "credo"
+      ]
+    },
+    {
+      "id": "q486",
+      "locale": "es",
+      "q": "sanctus",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "sanctus"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sanctus"
+      ]
+    },
+    {
+      "id": "q487",
+      "locale": "es",
+      "q": "agnus",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "agnus"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "agnus"
+      ]
+    },
+    {
+      "id": "q488",
+      "locale": "es",
+      "q": "pater",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "pater"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pater"
+      ]
+    },
+    {
+      "id": "q489",
+      "locale": "es",
+      "q": "ave maria",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "ave",
+        "maria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "ave",
+        "maria"
+      ]
+    },
+    {
+      "id": "q490",
+      "locale": "es",
+      "q": "magnificat",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "magnificat"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "magnificat"
+      ]
+    },
+    {
+      "id": "q491",
+      "locale": "es",
+      "q": "benedictus",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "benedictus"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "benedictus"
+      ]
+    },
+    {
+      "id": "q492",
+      "locale": "es",
+      "q": "nunc dimittis",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "nunc",
+        "dimittis"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "nunc",
+        "dimittis"
+      ]
+    },
+    {
+      "id": "q493",
+      "locale": "es",
+      "q": "te deum",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "te",
+        "deum"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "deum"
+      ]
+    },
+    {
+      "id": "q494",
+      "locale": "es",
+      "q": "miserere",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "miserere"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "miserere"
+      ]
+    },
+    {
+      "id": "q495",
+      "locale": "es",
+      "q": "stabat",
+      "kind": "lexical",
+      "studyMode": false,
+      "searchTerms": [
+        "stabat"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "stabat"
+      ]
+    },
+    {
+      "id": "q496",
+      "locale": "es",
+      "q": "dies irae",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "dies",
+        "irae"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "dies",
+        "irae"
+      ]
+    },
+    {
+      "id": "q497",
+      "locale": "es",
+      "q": "veni creator",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "veni",
+        "creator"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "veni",
+        "creator"
+      ]
+    },
+    {
+      "id": "q498",
+      "locale": "es",
+      "q": "tantum ergo",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "tantum",
+        "ergo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "tantum",
+        "ergo"
+      ]
+    },
+    {
+      "id": "q499",
+      "locale": "es",
+      "q": "salve regina",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "salve",
+        "regina"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "salve",
+        "regina"
+      ]
+    },
+    {
+      "id": "q500",
+      "locale": "es",
+      "q": "amor de Dios",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "amor",
+        "dios"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "amor",
+        "dios"
+      ]
+    },
+    {
+      "id": "q501",
+      "locale": "es",
+      "q": "cuerpo de Cristo",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "cuerpo",
+        "cristo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cuerpo",
+        "cristo"
+      ]
+    },
+    {
+      "id": "q502",
+      "locale": "es",
+      "q": "pan de vida",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "pan",
+        "vida"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vida"
+      ]
+    },
+    {
+      "id": "q503",
+      "locale": "es",
+      "q": "luz del mundo",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "luz",
+        "del",
+        "mundo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "mundo"
+      ]
+    },
+    {
+      "id": "q504",
+      "locale": "es",
+      "q": "buen pastor",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "buen",
+        "pastor"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "buen",
+        "pastor"
+      ]
+    },
+    {
+      "id": "q505",
+      "locale": "es",
+      "q": "hijo prodigo",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "hijo",
+        "prodigo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hijo",
+        "prodigo"
+      ]
+    },
+    {
+      "id": "q506",
+      "locale": "es",
+      "q": "reino de Dios",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "reino",
+        "dios"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "reino",
+        "dios"
+      ]
+    },
+    {
+      "id": "q507",
+      "locale": "es",
+      "q": "reino de los cielos",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "reino",
+        "los",
+        "cielos"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "reino",
+        "cielos"
+      ]
+    },
+    {
+      "id": "q508",
+      "locale": "es",
+      "q": "vida eterna",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "vida",
+        "eterna"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "vida",
+        "eterna"
+      ]
+    },
+    {
+      "id": "q509",
+      "locale": "es",
+      "q": "pecado original",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "pecado",
+        "original"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pecado",
+        "original"
+      ]
+    },
+    {
+      "id": "q510",
+      "locale": "es",
+      "q": "gracia santificante",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "gracia",
+        "santificante"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "gracia",
+        "santificante"
+      ]
+    },
+    {
+      "id": "q511",
+      "locale": "es",
+      "q": "presencia real",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "presencia",
+        "real"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "presencia",
+        "real"
+      ]
+    },
+    {
+      "id": "q512",
+      "locale": "es",
+      "q": "transubstanciacion",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "transubstanciacion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "transubstanciacion"
+      ]
+    },
+    {
+      "id": "q513",
+      "locale": "es",
+      "q": "comunion de los santos",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "comunion",
+        "los",
+        "santos"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "comunion",
+        "santos"
+      ]
+    },
+    {
+      "id": "q514",
+      "locale": "es",
+      "q": "juicio final",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "juicio",
+        "final"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "juicio",
+        "final"
+      ]
+    },
+    {
+      "id": "q515",
+      "locale": "es",
+      "q": "fin del mundo",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "fin",
+        "del",
+        "mundo"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "mundo"
+      ]
+    },
+    {
+      "id": "q516",
+      "locale": "es",
+      "q": "nueva alianza",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "nueva",
+        "alianza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "nueva",
+        "alianza"
+      ]
+    },
+    {
+      "id": "q517",
+      "locale": "es",
+      "q": "antigua alianza",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "antigua",
+        "alianza"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "antigua",
+        "alianza"
+      ]
+    },
+    {
+      "id": "q518",
+      "locale": "es",
+      "q": "tierra prometida",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "tierra",
+        "prometida"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "tierra",
+        "prometida"
+      ]
+    },
+    {
+      "id": "q519",
+      "locale": "es",
+      "q": "pueblo elegido",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "pueblo",
+        "elegido"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "pueblo",
+        "elegido"
+      ]
+    },
+    {
+      "id": "q520",
+      "locale": "es",
+      "q": "siervo de Yahve",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "siervo",
+        "yahve"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "siervo",
+        "yahve"
+      ]
+    },
+    {
+      "id": "q521",
+      "locale": "es",
+      "q": "cordero de Dios",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "cordero",
+        "dios"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cordero",
+        "dios"
+      ]
+    },
+    {
+      "id": "q522",
+      "locale": "es",
+      "q": "hijo del hombre",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "hijo",
+        "del",
+        "hombre"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hijo",
+        "hombre"
+      ]
+    },
+    {
+      "id": "q523",
+      "locale": "es",
+      "q": "hijo de David",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "hijo",
+        "david"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "hijo",
+        "david"
+      ]
+    },
+    {
+      "id": "q524",
+      "locale": "es",
+      "q": "verbo encarnado",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "verbo",
+        "encarnado"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "verbo",
+        "encarnado"
+      ]
+    },
+    {
+      "id": "q525",
+      "locale": "es",
+      "q": "madre de Dios",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "madre",
+        "dios"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "madre",
+        "dios"
+      ]
+    },
+    {
+      "id": "q526",
+      "locale": "es",
+      "q": "siempre virgen",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "siempre",
+        "virgen"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "siempre",
+        "virgen"
+      ]
+    },
+    {
+      "id": "q527",
+      "locale": "es",
+      "q": "inmaculada concepcion",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "inmaculada",
+        "concepcion"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "inmaculada",
+        "concepcion"
+      ]
+    },
+    {
+      "id": "q528",
+      "locale": "es",
+      "q": "asuncion de Maria",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "asuncion",
+        "maria"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "asuncion",
+        "maria"
+      ]
+    },
+    {
+      "id": "q529",
+      "locale": "es",
+      "q": "primado de Pedro",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "primado",
+        "pedro"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "primado",
+        "pedro"
+      ]
+    },
+    {
+      "id": "q530",
+      "locale": "es",
+      "q": "sucesion apostolica",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "sucesion",
+        "apostolica"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sucesion",
+        "apostolica"
+      ]
+    },
+    {
+      "id": "q531",
+      "locale": "es",
+      "q": "deposito de la fe",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "deposito"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "deposito"
+      ]
+    },
+    {
+      "id": "q532",
+      "locale": "es",
+      "q": "sensus fidei",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "sensus",
+        "fidei"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "sensus",
+        "fidei"
+      ]
+    },
+    {
+      "id": "q533",
+      "locale": "es",
+      "q": "jerarquia de verdades",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "jerarquia",
+        "verdades"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "jerarquia",
+        "verdades"
+      ]
+    },
+    {
+      "id": "q534",
+      "locale": "es",
+      "q": "libertad religiosa",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "libertad",
+        "religiosa"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "libertad",
+        "religiosa"
+      ]
+    },
+    {
+      "id": "q535",
+      "locale": "es",
+      "q": "dignidad humana",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "dignidad",
+        "humana"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "dignidad",
+        "humana"
+      ]
+    },
+    {
+      "id": "q536",
+      "locale": "es",
+      "q": "bien comun",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "bien",
+        "comun"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "bien",
+        "comun"
+      ]
+    },
+    {
+      "id": "q537",
+      "locale": "es",
+      "q": "destino universal",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "destino",
+        "universal"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "destino",
+        "universal"
+      ]
+    },
+    {
+      "id": "q538",
+      "locale": "es",
+      "q": "opcion por los pobres",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "opcion",
+        "por",
+        "los",
+        "pobres"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "opcion",
+        "pobres"
+      ]
+    },
+    {
+      "id": "q539",
+      "locale": "es",
+      "q": "cuidado de la casa comun",
+      "kind": "phrase",
+      "studyMode": false,
+      "searchTerms": [
+        "cuidado",
+        "casa",
+        "comun"
+      ],
+      "entities": [],
+      "cites": [],
+      "relevantTerms": [
+        "cuidado",
+        "casa",
+        "comun"
+      ]
+    }
+  ]
+}
