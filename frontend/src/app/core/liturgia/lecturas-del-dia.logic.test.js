@@ -110,6 +110,24 @@ async function main() {
   assert.match(g(2025, 12, 27), /Jn 20,2-8/, 'St John replaces the octave feria');
   assert.match(g(2026, 12, 27), /Lc 2,22-40/, 'Holy Family keeps the Sunday');
 
+  const holyFamily = lecturasForLiturgicalDate(
+    liturgicalDateOf(new Date(2026, 11, 27)),
+  );
+  assert.deepStrictEqual(
+    holyFamily.map((r) => r.cite),
+    [
+      'Gn 15,1-6; 21,1-3',
+      'Sal 105,1-2.3-4.5-6.8-9',
+      'Hb 11,8.11-12.17-19',
+      'Lc 2,22-40',
+    ],
+    'Holy Family B cites drop the OLM opt: mark',
+  );
+  for (const row of holyFamily) {
+    const passage = parseLectionaryPassage(row.cite);
+    assert.ok(passage && passage.spans.length, row.cite);
+  }
+
   const advI = g(2025, 12, 1);
   const advII = g(2026, 11, 30);
   assert.match(advI, /Mt 8,5-11/, 'Advent feria, weekday year I');

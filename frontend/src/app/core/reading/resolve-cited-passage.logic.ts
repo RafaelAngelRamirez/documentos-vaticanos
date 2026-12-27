@@ -29,10 +29,11 @@ export function isOfflineBibleId(id: string | null | undefined): boolean {
   return typeof id === 'string' && id.startsWith('bible-');
 }
 
-/** Drop cf./cfr./ver so the lectionary parser sees the book code. */
+/** Drop opt:/cf./cfr./ver so the lectionary parser sees the book code. */
 export function stripCitePrefix(label: string): string {
   return (label || '')
     .trim()
+    .replace(/^opt:\s*/i, '')
     .replace(/^(?:cf\.|cfr\.|ver)\s+/i, '')
     .trim();
 }
@@ -58,7 +59,7 @@ export function resolveCitedPassageFromCite(
 ): CitedPassage | null {
   const displayLabel = (cite || '').trim();
   if (!displayLabel || !documentId) return null;
-  const passages = parseBibleCites(displayLabel);
+  const passages = parseBibleCites(normalizeCiteForParse(displayLabel));
   if (!passages?.length) return null;
   const verses: CitedVerse[] = [];
   for (const passage of passages) {

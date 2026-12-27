@@ -611,8 +611,21 @@ function aliasBook(token: string): string | null {
   return null;
 }
 
+/**
+ * Drop a leading OLM optional mark (`opt:`) and cf./cfr./ver so the
+ * lectionary parser sees the book code. The packed harvest may keep `opt:`;
+ * the reading door does not.
+ */
+export function stripLectionaryCiteLead(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^opt:\s*/i, '')
+    .replace(/^(?:cfr\.?|cf\.?|ver)\s+/i, '')
+    .trim();
+}
+
 function stripCiteLead(raw: string): string {
-  return raw.trim().replace(/^(?:cfr\.?|cf\.?|ver)\s+/i, '').trim();
+  return stripLectionaryCiteLead(raw);
 }
 
 /**
