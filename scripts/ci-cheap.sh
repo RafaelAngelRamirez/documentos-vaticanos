@@ -50,3 +50,6 @@ npm --prefix backend run test:sync-theme
 npm --prefix backend run test:sync-anotacion
 npm --prefix frontend run test:anotaciones
 npm --prefix frontend run test:reading-history
+# Cheap has no prior npm ci. test:santoral-parse needs the local ts-node.
+npm ci --prefix scripts-descarga
+npm run test:santoral

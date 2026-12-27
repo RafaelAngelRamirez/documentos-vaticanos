@@ -1,7 +1,7 @@
 {
   "month": 10,
   "generatedAt": "2026-07-18T21:54:02.424Z",
-  "saintCount": 53,
+  "saintCount": 54,
   "saints": [
     {
       "id": "teresa-del-nino-jesus",
@@ -1054,6 +1054,27 @@
       "authorAliases": [
         "San Alfonso Rodríguez",
         "Alfonso Rodríguez"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "angeles-custodios",
+      "name": "Ángeles Custodios",
+      "displayName": "Santos Ángeles Custodios",
+      "role": "memoria del Calendario Romano General",
+      "bio": "Memoria de los santos Ángeles Custodios, que, llamados primero a contemplar en el esplendor el rostro de Dios, fueron también enviados por el Señor junto a los hombres, para que con su presencia invisible pero solícita les asistieran y velaran por ellos.",
+      "sourceUrl": "https://www.vaticannews.va/es/santos/10/02/ss--angeles-custodios.html",
+      "locale": "es",
+      "feastDays": [
+        "10-02"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Martirologio Romano",
+      "meta": "10-02 · Martyrologium Romanum 2004",
+      "authorAliases": [
+        "Santos Ángeles Custodios",
+        "Ángeles Custodios",
+        "Santos Angeles Custodios"
       ],
       "documentIds": []
     }

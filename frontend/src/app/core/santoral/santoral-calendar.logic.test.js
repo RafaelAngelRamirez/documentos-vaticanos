@@ -79,6 +79,11 @@ async function main() {
   assert.strictEqual(mod.normalizeFeastDay('07/18'), '07-18');
   assert.strictEqual(mod.normalizeFeastDay('99-01'), null);
   assert.strictEqual(mod.normalizeFeastDay(''), null);
+  assert.strictEqual(mod.daysInMonth(2), 29, 'February keeps 29 February');
+  assert.strictEqual(mod.normalizeFeastDay('02-29'), '02-29');
+  const feb = mod.monthDayCells(fixtures, 2);
+  assert.strictEqual(feb.length, 29);
+  assert.strictEqual(feb[28].feastKey, '02-29');
 
   // Oct 6 Calabria only
   const oct = mod.saintsForDay(fixtures, 10, 6);

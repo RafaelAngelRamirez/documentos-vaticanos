@@ -51,11 +51,11 @@ export const MONTH_LABELS_ES: readonly string[] = [
   'Diciembre',
 ];
 
-/** Days in month for a non-leap reference year (general calendar grid). */
+/** Days in month for a leap reference year so 29 February stays on the grid. */
 export function daysInMonth(month: number): number {
   if (month < 1 || month > 12) return 0;
-  // 2001 is not a leap year — Feb has 28
-  return new Date(2001, month, 0).getDate();
+  // 2000 is a leap year — Feb has 29
+  return new Date(2000, month, 0).getDate();
 }
 
 /**

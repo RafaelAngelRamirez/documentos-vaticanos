@@ -1,7 +1,7 @@
 {
   "month": 7,
   "generatedAt": "2026-07-18T21:53:53.662Z",
-  "saintCount": 64,
+  "saintCount": 65,
   "saints": [
     {
       "id": "julio-y-aaron",
@@ -1272,6 +1272,27 @@
       "authorAliases": [
         "San Justino de Jacobis",
         "Justino de Jacobis"
+      ],
+      "documentIds": []
+    },
+    {
+      "id": "panteno-de-alejandria",
+      "name": "Panteno de Alejandría",
+      "displayName": "San Panteno de Alejandría",
+      "role": "varón apostólico",
+      "bio": "Conmemoración de san Panteno de Alejandría, varón apostólico, adornado de toda sabiduría. Se cuenta que su estudio y amor a la palabra de Dios fue tan grande que, encendido de fe y devoción, partió a predicar el Evangelio de Cristo a las gentes, incluso a las que se ocultan en remotos lugares de Oriente; y al fin, vuelto a Alejandría, allí descansó en paz bajo el emperador Antonino Caracalla.",
+      "sourceUrl": "https://www.cultodivino.va/en/formazione/pubblicazioni/libri-liturgici/aliae/martyrologium-romanum.html",
+      "locale": "es",
+      "feastDays": [
+        "07-07"
+      ],
+      "era": "Santoral · Santa Sede",
+      "eraLabel": "Martirologio Romano",
+      "meta": "07-07 · Martyrologium Romanum 2004",
+      "authorAliases": [
+        "San Panteno de Alejandría",
+        "Panteno de Alejandría",
+        "Panteno"
       ],
       "documentIds": []
     }
